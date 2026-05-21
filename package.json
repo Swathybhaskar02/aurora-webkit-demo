@@ -14,7 +14,8 @@
     "build:css": "mkdir -p dist/styles && tailwindcss -i src/styles/globals.css -o dist/styles.css && cp -r src/styles/* dist/styles/",
     "build": "npm run build:js && npm run build:css",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test": "vitest run"
   },
   "peerDependencies": {
     "react": "^19.0.0",

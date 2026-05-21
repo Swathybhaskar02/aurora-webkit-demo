@@ -1,0 +1,7 @@
+.suite-ecom {
+  --btn-height-standard: 3rem;        /* 48px */
+  --btn-height-urgency: 3.5rem;       /* 56px */
+  --btn-tracking: 0.1em;
+  --btn-transform: uppercase;
+  --btn-border-radius: 9999px;
+}

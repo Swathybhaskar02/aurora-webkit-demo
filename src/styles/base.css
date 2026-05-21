@@ -1,0 +1,76 @@
+@theme {
+  --font-family-outfit: var(--font-outfit, "Outfit", sans-serif);
+  --transition-timing-function-vault: cubic-bezier(0.22, 1, 0.36, 1);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+:root {
+  /* Default fallbacks */
+  --background: #F7F3E8;
+  --foreground: #3D3225;
+}
+
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-outfit);
+  font-weight: 500;
+  text-transform: var(--btn-transform, none);
+  letter-spacing: var(--btn-tracking, normal);
+  height: var(--btn-height-standard, 3rem);
+  padding: 0 1.5rem;
+  transition: all 0.3s var(--transition-timing-function-vault);
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-border);
+}
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover-bg);
+  color: var(--btn-primary-hover-fg);
+  border-color: var(--btn-primary-hover-border);
+}
+
+.btn-urgency {
+  background-color: var(--btn-urgency-bg);
+  color: var(--btn-urgency-fg);
+  border-color: var(--btn-urgency-border);
+  box-shadow: var(--btn-urgency-shadow, none);
+}
+.btn-urgency:hover {
+  background-color: var(--btn-urgency-hover-bg);
+  color: var(--btn-urgency-hover-fg);
+  border-color: var(--btn-urgency-hover-border);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  border-color: var(--btn-secondary-border);
+}
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover-bg);
+  color: var(--btn-secondary-hover-fg);
+  border-color: var(--btn-secondary-hover-border);
+}
+
+.btn-icon-only {
+  background-color: var(--btn-icon-bg);
+  color: var(--btn-icon-fg);
+  border-color: var(--btn-icon-border);
+  padding: 0;
+  width: var(--btn-height-standard, 3rem);
+}
+.btn-icon-only:hover {
+  background-color: var(--btn-icon-hover-bg);
+  color: var(--btn-icon-hover-fg);
+  border-color: var(--btn-icon-hover-border);
+}

@@ -1,0 +1,39 @@
+.theme-ecom-warm, :root {
+  color-scheme: light;
+  --background: #F7F3E8;
+  --surface: #FFFDF8;
+  --foreground: #3D3225;
+  --foreground-secondary: #6B5D4D;
+  --foreground-muted: #A89F8F;
+  --border: #E5DED0;
+  --accent: #8A724C;
+
+  --btn-primary-bg: #3D3225;
+  --btn-primary-fg: #F7F3E8;
+  --btn-primary-border: #3D3225;
+  --btn-primary-hover-bg: transparent;
+  --btn-primary-hover-fg: #8A724C;
+  --btn-primary-hover-border: #8A724C;
+
+  --btn-urgency-bg: #8A724C;
+  --btn-urgency-fg: #FFFFFF;
+  --btn-urgency-border: #8A724C;
+  --btn-urgency-hover-bg: #9D8259;
+  --btn-urgency-hover-fg: #FFFFFF;
+  --btn-urgency-hover-border: #9D8259;
+  --btn-urgency-shadow: 0 4px 16px rgba(138, 114, 76, 0.25);
+
+  --btn-secondary-bg: transparent;
+  --btn-secondary-fg: #3D3225;
+  --btn-secondary-border: #3D3225;
+  --btn-secondary-hover-bg: transparent;
+  --btn-secondary-hover-fg: #8A724C;
+  --btn-secondary-hover-border: #8A724C;
+
+  --btn-icon-bg: #FFFDF8;
+  --btn-icon-fg: #6B5D4D;
+  --btn-icon-border: #E5DED0;
+  --btn-icon-hover-bg: #FFFDF8;
+  --btn-icon-hover-fg: #8A724C;
+  --btn-icon-hover-border: #8A724C;
+}

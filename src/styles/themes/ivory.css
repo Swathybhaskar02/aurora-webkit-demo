@@ -1,0 +1,39 @@
+.theme-portfolio-ivory {
+  color-scheme: light;
+  --background: #FAF8F5;
+  --surface: #FFFFFF;
+  --foreground: #1C1917;
+  --foreground-secondary: #57534E;
+  --foreground-muted: #A8A29E;
+  --border: #E7E5E4;
+  --accent: #8A724C;
+
+  --btn-primary-bg: #1C1917;
+  --btn-primary-fg: #FAF8F5;
+  --btn-primary-border: #1C1917;
+  --btn-primary-hover-bg: transparent;
+  --btn-primary-hover-fg: #8A724C;
+  --btn-primary-hover-border: #8A724C;
+
+  --btn-urgency-bg: #8A724C;
+  --btn-urgency-fg: #FFFFFF;
+  --btn-urgency-border: #8A724C;
+  --btn-urgency-hover-bg: #9D8259;
+  --btn-urgency-hover-fg: #FFFFFF;
+  --btn-urgency-hover-border: #9D8259;
+  --btn-urgency-shadow: 0 4px 20px rgba(138, 114, 76, 0.3);
+
+  --btn-secondary-bg: transparent;
+  --btn-secondary-fg: #1C1917;
+  --btn-secondary-border: #1C1917;
+  --btn-secondary-hover-bg: transparent;
+  --btn-secondary-hover-fg: #8A724C;
+  --btn-secondary-hover-border: #8A724C;
+
+  --btn-icon-bg: #FFFFFF;
+  --btn-icon-fg: #57534E;
+  --btn-icon-border: #E7E5E4;
+  --btn-icon-hover-bg: #FFFFFF;
+  --btn-icon-hover-fg: #8A724C;
+  --btn-icon-hover-border: #8A724C;
+}

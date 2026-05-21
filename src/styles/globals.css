@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "./base.css";
+@import "./suites/ecom.css";
+@import "./suites/portfolio.css";
+@import "./themes/warm.css";
+@import "./themes/onyx.css";
+@import "./themes/ivory.css";
+@import "./themes/frosty.css";

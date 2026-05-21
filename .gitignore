@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+
+# Build outputs
+dist/
+storybook-static/
+
+# IDE files
+.vscode/
+.idea/
+.DS_Store
+
+# Log files
+*.log

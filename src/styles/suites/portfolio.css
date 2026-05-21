@@ -1,0 +1,7 @@
+.suite-portfolio {
+  --btn-height-standard: 2.5rem;      /* 40px */
+  --btn-height-urgency: 2.5rem;       /* 40px */
+  --btn-tracking: 0.05em;
+  --btn-transform: none;
+  --btn-border-radius: 0.375rem;
+}

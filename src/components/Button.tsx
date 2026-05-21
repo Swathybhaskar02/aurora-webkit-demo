@@ -46,9 +46,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         "btn-icon-only": variant === "icon",
         "w-full": fullWidth,
         "opacity-50 cursor-not-allowed pointer-events-none": isDisabled,
-        "rounded-none": shape === "rect",
-        "rounded-[var(--btn-border-radius,0.375rem)]": shape === "rounded",
-        "rounded-full": shape === "pill",
+        "btn-shape-rect": shape === "rect",
+        "btn-shape-rounded": shape === "rounded",
+        "btn-shape-pill": shape === "pill",
       },
       className
     );

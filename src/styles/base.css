@@ -74,3 +74,16 @@
   color: var(--btn-icon-hover-fg);
   border-color: var(--btn-icon-hover-border);
 }
+
+.btn-shape-rect {
+  border-radius: 0px !important;
+}
+
+.btn-shape-rounded {
+  border-radius: var(--btn-border-radius, 0.375rem);
+}
+
+.btn-shape-pill {
+  border-radius: 9999px !important;
+}
+

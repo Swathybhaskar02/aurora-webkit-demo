@@ -3,5 +3,6 @@
   --btn-height-urgency: 3.5rem;       /* 56px */
   --btn-tracking: 0.1em;
   --btn-transform: uppercase;
-  --btn-border-radius: 9999px;
+  --btn-border-radius: 0.5rem;        /* 8px — rounded corners, distinct from pill (9999px) */
+  --card-border-radius: 1.125rem;     /* 18px */
 }

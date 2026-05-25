@@ -1,0 +1,166 @@
+/* ==========================================
+   CollectionCard Component Styles
+   Grid-based collection navigation cards with frame variants.
+   Extends .card-base from components/card.css.
+   ========================================== */
+
+.card-collection {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+  min-height: var(--collection-card-min-height, 9rem);
+  padding: var(--collection-card-padding, 1rem);
+  color: var(--foreground);
+  gap: var(--collection-card-gap, 1rem);
+  max-width: var(--collection-card-max-width, 440px);
+  justify-self: center;
+  width: 100%;
+}
+
+/* ----- Content Column ----- */
+.card-collection-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0;
+  z-index: 20;
+}
+
+.card-collection-title {
+  font-size: var(--collection-title-size, 1.125rem);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 0.5rem 0;
+  color: var(--foreground);
+  letter-spacing: 0.02em;
+  transition: color 0.5s ease;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.card-collection:hover .card-collection-title {
+  color: var(--accent);
+}
+
+/* ----- Chevron Button ----- */
+.card-collection-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--collection-btn-size, 1.75rem);
+  height: var(--collection-btn-size, 1.75rem);
+  border-radius: 50% !important;
+  border: 1.5px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
+  background-color: color-mix(in srgb, var(--surface) 90%, transparent) !important;
+  color: var(--accent) !important;
+  transition: background-color 0.6s var(--transition-timing-function-vault),
+    border-color 0.6s var(--transition-timing-function-vault),
+    color 0.6s var(--transition-timing-function-vault),
+    box-shadow 0.6s var(--transition-timing-function-vault);
+  z-index: 20;
+  position: relative;
+  box-shadow: var(--card-btn-shadow) !important;
+}
+
+.card-collection-btn svg {
+  width: var(--collection-btn-icon-size, 14px) !important;
+  height: var(--collection-btn-icon-size, 14px) !important;
+  transition: transform 0.6s var(--transition-timing-function-vault) !important;
+}
+
+.card-collection:hover .card-collection-btn {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--background) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 30%, transparent) !important;
+}
+
+.card-collection:hover .card-collection-btn svg {
+  transform: translateX(2px) !important;
+}
+
+/* ----- Image Wrapper (Frame Container) ----- */
+.card-collection-img-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--background) 50%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  transition: border-color 0.6s var(--transition-timing-function-vault),
+    box-shadow 0.6s var(--transition-timing-function-vault);
+  overflow: hidden;
+}
+
+.card-collection-img-wrapper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s var(--transition-timing-function-vault);
+  will-change: transform;
+}
+
+.card-collection-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--transition-timing-function-vault);
+  will-change: transform;
+}
+
+/* ----- Frame Variants ----- */
+.card-collection-img-wrapper.frame-dome {
+  border-radius: 6rem 6rem var(--card-border-radius, 0.75rem) var(--card-border-radius, 0.75rem);
+}
+
+.card-collection-img-wrapper.frame-circle {
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+}
+
+.card-collection-img-wrapper.frame-square {
+  border-radius: calc(var(--card-border-radius, 0.75rem) - 2px);
+  aspect-ratio: 1 / 1;
+}
+
+.card-collection-img-wrapper.frame-raw {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: hidden !important;
+  border-radius: calc(var(--card-border-radius, 0.75rem) - 2px);
+  aspect-ratio: auto;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+/* Raw image/svg should render as contained and float over the card */
+.frame-raw .card-collection-img,
+.frame-raw svg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* ----- Hover Effects ----- */
+.card-collection:hover .card-collection-img,
+.card-collection:hover svg {
+  transform: scale(1.06) translateY(-2px);
+}
+
+.card-collection:hover .card-collection-img-wrapper:not(.frame-raw) {
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  box-shadow:
+    var(--card-img-wrapper-hover-shadow),
+    0 8px 16px -4px color-mix(in srgb, var(--accent) 35%, transparent),
+    0 8px 16px -4px rgba(0, 0, 0, 0.15);
+}

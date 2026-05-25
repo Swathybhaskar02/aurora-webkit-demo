@@ -1,0 +1,15 @@
+/* ==========================================
+   Typography Design System
+   All font-family declarations are centralized in base.css or inherited.
+   Components must use var(--font-family-theme) implicitly via CSS inheritance.
+   Never hardcode a specific font family like var(--font-family-outfit).
+   Theme files override --font-family-theme to switch the entire suite's
+   typography at once. See docs/specs/typography.md for the full specification.
+   ========================================== */
+
+/* 
+  All typography-bearing elements (headings, spans, paragraphs) naturally inherit 
+  font-family from the :root or theme wrapper (.theme-ecom-warm, etc.).
+  Form controls (input, button) are forced to inherit in base.css.
+  Therefore, no explicit font-family classes are needed here.
+*/

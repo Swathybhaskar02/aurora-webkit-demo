@@ -1,5 +1,6 @@
 @theme {
   --font-family-outfit: var(--font-outfit, "Outfit", sans-serif);
+  --font-family-cormorant: "Cormorant Garamond", Georgia, serif;
   --transition-timing-function-vault: cubic-bezier(0.22, 1, 0.36, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -9,81 +10,82 @@
   /* Default fallbacks */
   --background: #F7F3E8;
   --foreground: #3D3225;
+
+  /*
+    DESIGN SYSTEM CONTRACT: TYPOGRAPHY
+    All components must use var(--font-family-theme) — never hardcode a specific
+    font family like var(--font-family-outfit) or "Cormorant Garamond" inside
+    component stylesheets. Theme files override --font-family-theme to switch
+    the entire suite's typography at once. Rely on CSS inheritance for general
+    elements; only declare font-family explicitly on elements that do not inherit
+    by default (e.g. <button>, <input>, <select>, <textarea>).
+    See docs/specs/typography.md for the full specification.
+  */
+  --font-family-theme: var(--font-family-outfit);
+  font-family: var(--font-family-theme);
 }
 
-.btn-base {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-family-outfit);
-  font-weight: 500;
-  text-transform: var(--btn-transform, none);
-  letter-spacing: var(--btn-tracking, normal);
-  height: var(--btn-height-standard, 3rem);
-  padding: 0 1.5rem;
-  transition: all 0.3s var(--transition-timing-function-vault);
-  border: 1px solid transparent;
-  cursor: pointer;
-  user-select: none;
-  box-sizing: border-box;
+input, button, select, textarea {
+  font-family: inherit;
 }
 
-.btn-primary {
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-fg);
-  border-color: var(--btn-primary-border);
-}
-.btn-primary:hover {
-  background-color: var(--btn-primary-hover-bg);
-  color: var(--btn-primary-hover-fg);
-  border-color: var(--btn-primary-hover-border);
-}
+:root {
+  /*
+    CARD BADGE DESIGN TOKENS
+    All badge visual values are declared here as variables so theme files
+    can override them without touching component rules.
+    See docs/specs/cards.md for the full badge specification.
+  */
+  /* Pill badge (ecom default — dark frosted glass with white text) */
+  --badge-pill-bg: rgba(30, 30, 35, 0.72);
+  --badge-pill-border: rgba(255, 255, 255, 0.12);
+  --badge-pill-color: rgba(255, 255, 255, 0.9);
 
-.btn-urgency {
-  background-color: var(--btn-urgency-bg);
-  color: var(--btn-urgency-fg);
-  border-color: var(--btn-urgency-border);
-  box-shadow: var(--btn-urgency-shadow, none);
-}
-.btn-urgency:hover {
-  background-color: var(--btn-urgency-hover-bg);
-  color: var(--btn-urgency-hover-fg);
-  border-color: var(--btn-urgency-hover-border);
-}
+  /* Counter badge (ecom default — dark glass with warm gold ring) */
+  --badge-circle-bg: rgba(20, 18, 14, 0.75);
+  --badge-circle-glow: rgba(200, 168, 75, 0.35);
+  --badge-circle-inset: rgba(255, 255, 255, 0.1);
 
-.btn-secondary {
-  background-color: var(--btn-secondary-bg);
-  color: var(--btn-secondary-fg);
-  border-color: var(--btn-secondary-border);
-}
-.btn-secondary:hover {
-  background-color: var(--btn-secondary-hover-bg);
-  color: var(--btn-secondary-hover-fg);
-  border-color: var(--btn-secondary-hover-border);
-}
+  /* Image tray (ecom default) */
+  --card-img-bg: rgba(10, 10, 12, 0.85);
+  --card-img-inset-shadow: rgba(0, 0, 0, 0.5);
 
-.btn-icon-only {
-  background-color: var(--btn-icon-bg);
-  color: var(--btn-icon-fg);
-  border-color: var(--btn-icon-border);
-  padding: 0;
-  width: var(--btn-height-standard, 3rem);
-}
-.btn-icon-only:hover {
-  background-color: var(--btn-icon-hover-bg);
-  color: var(--btn-icon-hover-fg);
-  border-color: var(--btn-icon-hover-border);
-}
+  /* Counter ring color (ecom default — warm champagne gold) */
+  --card-counter-ring: #C8A84B;
 
-.btn-shape-rect {
-  border-radius: 0px !important;
-}
+  /* Card Shadows & Highlights */
+  --card-shadow-default: 0 4px 20px -2px rgba(0, 0, 0, 0.04), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  --card-shadow-hover-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.6);
 
-.btn-shape-rounded {
-  border-radius: var(--btn-border-radius, 0.375rem);
-}
+  /* Button & Wrapper Shadows */
+  --card-btn-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --card-img-wrapper-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.03);
+  --card-img-wrapper-hover-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.02);
 
-.btn-shape-pill {
-  border-radius: 9999px !important;
-}
+  /* Banner Component Tokens */
+  --banner-padding-default: 3rem;
+  --banner-title-size: 2.25rem;
+  --banner-desc-size: 1.1rem;
+  --banner-hero-min-height: 28rem;
+  --banner-split-min-height: 20rem;
+  --banner-overlay-gradient: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.2) 60%, transparent 100%);
+  --banner-hero-text-color: #ffffff;
+  --banner-hero-text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 
+  /*
+    COMPONENT LAYOUT TOKENS (Hardcoded value abstraction)
+    These extract previously hardcoded pixel/rem values from component CSS
+    into design tokens so suites/themes can override component geometry
+    without touching component stylesheets.
+  */
+  --gallery-card-max-width: 320px;
+  --gallery-asymmetric-max-width: 960px;
+  --gallery-asymmetric-max-width-lg: 1040px;
+  --split-card-max-width: 320px;
+  --collection-card-max-width: 440px;
+  --collection-btn-size: 1.75rem;
+  --product-img-margin: 0.5rem;
+  --product-img-radius: 0.625rem;
+  --product-img-aspect-ratio: 4 / 5;
+  --product-info-padding: 0.75rem 1rem 1rem;
+}

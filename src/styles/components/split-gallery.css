@@ -1,0 +1,206 @@
+/* ==========================================
+   SplitCardGallery Component Styles
+   Premium split-pane layout with reflection effect.
+   ========================================== */
+
+/* ----- Split Container ----- */
+.gallery-split-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .gallery-split-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery-split-container {
+    grid-template-columns: 1.25fr 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* ----- Pane Wrappers ----- */
+.gallery-split-pane-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.gallery-split-pane-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--foreground-secondary);
+  margin: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+  padding-bottom: 0.5rem;
+}
+
+.gallery-split-pane {
+  display: grid;
+  grid-template-columns: repeat(var(--split-cols-sm, 1), minmax(0, 1fr));
+  gap: 1rem;
+  box-sizing: border-box;
+  align-content: start;
+}
+
+.gallery-split-pane>* {
+  max-width: var(--split-card-max-width, 320px);
+  width: 100%;
+  justify-self: center;
+}
+
+@media (min-width: 768px) {
+  .gallery-split-pane {
+    grid-template-columns: repeat(var(--split-cols-md, 1), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-split-pane {
+    grid-template-columns: repeat(var(--split-cols-lg, 2), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallery-split-pane {
+    grid-template-columns: repeat(var(--split-cols-xl, 2), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1536px) {
+  .gallery-split-pane {
+    grid-template-columns: repeat(var(--split-cols-xxl, 3), minmax(0, 1fr));
+  }
+}
+
+/* ----- Touch-friendly Carousel on Mobile ----- */
+@media (max-width: 767px) {
+  .gallery-split-pane.gallery-split-pane-carousel {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 1rem;
+    padding: 0.5rem 0 2.5rem 0;
+    margin: 0;
+  }
+
+  .gallery-split-pane.gallery-split-pane-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gallery-split-pane.gallery-split-pane-carousel>* {
+    flex: 0 0 75%;
+    max-width: 280px;
+    scroll-snap-align: center;
+    /* Force GPU acceleration on items */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .gallery-split-pane.gallery-split-pane-carousel::before,
+  .gallery-split-pane.gallery-split-pane-carousel::after {
+    content: "";
+    flex: 0 0 calc(50% - min(37.5%, 140px) - 1rem);
+    display: block;
+    scroll-snap-align: none;
+  }
+}
+
+/* ----- Reflection Track & Mask ----- */
+.luxury-reflection-wrapper {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2rem 7.5rem 2rem;
+  margin: -2rem -2rem -5.5rem -2rem;
+  box-sizing: border-box;
+}
+
+/*
+  Reflection effect using feature detection.
+  - Supported browsers (Safari/Chromium): native -webkit-box-reflect
+  - Fallback (Firefox etc.): pseudo-element mirrored via scaleY(-1) with mask-image
+*/
+
+@supports (-webkit-box-reflect: below 0px) {
+  .luxury-reflection-track {
+    -webkit-box-reflect: below 4px linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+  }
+  
+  /* Disable expensive backdrop filters inside the reflected track to prevent extreme scroll lag */
+  .luxury-reflection-track .card-base,
+  .luxury-reflection-track .card-badge-pill {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@supports not (-webkit-box-reflect: below 0px) {
+  .luxury-reflection-track {
+    position: relative;
+  }
+
+  .luxury-reflection-track::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: inherit;
+    transform: scaleY(-1);
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+  }
+
+  .luxury-reflection-wrapper .luxury-reflection-track::after {
+    background: var(--background, rgb(27, 27, 27));
+  }
+}
+
+.luxury-reflection-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8rem;
+  background: linear-gradient(to bottom, transparent, var(--background, rgb(27, 27, 27)) 85%);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Disable reflection on mobile/tablet viewports */
+@media (max-width: 1279px) {
+  .luxury-reflection-track {
+    -webkit-box-reflect: none !important;
+  }
+
+  .luxury-reflection-track::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .luxury-reflection-wrapper {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+  }
+
+  .luxury-reflection-fade {
+    display: none !important;
+  }
+}

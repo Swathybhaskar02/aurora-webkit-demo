@@ -1,7 +1,12 @@
 import type { Preview } from "@storybook/react";
 import React from "react";
+import { useGlobals } from "storybook/preview-api";
 import { ThemeProvider } from "../src/components/ThemeProvider.js";
-import "../dist/styles.css"; // Load compiled styles
+import "../src/styles/globals.css"; // Load source styles with Tailwind and theme variables
+const suiteThemeMap: Record<string, string[]> = {
+  ecom: ["warm", "onyx"],
+  portfolio: ["ivory", "frosty"],
+};
 
 const preview: Preview = {
   parameters: {
@@ -16,31 +21,51 @@ const preview: Preview = {
     },
   },
   globalTypes: {
-    theme: {
-      description: "Select Suite & Theme",
-      defaultValue: "ecom-warm",
+    suite: {
+      description: "Select Suite",
+      defaultValue: "ecom",
       toolbar: {
-        title: "Theme / Suite",
+        title: "Suite",
         icon: "circlehollow",
         items: [
-          { value: "ecom-warm", title: "E-Commerce: Warm (Luxury Nude)" },
-          { value: "ecom-onyx", title: "E-Commerce: Onyx (Midnight Luxury)" },
-          { value: "portfolio-ivory", title: "Portfolio: Ivory (Light Elegance)" },
-          { value: "portfolio-frosty", title: "Portfolio: Frosty (Cool Ice)" },
+          { value: "ecom", title: "E-Commerce" },
+          { value: "portfolio", title: "Portfolio" },
         ],
+        dynamicTitle: true,
+      },
+    },
+    theme: {
+      description: "Select Theme (filtered by suite)",
+      defaultValue: "warm",
+      toolbar: {
+        title: "Theme",
+        icon: "circlehollow",
+        items: [
+  { value: "warm", title: "Warm (Luxury Nude)" },
+  { value: "onyx", title: "Onyx (Midnight Luxury)" },
+  { value: "ivory", title: "Ivory (Light Elegance)" },
+  { value: "frosty", title: "Frosty (Cool Ice)" },
+],
         dynamicTitle: true,
       },
     },
   },
   decorators: [
     (Story, context) => {
-      const selected = context.globals.theme || "ecom-warm";
-      const [suite, theme] = selected.split("-");
+      const [{ suite, theme }, updateGlobals] = useGlobals();
+      const selectedSuite = suite;
+      const allowedThemes = suiteThemeMap[selectedSuite] || [];
+      let selectedTheme = theme;
+      if (!allowedThemes.includes(selectedTheme)) {
+        selectedTheme = allowedThemes[0] || "warm";
+        updateGlobals({ theme: selectedTheme });
+      }
       const isGallery = context.id.includes("allvariantsallthemes") || context.id.includes("buttongallery");
+      const isFullscreen = context.parameters.layout === "fullscreen";
 
       return (
-        <ThemeProvider theme={theme as any} suite={suite as any}>
-          <div style={{ padding: isGallery ? "0" : "2rem", minHeight: "100vh", background: "var(--background)", color: "var(--foreground)" }}>
+        <ThemeProvider theme={selectedTheme as any} suite={selectedSuite as any}>
+          <div style={{ padding: isFullscreen || isGallery ? "0" : "2rem", minHeight: "100vh" }}>
             <Story />
           </div>
         </ThemeProvider>

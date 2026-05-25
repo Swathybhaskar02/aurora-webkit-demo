@@ -1,4 +1,4 @@
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type ReactElement, type ReactNode } from "react";
 
 export type EcomThemeType = "warm" | "onyx";
 export type PortfolioThemeType = "ivory" | "frosty";
@@ -16,32 +16,28 @@ const ThemeContext = createContext<ThemeContextProps>({
   suite: "ecom",
 });
 
-export function useThemeContext() {
+export function useThemeContext(): ThemeContextProps {
   return useContext(ThemeContext);
 }
 
-export type ThemeProviderProps =
-  | {
-      suite?: "ecom";
-      theme?: EcomThemeType;
-      children: ReactNode;
-    }
-  | {
-      suite: "portfolio";
-      theme?: PortfolioThemeType;
-      children: ReactNode;
-    };
+export interface ThemeProviderProps {
+  suite?: SuiteType;
+  theme?: ThemeType;
+  children: ReactNode;
+}
 
 export function ThemeProvider({
   theme,
   suite = "ecom",
   children,
-}: ThemeProviderProps) {
+}: ThemeProviderProps): ReactElement {
   const activeTheme = theme || (suite === "portfolio" ? "ivory" : "warm");
 
   return (
     <ThemeContext.Provider value={{ theme: activeTheme, suite }}>
-      <div className={`suite-${suite} theme-${suite}-${activeTheme} min-h-screen bg-background text-foreground transition-colors duration-300`}>
+      <div
+        className={`suite-${suite} theme-${suite}-${activeTheme} min-h-screen bg-background text-foreground transition-colors duration-300`}
+      >
         {children}
       </div>
     </ThemeContext.Provider>

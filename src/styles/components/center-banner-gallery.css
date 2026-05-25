@@ -1,0 +1,139 @@
+/* ==========================================
+   CenterBannerGallery Component Styles
+   ========================================== */
+
+.center-banner-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-4, 1rem);
+  width: 100%;
+}
+
+.center-banner-hero {
+  grid-column: 1 / -1;
+  display: flex;
+}
+
+.center-banner-hero>* {
+  width: 100%;
+}
+
+.center-banner-hero .card-banner-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
+  pointer-events: none;
+}
+
+/* Base Mobile/Tablet Layout hides the grid products and shows carousel */
+.center-banner-grid-items {
+  display: none;
+}
+
+.center-banner-carousel-wrapper {
+  width: 100%;
+  min-width: 0;
+  /* Prevents CSS grid blowout from the wide carousel track */
+}
+
+.center-banner-carousel-track {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-4, 1rem);
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0 2.5rem 0;
+  /* padding for shadows, like split-gallery */
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Hide scrollbar */
+  -ms-overflow-style: none;
+
+  /* Smooth gradient on the edges to fade out scrolling items */
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+}
+
+.center-banner-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.center-banner-carousel-item {
+  flex: 0 0 75%;
+  max-width: 280px;
+  display: flex;
+  /* Allows child ProductCard with height: 100% to stretch properly */
+  flex-direction: column;
+  /* Force GPU acceleration on items to prevent rendering clipping */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Responsive typography for the hero banner inside this specific layout */
+.center-banner-hero .card-banner-title {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.center-banner-hero .card-banner-desc {
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  display: -webkit-box;
+  line-clamp: 4;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.center-banner-hero .card-banner-content {
+  padding: clamp(1rem, 3vw, 2rem);
+  min-height: unset;
+  justify-content: flex-end;
+}
+
+.center-banner-hero .card-banner-action {
+  margin-top: 1rem;
+}
+
+/* Tablet Layout */
+@media (min-width: 768px) {
+  .center-banner-gallery {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-5, 1.5rem);
+  }
+
+  .center-banner-hero {
+    grid-column: 1 / -1;
+    min-height: 20rem;
+  }
+
+  /* Ensure the carousel wrapper spans both columns on tablet */
+  .center-banner-carousel-wrapper {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop Layout - 3 columns, dense flow */
+@media (min-width: 1024px) {
+  .center-banner-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-flow: dense;
+    gap: var(--spacing-6, 2rem);
+  }
+
+  /* On desktop, hide the carousel and show the grid items */
+  .center-banner-carousel-wrapper {
+    display: none;
+  }
+
+  .center-banner-grid-items {
+    display: contents;
+    /* Unwraps the div so items join the CSS Grid */
+  }
+
+  .center-banner-hero {
+    grid-column: 2 / 3;
+    grid-row: 1 / span var(--hero-span, 2);
+    aspect-ratio: 1 / 1;
+    min-height: unset;
+  }
+}

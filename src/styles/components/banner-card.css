@@ -1,0 +1,165 @@
+/* ==========================================
+   BannerCard Component Styles
+   Variants: hero | split | promo
+   Extends .card-base from components/card.css.
+   ========================================== */
+
+.card-banner {
+  display: flex;
+  position: relative;
+}
+
+.card-banner-clickable {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.card-banner-img-container {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.card-banner-img,
+.card-banner-img-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-banner-img-fallback {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface) 50%, transparent) 25%,
+    color-mix(in srgb, var(--surface) 100%, transparent) 50%,
+    color-mix(in srgb, var(--surface) 50%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite linear;
+}
+
+.card-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--banner-overlay-gradient);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.card-banner-content {
+  position: relative;
+  z-index: 10;
+  padding: var(--banner-padding-default);
+  display: flex;
+  flex: 1;
+}
+
+.card-banner-text {
+  flex: 1;
+}
+
+.card-banner-title {
+  font-size: var(--banner-title-size);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 0 0 0.5rem 0;
+  color: var(--foreground);
+}
+
+.card-banner-desc {
+  font-size: var(--banner-desc-size);
+  color: color-mix(in srgb, var(--foreground) 80%, transparent);
+  margin: 0;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+
+/* ----- Variant: Hero ----- */
+.card-banner-hero .card-banner-content {
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: var(--banner-hero-min-height);
+}
+
+.card-banner-hero .card-banner-title,
+.card-banner-hero .card-banner-desc {
+  color: var(--banner-hero-text-color);
+  text-shadow: var(--banner-hero-text-shadow);
+}
+
+/* ----- Variant: Split ----- */
+.card-banner-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: var(--banner-split-min-height);
+}
+
+.card-banner-split .card-banner-img-container {
+  position: relative;
+}
+
+.card-banner-split .card-banner-content {
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ----- Variant: Promo ----- */
+.card-banner-promo {
+  min-height: auto;
+}
+
+.card-banner-promo .card-banner-content {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+}
+
+.card-banner-action {
+  margin-top: 2rem;
+}
+
+.card-banner-promo .card-banner-action {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
+/* ----- Mobile Responsive ----- */
+@media (max-width: 768px) {
+  .card-banner-content {
+    padding: 1.5rem;
+  }
+  
+  .card-banner-title {
+    font-size: 1.75rem;
+  }
+  
+  .card-banner-desc {
+    font-size: 1rem;
+  }
+
+  .card-banner-hero .card-banner-content {
+    min-height: 22rem;
+  }
+  
+  .card-banner-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 16rem auto;
+  }
+
+  .card-banner-promo .card-banner-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+  
+  .card-banner-action {
+    margin-top: 1.25rem;
+    width: 100%;
+  }
+}

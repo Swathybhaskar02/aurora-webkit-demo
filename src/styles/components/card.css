@@ -1,0 +1,123 @@
+/* ==========================================
+   Card Base Styles (Shared Across All Card Components)
+   Includes .card-base, .card-stretched-link, and shared badges.
+   Do NOT add component-specific styles here.
+   ========================================== */
+
+/* ----- Card Base ----- */
+.card-base {
+  position: relative;
+  background: var(--card-bg, linear-gradient(135deg,
+        color-mix(in srgb, var(--surface) 95%, transparent),
+        color-mix(in srgb, var(--surface) 75%, transparent)));
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  border-radius: var(--card-border-radius, 0.75rem);
+  backdrop-filter: var(--card-backdrop-filter, blur(20px) saturate(120%));
+  -webkit-backdrop-filter: var(--card-backdrop-filter, blur(20px) saturate(120%));
+  transition: transform 0.6s var(--transition-timing-function-vault);
+  will-change: transform;
+  box-shadow: var(--card-box-shadow, var(--card-shadow-default));
+  box-sizing: border-box;
+}
+
+/* Hover glow layer — opacity-only transition for zero-repaint animation */
+.card-base::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--accent);
+  box-shadow: var(--card-hover-box-shadow,
+    0 16px 36px -12px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 16px 36px -12px rgba(0, 0, 0, 0.15),
+    var(--card-shadow-hover-highlight));
+  opacity: 0;
+  transition: opacity 0.6s var(--transition-timing-function-vault);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.card-base:hover {
+  transform: translateY(-4px);
+}
+
+.card-base:hover::after {
+  opacity: 1;
+}
+
+/* ----- Stretched Link (A11y) ----- */
+.card-stretched-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.card-stretched-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* ----- Shared Badges ----- */
+/* Pill badge — positioned within product card image, but styles are shared */
+.card-badge-pill {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  padding: 0.2rem 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--badge-pill-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--badge-pill-border);
+  color: var(--badge-pill-color);
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Counter badge — circular badge with ring */
+.card-badge-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--badge-circle-bg);
+  border: 1.5px solid var(--card-counter-ring);
+  color: var(--card-counter-ring);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 0 10px var(--badge-circle-glow), inset 0 1px 0 var(--badge-circle-inset);
+  pointer-events: none;
+}
+
+/* ----- Skeleton Shimmer Animation ----- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.card-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--surface) 50%, transparent) 25%,
+    color-mix(in srgb, var(--surface) 100%, transparent) 50%,
+    color-mix(in srgb, var(--surface) 50%, transparent) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}

@@ -1,0 +1,143 @@
+/* ==========================================
+   CardGallery Component Styles
+   Layout variants: grid | asymmetric | carousel
+   ========================================== */
+
+.gallery-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* overflow-x: hidden; removed to prevent shadow clipping */
+}
+
+.gallery-header {
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.gallery-title {
+  font-size: var(--gallery-title-size, 2.25rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  margin: 0 0 0.75rem 0;
+}
+
+.gallery-subtitle {
+  font-size: var(--gallery-subtitle-size, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--foreground-secondary);
+  margin: 0;
+}
+
+/* ----- Gallery Track ----- */
+.gallery-track {
+  display: grid;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Gap styles */
+.gallery-track.gap-sm {
+  gap: 1rem;
+}
+
+.gallery-track.gap-md {
+  gap: 1.5rem;
+}
+
+.gallery-track.gap-lg {
+  gap: 2rem;
+}
+
+.gallery-track.gap-xl {
+  gap: 3rem;
+}
+
+/* ----- Grid Layout ----- */
+.gallery-grid {
+  grid-template-columns: repeat(var(--gallery-cols-sm, 1), minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: repeat(var(--gallery-cols-md, 2), minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(var(--gallery-cols-lg, 3), minmax(0, 1fr));
+  }
+}
+
+/* ----- Asymmetric Layout ----- */
+.gallery-asymmetric {
+  display: grid;
+  grid-template-columns: 1fr;
+  max-width: var(--gallery-asymmetric-max-width, 960px);
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .gallery-asymmetric {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  
+  /* Stagger every even item */
+  .gallery-asymmetric > *:nth-child(even) {
+    transform: translateY(3rem);
+  }
+  
+  /* If the last item is odd, make it span both columns and center it */
+  .gallery-asymmetric > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 3rem;
+  }
+}
+
+/* ----- Carousel Layout ----- */
+.gallery-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  padding-bottom: 1rem; /* Space for shadows */
+  margin: 0 -1rem; /* Edge bleed */
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gallery-carousel::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.gallery-carousel > * {
+  flex: 0 0 85%;
+  max-width: 320px;
+  scroll-snap-align: center;
+  margin-right: 1rem;
+}
+
+.gallery-carousel > *:last-child {
+  margin-right: 0;
+}
+
+@media (min-width: 768px) {
+  .gallery-carousel > * {
+    flex: 0 0 45%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-carousel > * {
+    flex: 0 0 30%;
+  }
+}

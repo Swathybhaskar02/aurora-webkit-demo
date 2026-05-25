@@ -1,22 +1,48 @@
 .theme-ecom-onyx {
   color-scheme: dark;
-  --background: #0A0A0C;
-  --surface: #141417;
-  --foreground: #FAF9F6;
-  --foreground-secondary: #B5B2AA;
-  --foreground-muted: #706E68;
-  --border: #242429;
-  --accent: #E5CFA0;
+  --font-family-theme: var(--font-family-outfit);
+  font-family: var(--font-family-theme);
+  --background: rgb(27, 27, 27);     /* Exact RGB(27, 27, 27) background */
+  --surface: #252529;               /* Luxury dark charcoal for cards to stand out */
+  --foreground: #FAF9F6;            /* Warm soft white */
+  --foreground-secondary: #E5CFA0;  /* Champagne gold tint */
+  --foreground-muted: #8A8880;
+  --border: #3A3A42;                /* Fine charcoal border */
+  --accent: #E5CFA0;                /* Champagne gold accent */
 
-  --btn-primary-bg: #141417;
+  /* Override card badge tokens for the near-black studio dark experience */
+  --card-img-bg: rgba(8, 8, 10, 0.92);    /* Near-black studio backdrop for product tray */
+  --card-counter-ring: #C8A84B;            /* Warm champagne gold ring (same as root default, explicit for clarity) */
+  --badge-circle-glow: rgba(200, 168, 75, 0.4); /* Slightly stronger glow on dark background */
+  --card-bg: linear-gradient(135deg, 
+    rgba(50, 50, 55, 0.75) 0%, 
+    rgba(30, 30, 35, 0.45) 100%
+  );
+  --card-backdrop-filter: blur(24px) saturate(140%);
+  --card-box-shadow: 
+    0 10px 35px -10px rgba(0, 0, 0, 0.6), 
+    inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  --card-hover-box-shadow: 
+    0 20px 45px -15px rgba(0, 0, 0, 0.85), 
+    inset 0 1px 1px rgba(255, 255, 255, 0.22);
+
+  /* Add luxury textured studio lighting and fine-grain background pattern */
+  background-color: var(--background) !important;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(255, 255, 255, 0.03) 0px, transparent 50%),
+    radial-gradient(at 50% 0%, rgba(255, 255, 255, 0.015) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(255, 255, 255, 0.03) 0px, transparent 50%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.012'/%3E%3C/svg%3E") !important;
+
+  --btn-primary-bg: #252529;
   --btn-primary-fg: #FAF9F6;
-  --btn-primary-border: #242429;
-  --btn-primary-hover-bg: #1E1E22;
+  --btn-primary-border: #3A3A42;
+  --btn-primary-hover-bg: #323238;
   --btn-primary-hover-fg: #E5CFA0;
   --btn-primary-hover-border: #E5CFA0;
 
   --btn-urgency-bg: #FAF9F6;
-  --btn-urgency-fg: #0A0A0C;
+  --btn-urgency-fg: rgb(27, 27, 27);
   --btn-urgency-border: #FAF9F6;
   --btn-urgency-hover-bg: #FFFFFF;
   --btn-urgency-hover-fg: #8A724C;
@@ -30,10 +56,10 @@
   --btn-secondary-hover-fg: #E5CFA0;
   --btn-secondary-hover-border: #E5CFA0;
 
-  --btn-icon-bg: #141417;
+  --btn-icon-bg: #252529;
   --btn-icon-fg: #B5B2AA;
-  --btn-icon-border: #242429;
-  --btn-icon-hover-bg: #141417;
+  --btn-icon-border: #3A3A42;
+  --btn-icon-hover-bg: #252529;
   --btn-icon-hover-fg: #E5CFA0;
   --btn-icon-hover-border: #E5CFA0;
 }

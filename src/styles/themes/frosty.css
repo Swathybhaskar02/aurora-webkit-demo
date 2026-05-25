@@ -1,5 +1,7 @@
 .theme-portfolio-frosty {
   color-scheme: light;
+  --font-family-theme: var(--font-family-outfit);
+  font-family: var(--font-family-theme);
   --background: #F4F6F8;
   --surface: #FFFFFF;
   --foreground: #2D3748;

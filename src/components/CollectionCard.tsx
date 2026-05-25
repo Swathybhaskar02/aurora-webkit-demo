@@ -1,0 +1,79 @@
+import clsx from "clsx";
+import { ChevronRight } from "lucide-react";
+import React, { type ElementType, type HTMLAttributes } from "react";
+
+export interface CollectionCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
+  /** Title of the collection */
+  title: React.ReactNode;
+  /** Image source URL */
+  imageUrl?: string;
+  /** Accessibility text for the image */
+  imageAlt?: string;
+  /** URL reference for navigation */
+  href?: string;
+  /** Custom link component (e.g., Next.js Link) for routing integration */
+  LinkComponent?: ElementType;
+  /** Custom image element slot to override default img element */
+  imageElement?: React.ReactNode;
+  /** Framing style for the collection image */
+  frameVariant?: "dome" | "circle" | "square" | "raw";
+}
+
+export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardProps>(
+  (
+    {
+      title,
+      imageUrl,
+      imageAlt,
+      href,
+      LinkComponent = "a",
+      imageElement,
+      frameVariant = "raw",
+      className,
+      ...rest
+    },
+    ref
+  ) => {
+    return (
+      <div
+        ref={ref}
+        className={clsx("card-base card-collection group relative", className)}
+        {...rest}
+      >
+        <div className="card-collection-content flex flex-col justify-between h-full pr-2">
+          <h3 className="card-collection-title">
+            {href
+              ? React.createElement(
+                  LinkComponent,
+                  { href, className: "card-stretched-link" },
+                  title
+                )
+              : title}
+          </h3>
+          <div>
+            <span className="card-collection-btn" aria-hidden="true">
+              <ChevronRight size={18} />
+            </span>
+          </div>
+        </div>
+        <div className={clsx("card-collection-img-wrapper", `frame-${frameVariant}`)}>
+          {imageElement ? (
+            imageElement
+          ) : (
+            imageUrl && (
+              <img
+                src={imageUrl}
+                alt={imageAlt || (typeof title === "string" ? title : "Collection image")}
+                className="card-collection-img"
+                loading="lazy"
+              />
+            )
+          )}
+        </div>
+      </div>
+    );
+  }
+);
+
+CollectionCard.displayName = "CollectionCard";
+export default CollectionCard;

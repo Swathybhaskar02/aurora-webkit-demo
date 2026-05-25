@@ -1,5 +1,7 @@
 .theme-portfolio-ivory {
   color-scheme: light;
+  --font-family-theme: var(--font-family-cormorant);
+  font-family: var(--font-family-theme);
   --background: #FAF8F5;
   --surface: #FFFFFF;
   --foreground: #1C1917;

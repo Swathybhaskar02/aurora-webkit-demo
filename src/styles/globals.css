@@ -1,5 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap');
+
 @import "tailwindcss";
 @import "./base.css";
+@import "./typography.css";
+@import "./components/button.css";
+@import "./components/card.css";
+@import "./components/collection-card.css";
+@import "./components/product-card.css";
+@import "./components/gallery.css";
+@import "./components/split-gallery.css";
+@import "./components/banner-card.css";
+@import "./components/center-banner-gallery.css";
+@import "./components/navbar.css";
 @import "./suites/ecom.css";
 @import "./suites/portfolio.css";
 @import "./themes/warm.css";

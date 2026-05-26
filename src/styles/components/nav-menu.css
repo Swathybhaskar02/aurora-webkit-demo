@@ -1,0 +1,240 @@
+.aurora-nav-menu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  transform: translateY(10px);
+  width: 90vw;
+  max-width: 1000px;
+  background-color: color-mix(in srgb, var(--surface) 25%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  padding: 2.5rem;
+  display: flex;
+  gap: 3rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  font-family: var(--font-family-theme);
+}
+
+.aurora-nav-menu--open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Left Panel */
+.aurora-nav-menu-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.aurora-nav-menu-tabs {
+  display: inline-flex;
+  background-color: color-mix(in srgb, var(--foreground-muted) 15%, transparent);
+  border-radius: 9999px;
+  padding: 0.25rem;
+  align-self: flex-start;
+}
+
+.aurora-nav-menu-tab {
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--foreground-muted);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  position: relative;
+}
+
+.aurora-nav-menu-tab:hover {
+  color: var(--foreground);
+}
+
+.aurora-nav-menu-tab--active {
+  background-color: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: scale(1.02);
+}
+
+/* Cards */
+.aurora-nav-menu-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ProductCard Overrides for NavMenu */
+.aurora-nav-menu-product {
+  min-height: 80px !important;
+  height: 80px;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  padding: 0.5rem !important; /* Add padding around the entire card */
+  border-radius: 0.75rem !important;
+}
+
+.aurora-nav-menu-product .card-product-img-container {
+  width: 64px !important;
+  min-width: 64px !important;
+  height: 64px !important;
+  flex: none;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0.5rem !important; /* Round all corners since it's inset */
+}
+
+.aurora-nav-menu-product .card-product-img-container img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.aurora-nav-menu-product .card-product-info {
+  padding: 0 2.5rem 0 1rem !important; /* Remove top/bottom padding, keep right padding for arrow */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.aurora-nav-menu-product h3,
+.aurora-nav-menu-product .card-product-title {
+  font-size: 1rem !important;
+  margin-bottom: 0.25rem !important;
+}
+
+.aurora-nav-menu-product p,
+.aurora-nav-menu-product .card-product-subtitle {
+  font-size: 0.8rem !important;
+  margin: 0 !important;
+}
+
+.aurora-nav-menu-product .card-product-price {
+  display: none !important;
+}
+
+/* Overlay Arrow Circle */
+.aurora-nav-menu-product-arrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground-muted);
+  pointer-events: none; /* Let clicks pass to the card link */
+  transition: all 0.2s ease;
+}
+
+/* Use the group class that the ProductCard gets to trigger hover on adjacent sibling */
+.group:hover + .aurora-nav-menu-product-arrow,
+.aurora-nav-menu-product:hover + .aurora-nav-menu-product-arrow {
+  background-color: var(--accent);
+  color: var(--background);
+  border-color: var(--accent);
+  transform: translateY(-50%) translateX(2px);
+}
+
+/* Right Panel */
+.aurora-nav-menu-right {
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Grid */
+.aurora-nav-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.aurora-nav-menu-grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1.25rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.aurora-nav-menu-grid-item:hover {
+  background-color: color-mix(in srgb, var(--foreground-muted) 5%, transparent);
+}
+
+.aurora-nav-menu-grid-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.aurora-nav-menu-grid-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+/* CTA */
+.aurora-nav-menu-cta {
+  margin-top: auto;
+  background: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 80%, black) 100%);
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  color: #FFFDF8;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.aurora-nav-menu-cta-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.aurora-nav-menu-cta-btn {
+  background-color: #3D3225;
+  color: #FFFDF8;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background-color 0.2s ease;
+}
+
+.aurora-nav-menu-cta-btn:hover {
+  background-color: #1A1510;
+}

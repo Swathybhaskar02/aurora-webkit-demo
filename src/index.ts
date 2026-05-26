@@ -45,3 +45,13 @@ export {
   type NavBarProps,
   type NavItem,
 } from "./components/NavBar";
+
+export {
+  NavMenu,
+  type NavMenuProps,
+  type NavMenuConfig,
+  type NavMenuCard,
+  type NavMenuGridItem,
+  type NavMenuCTA,
+  type NavMenuTabGroup,
+} from "./components/NavMenu";

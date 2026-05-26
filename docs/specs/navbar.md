@@ -39,22 +39,31 @@ The transition between the two layout states relies on hardware acceleration to 
 ```css
 .aurora-navbar {
   /* ... layout properties ... */
+  /* DO NOT use transform: translateZ(0) here, it creates a stacking context that traps child backdrop-filters */
   transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
               margin 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              width 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              top 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              border-radius 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
-              backdrop-filter 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateZ(0); /* Force hardware acceleration */
-  will-change: padding, margin, width, top, background-color, backdrop-filter;
+              /* ... */
+}
+
+/* Background layer for the navbar to prevent backdrop-filter trapping */
+.aurora-navbar::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background-color: var(--surface);
+  /* transition background, border, and backdrop-filter here */
+}
+
+.aurora-navbar--scrolled::before {
+  background-color: color-mix(in srgb, var(--surface) 25%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
 }
 ```
 
 > [!IMPORTANT]
-> The `transition` property explicitly targets layout shifts. Do NOT use `transition: all`. Using `all` alongside `backdrop-filter` causes severe GPU stuttering on Chromium and WebKit when hover events occur on child nodes.
+> The `backdrop-filter` and `background-color` must be strictly applied to a `::before` pseudo-element. Applying `backdrop-filter` directly to `.aurora-navbar` creates a rendering root in WebKit/Blink that prevents absolute children (like `NavMenu`) from blurring the document body behind them.
 
 ---
 

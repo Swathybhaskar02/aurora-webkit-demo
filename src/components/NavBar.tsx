@@ -2,10 +2,12 @@ import React, { FC, useState, useEffect } from "react";
 import { Button } from "./Button";
 import { TrichyGold } from "./brands/TrichyGold";
 import { User, ShoppingCart, Search } from "lucide-react";
+import { NavMenu, NavMenuConfig } from "./NavMenu";
 
 export interface NavItem {
   label: string;
   href: string;
+  navMenu?: NavMenuConfig;
 }
 
 export interface NavBarProps {
@@ -44,9 +46,25 @@ export const NavBar: FC<NavBarProps> = ({ items = [], actions }) => {
         {items.length > 0 && (
           <div className="aurora-navbar-menu">
             {items.map((item, index) => (
-              <a key={index} href={item.href} className="aurora-navbar-link">
-                {item.label}
-              </a>
+              <div 
+                key={index} 
+                className="aurora-navbar-item-wrapper" 
+                onMouseEnter={(e) => {
+                  const menu = e.currentTarget.querySelector('.aurora-nav-menu');
+                  if (menu) menu.classList.add('aurora-nav-menu--open');
+                }}
+                onMouseLeave={(e) => {
+                  const menu = e.currentTarget.querySelector('.aurora-nav-menu');
+                  if (menu) menu.classList.remove('aurora-nav-menu--open');
+                }}
+              >
+                <a href={item.href} className="aurora-navbar-link" style={{ display: 'inline-block' }}>
+                  {item.label}
+                </a>
+                {item.navMenu && (
+                  <NavMenu config={item.navMenu} isOpen={false} />
+                )}
+              </div>
             ))}
           </div>
         )}

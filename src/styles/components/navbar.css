@@ -357,12 +357,28 @@
   color: var(--accent);
 }
 
+/* Live Gold Rate Ticker styles */
+.aurora-navbar-ticker {
+  height: 32px;
+  box-sizing: border-box;
+  background-color: var(--btn-primary-bg, #3d3225);
+  color: var(--accent, #e5cfa0);
+  font-size: 0.72rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 15%, transparent);
+}
+
 /* Responsive Non-Sticky Mobile Header styling */
 @media (max-width: 768px) {
   .aurora-navbar,
   .aurora-navbar.aurora-navbar--scrolled {
     position: absolute !important;
-    top: 0 !important;
+    top: 32px !important; /* Push down to clear the 32px ticker */
     left: 0 !important;
     right: 0 !important;
     margin: 0 !important;

@@ -1,0 +1,976 @@
+/* ==========================================================================
+   E-Commerce Premium Drawers, Modals & Calculator Styles (Onyx & Gold Theme)
+   ========================================================================== */
+
+/* Backdrops & Overlays */
+.tg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tg-overlay--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tg-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tg-drawer--open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.tg-drawer-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tg-drawer-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--foreground);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tg-drawer-close {
+  background: transparent;
+  border: none;
+  color: var(--foreground-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.tg-drawer-close:hover {
+  background: var(--border);
+  color: var(--foreground);
+}
+
+.tg-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tg-drawer-footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-hover);
+}
+
+/* Drawer Item Cards */
+.tg-drawer-item {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-drawer-item-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--background);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-drawer-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tg-drawer-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tg-drawer-item-title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.tg-drawer-item-subtitle {
+  font-size: 0.8rem;
+  color: var(--foreground-muted);
+  margin: 2px 0 0 0;
+}
+
+.tg-drawer-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.tg-quantity-control {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tg-quantity-btn {
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tg-quantity-btn:hover {
+  background: var(--border);
+}
+
+.tg-quantity-val {
+  width: 32px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tg-item-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--error, #ff4d4d);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.tg-item-remove-btn:hover {
+  opacity: 0.8;
+}
+
+.tg-drawer-item-price {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+/* Empty Drawer State */
+.tg-drawer-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60%;
+  color: var(--foreground-muted);
+  text-align: center;
+  gap: 1rem;
+}
+
+.tg-drawer-empty-icon {
+  color: var(--border);
+}
+
+/* Pricing Summary Panel */
+.tg-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.5rem;
+  color: var(--foreground-muted);
+}
+
+.tg-summary-row--total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.tg-summary-row-val {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.tg-summary-row--total .tg-summary-row-val {
+  color: var(--accent);
+}
+
+.tg-drawer-checkout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #25D366;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 0.85rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+.tg-drawer-checkout-btn:hover {
+  background: #20ba5a;
+  transform: translateY(-1px);
+}
+
+/* Quick View Modal styling */
+.tg-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  max-width: 800px;
+  width: 90%;
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  z-index: 1002;
+  border-radius: 12px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+}
+
+.tg-modal--open {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.tg-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.tg-modal-close:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.tg-modal-left {
+  flex: 1;
+  background: var(--background);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+  min-height: 350px;
+}
+
+.tg-modal-img-wrapper {
+  width: 100%;
+  max-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tg-modal-img-wrapper img {
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.tg-modal-right {
+  flex: 1.2;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.tg-modal-title {
+  font-size: 1.75rem;
+  font-weight: 300;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.tg-modal-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.tg-modal-desc {
+  font-size: 0.9rem;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+  margin: 1.25rem 0;
+}
+
+.tg-modal-specs {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  margin: 1rem 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tg-modal-spec-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.tg-modal-spec-label {
+  color: var(--foreground-muted);
+}
+
+.tg-modal-spec-val {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.tg-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .tg-modal {
+    flex-direction: column;
+    width: 95%;
+    max-height: 85vh;
+  }
+  
+  .tg-modal-left {
+    min-height: 200px;
+    padding: 1rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .tg-modal-img-wrapper img {
+    max-height: 180px;
+  }
+  
+  .tg-modal-right {
+    padding: 1.5rem;
+    max-height: calc(85vh - 200px);
+  }
+  
+  .tg-modal-title {
+    font-size: 1.35rem;
+  }
+}
+
+/* Custom Inquiry Interactive Form */
+.tg-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.tg-form-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--foreground-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.tg-form-input, .tg-form-select, .tg-form-textarea {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 0.75rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+
+.tg-form-input:focus, .tg-form-select:focus, .tg-form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.tg-form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Custom Customiser Options Choice Group */
+.tg-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.tg-choice-btn {
+  background: var(--background);
+  border: 1px solid var(--border);
+  color: var(--foreground-muted);
+  padding: 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.tg-choice-btn:hover {
+  border-color: var(--foreground-muted);
+  color: var(--foreground);
+}
+
+.tg-choice-btn--active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(197, 160, 89, 0.08); /* Light gold overlay tint */
+}
+
+/* Upload Area Style */
+.tg-upload-area {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 1.25rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tg-upload-area:hover {
+  border-color: var(--accent);
+}
+
+.tg-upload-icon {
+  color: var(--foreground-muted);
+}
+
+.tg-upload-text {
+  font-size: 0.8rem;
+  color: var(--foreground-muted);
+}
+
+.tg-upload-filename {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Success Confetti Style Overlay */
+.tg-success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  gap: 1.25rem;
+  height: 80%;
+}
+
+.tg-success-icon {
+  background: rgba(37, 211, 102, 0.1);
+  color: #25D366;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.tg-success-title {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.tg-success-desc {
+  font-size: 0.9rem;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Gold Price Calculator Widget Styles */
+.tg-calculator-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin: 4rem auto;
+  max-width: 900px;
+}
+
+.tg-calculator-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+}
+
+@media (max-width: 768px) {
+  .tg-calculator-card {
+    padding: 1.5rem;
+    margin: 2rem 1rem;
+  }
+  .tg-calculator-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.tg-calculator-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.tg-calculator-right {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tg-calc-title {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin: 0 0 0.5rem 0;
+  color: var(--foreground);
+}
+
+.tg-calc-subtitle {
+  font-size: 0.85rem;
+  color: var(--foreground-muted);
+  margin: 0 0 1.5rem 0;
+}
+
+.tg-calc-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.tg-calc-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  color: var(--foreground-muted);
+}
+
+.tg-calc-row--final {
+  border-top: 1px solid var(--border);
+  padding-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.tg-calc-row-val {
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.tg-calc-row--final .tg-calc-row-val {
+  color: var(--accent);
+}
+
+.tg-lock-btn {
+  background: var(--accent);
+  color: var(--surface);
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.tg-lock-btn:hover {
+  background: var(--accent-hover, #d4b26f);
+  transform: translateY(-1px);
+}
+
+/* Custom styles for hover action overlays on Product Cards */
+.tg-product-card-overlay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: calc(100% - 2rem);
+  padding: 0 1rem;
+}
+
+.tg-overlay-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(26, 26, 26, 0.95);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  backdrop-filter: blur(4px);
+}
+
+.tg-overlay-btn:hover {
+  background: var(--accent);
+  color: var(--background);
+  border-color: var(--accent);
+}
+
+.tg-overlay-btn-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(26, 26, 26, 0.95);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.tg-overlay-btn-icon:hover, .tg-overlay-btn-icon.active {
+  background: rgba(255, 77, 77, 0.15);
+  color: #ff4d4d;
+  border-color: #ff4d4d;
+}
+
+/* Custom badge positioning for navbar icon count badges */
+.tg-navbar-icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--foreground);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.tg-navbar-icon-btn:hover {
+  background: var(--border);
+}
+
+.tg-badge-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+/* Redesigned Floating WhatsApp Button */
+.tg-whatsapp-float-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 1.5rem;
+  z-index: 100;
+  pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+  .tg-whatsapp-float-container {
+    bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    right: 1rem;
+  }
+}
+
+.tg-whatsapp-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #25D366;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tg-whatsapp-circle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+}
+
+.tg-whatsapp-dismiss {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--foreground-muted);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-size: 0.6rem;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.tg-whatsapp-dismiss:hover {
+  background: var(--error, #ff4d4d);
+  color: white;
+  border-color: var(--error, #ff4d4d);
+}
+
+/* Make entire product card clickable and scale beautifully on hover */
+.card-product {
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* ==========================================================================
+   Sacred Unions: Wedding Thali Gallery Alternating Split Row Styles
+   ========================================================================== */
+
+.tg-thali-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  margin-top: 2rem;
+}
+
+.tg-thali-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: 530px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.tg-thali-row:hover {
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+}
+
+.tg-thali-row--reversed {
+  flex-direction: row-reverse;
+}
+
+.tg-thali-banner-wrapper {
+  width: 50%;
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.tg-thali-banner-wrapper .card-banner {
+  border-radius: 0 !important;
+  border: none !important;
+  height: 100% !important;
+  transform: none !important;
+}
+
+.tg-thali-banner-wrapper .card-banner:hover {
+  transform: none !important;
+}
+
+.tg-thali-banner-wrapper .card-banner::after {
+  display: none !important;
+}
+
+.tg-thali-banner-wrapper .card-banner-content {
+  min-height: 100% !important;
+}
+
+.tg-thali-products-wrapper {
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 2.5rem;
+  background: color-mix(in srgb, var(--surface-hover) 40%, transparent);
+  box-sizing: border-box;
+}
+
+.tg-thali-products-desktop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-height: 100%;
+  overflow: visible;
+}
+
+.tg-thali-product-item {
+  width: 100%;
+}
+
+.tg-thali-products-mobile-track {
+  display: none;
+}
+
+/* Responsive Mobile Layout Stacking */
+@media (max-width: 768px) {
+  .tg-thali-gallery {
+    gap: 2.5rem;
+  }
+
+  .tg-thali-row, .tg-thali-row--reversed {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+
+  .tg-thali-banner-wrapper {
+     width: 100% !important;
+     height: 320px !important;
+   }
+
+  .tg-thali-products-wrapper {
+    width: 100% !important;
+    height: auto !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  .tg-thali-products-desktop-list {
+    display: none !important;
+  }
+
+  .tg-thali-products-mobile-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 1rem !important;
+    padding: 0.5rem 0.25rem 1rem !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+
+  .tg-thali-products-mobile-track::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .tg-thali-products-mobile-item {
+    width: 220px !important;
+    flex-shrink: 0 !important;
+  }
+}
+

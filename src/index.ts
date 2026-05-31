@@ -62,3 +62,11 @@ export {
   type TimelineGalleryProps,
   type TimelineNode,
 } from "./components/TimelineGallery";
+
+export { QuickViewModal, type QuickViewModalProps, type QuickViewProduct } from "./components/QuickViewModal";
+export { CartDrawer, type CartDrawerProps, type CartItem } from "./components/CartDrawer";
+export { WishlistDrawer, type WishlistDrawerProps, type WishlistItem } from "./components/WishlistDrawer";
+export { CustomInquiryDrawer, type CustomInquiryDrawerProps } from "./components/CustomInquiryDrawer";
+export { GoldCalculator } from "./components/GoldCalculator";
+export { TrichyGoldLandingPage } from "./components/TrichyGoldLandingPage";
+export { AlternatingSplitGallery, type AlternatingSplitGalleryProps, type SplitGalleryCollection, type SplitGalleryProduct } from "./components/AlternatingSplitGallery";

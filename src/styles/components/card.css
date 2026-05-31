@@ -39,6 +39,7 @@
 
 .card-base:hover {
   transform: translateY(-4px);
+  z-index: 10;
 }
 
 .card-base:hover::after {

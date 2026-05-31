@@ -108,7 +108,12 @@ export const NavBar: FC<NavBarProps> = ({ items = [], actions }) => {
       label: "Wishlist",
       icon: <Heart size={20} />,
       onClick: () => {
-        console.log("Wishlist clicked");
+        const wishlistButton = document.querySelector('[aria-label="Wishlist"]') as HTMLButtonElement;
+        if (wishlistButton) {
+          wishlistButton.click();
+        } else {
+          console.log("Wishlist clicked");
+        }
       },
     },
     {
@@ -125,6 +130,10 @@ export const NavBar: FC<NavBarProps> = ({ items = [], actions }) => {
 
   return (
     <>
+      <div className="aurora-navbar-ticker">
+        <span>Today's Gold Rate: 22KT Gold: $72.50/g | 18KT Gold: $59.80/g • Lock Rate Now</span>
+      </div>
+
       <nav className={`aurora-navbar ${isScrolled ? "aurora-navbar--scrolled" : ""}`}>
         <div className="aurora-navbar-container">
           <div className="aurora-navbar-brand">

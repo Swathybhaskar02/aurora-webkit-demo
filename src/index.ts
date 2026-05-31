@@ -13,15 +13,9 @@ export {
   type SuiteType,
 } from "./components/ThemeProvider";
 
-export {
-  CollectionCard,
-  type CollectionCardProps,
-} from "./components/CollectionCard";
+export { CollectionCard, type CollectionCardProps } from "./components/CollectionCard";
 
-export {
-  ProductCard,
-  type ProductCardProps,
-} from "./components/ProductCard";
+export { ProductCard, type ProductCardProps } from "./components/ProductCard";
 
 export {
   CardGallery,
@@ -30,21 +24,11 @@ export {
   type GalleryGap,
 } from "./components/CardGallery";
 
-export {
-  SplitCardGallery,
-  type SplitCardGalleryProps,
-} from "./components/SplitCardGallery";
+export { SplitCardGallery, type SplitCardGalleryProps } from "./components/SplitCardGallery";
 
-export {
-  BannerCard,
-  type BannerCardProps,
-} from "./components/BannerCard";
+export { BannerCard, type BannerCardProps } from "./components/BannerCard";
 
-export {
-  NavBar,
-  type NavBarProps,
-  type NavItem,
-} from "./components/NavBar";
+export { NavBar, type NavBarProps, type NavItem } from "./components/NavBar";
 
 export {
   NavMenu,
@@ -55,3 +39,26 @@ export {
   type NavMenuCTA,
   type NavMenuTabGroup,
 } from "./components/NavMenu";
+
+export { Badge, type BadgeProps } from "./components/Badge";
+export { LoadingSpinner, type LoadingSpinnerProps } from "./components/LoadingSpinner";
+export { Skeleton, type SkeletonProps } from "./components/Skeleton";
+export { Image, type ImageProps } from "./components/Image";
+export {
+  ImageCarousel,
+  type ImageCarouselProps,
+  ProductCarousel,
+  type ProductCarouselProps,
+} from "./components/Carousel";
+export { Pagination, type PaginationProps } from "./components/Pagination";
+export {
+  Footer,
+  type FooterProps,
+  type FooterLinkGroup,
+  type FooterSocialLink,
+} from "./components/Footer";
+export {
+  TimelineGallery,
+  type TimelineGalleryProps,
+  type TimelineNode,
+} from "./components/TimelineGallery";

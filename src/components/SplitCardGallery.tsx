@@ -80,12 +80,7 @@ export const SplitCardGallery = React.forwardRef<HTMLDivElement, SplitCardGaller
     );
 
     return (
-      <div
-        ref={ref}
-        className={clsx("gallery-container", className)}
-        style={style}
-        {...rest}
-      >
+      <div ref={ref} className={clsx("gallery-container", className)} style={style} {...rest}>
         {(title || subtitle) && (
           <div className="gallery-header">
             {title && <h2 className="gallery-title">{title}</h2>}
@@ -95,9 +90,7 @@ export const SplitCardGallery = React.forwardRef<HTMLDivElement, SplitCardGaller
 
         {enableReflection ? (
           <div className="luxury-reflection-wrapper">
-            <div className="luxury-reflection-track">
-              {galleryContent}
-            </div>
+            <div className="luxury-reflection-track">{galleryContent}</div>
             <div className="luxury-reflection-fade" />
           </div>
         ) : (

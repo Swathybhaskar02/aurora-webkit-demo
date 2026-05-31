@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import '../styles/components/nav-menu.css';
-import { ProductCard } from './ProductCard';
+import React, { useState } from "react";
+import "../styles/components/nav-menu.css";
+import { ProductCard } from "./ProductCard";
 
 export interface NavMenuCard {
   title: string;
@@ -41,13 +41,13 @@ export interface NavMenuProps {
 export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
 
-  const currentCards = config.tabGroups && config.tabGroups.length > 0 
-    ? config.tabGroups[activeTabIndex].cards 
-    : (config.cards || []);
+  const currentCards =
+    config.tabGroups && config.tabGroups.length > 0
+      ? config.tabGroups[activeTabIndex].cards
+      : config.cards || [];
 
   return (
-    <div className={`aurora-nav-menu ${isOpen ? 'aurora-nav-menu--open' : ''}`}>
-      
+    <div className={`aurora-nav-menu ${isOpen ? "aurora-nav-menu--open" : ""}`}>
       {/* Left Panel: Tabs & Cards */}
       <div className="aurora-nav-menu-left">
         {config.tabGroups && config.tabGroups.length > 0 && (
@@ -56,7 +56,7 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
               <button
                 key={idx}
                 type="button"
-                className={`aurora-nav-menu-tab ${idx === activeTabIndex ? 'aurora-nav-menu-tab--active' : ''}`}
+                className={`aurora-nav-menu-tab ${idx === activeTabIndex ? "aurora-nav-menu-tab--active" : ""}`}
                 onClick={() => setActiveTabIndex(idx)}
               >
                 {tab.label}
@@ -64,10 +64,10 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
             ))}
           </div>
         )}
-        
+
         <div className="aurora-nav-menu-cards">
           {currentCards.map((card, idx) => (
-            <div key={idx} style={{ position: 'relative' }}>
+            <div key={idx} style={{ position: "relative" }}>
               <ProductCard
                 className="aurora-nav-menu-product"
                 title={card.title}
@@ -79,7 +79,16 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
                 imagePosition="left"
               />
               <div className="aurora-nav-menu-product-arrow">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </div>
@@ -100,7 +109,7 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
             ))}
           </div>
         )}
-        
+
         {config.cta && (
           <div className="aurora-nav-menu-cta">
             <h3 className="aurora-nav-menu-cta-title">{config.cta.title}</h3>
@@ -110,7 +119,6 @@ export const NavMenu: React.FC<NavMenuProps> = ({ isOpen, config }) => {
           </div>
         )}
       </div>
-
     </div>
   );
 };

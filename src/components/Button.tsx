@@ -5,6 +5,7 @@
 
 import clsx from "clsx";
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { Badge } from "./Badge";
 
 export type ButtonVariant = "primary" | "urgency" | "secondary" | "icon";
 export type ButtonShape = "rect" | "rounded" | "pill";
@@ -15,6 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   loading?: boolean;
   icon?: ReactNode;
   iconPosition?: "left" | "right";
+  badgeCount?: number | string;
   children?: ReactNode;
   fullWidth?: boolean;
   title?: string;
@@ -29,6 +31,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       disabled = false,
       icon,
       iconPosition = "left",
+      badgeCount,
       children,
       fullWidth = false,
       className,
@@ -68,18 +71,21 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         className={buttonClasses}
         {...rest}
       >
-        {loading ? (
-          <span className="flex items-center gap-2">
+        <span className="flex items-center gap-2">
+          {loading && (
             <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
-            {!isIconOnly && content && <span>{content}</span>}
-          </span>
-        ) : (
-          <span className="flex items-center gap-2">
-            {!loading && icon && iconPosition === "left" && <span className="flex-shrink-0">{icon}</span>}
-            {content && <span>{content}</span>}
-            {!loading && icon && iconPosition === "right" && <span className="flex-shrink-0">{icon}</span>}
-          </span>
-        )}
+          )}
+          {!loading && icon && iconPosition === "left" && (
+            <span className="flex-shrink-0">{icon}</span>
+          )}
+          {!isIconOnly && content && <span>{content}</span>}
+          {!loading && icon && iconPosition === "right" && (
+            <span className="flex-shrink-0">{icon}</span>
+          )}
+          {badgeCount !== undefined && badgeCount !== "" && (
+            <Badge variant="counter" count={badgeCount} className="btn-badge-overlay" />
+          )}
+        </span>
       </button>
     );
   }

@@ -72,6 +72,10 @@
   justify-content: center;
 }
 
+.aurora-navbar-item-wrapper {
+  /* removed position: relative so mega menu centers to the navbar */
+}
+
 .aurora-navbar-link {
   color: var(--foreground);
   text-decoration: none;
@@ -83,7 +87,19 @@
   position: relative;
 }
 
-.aurora-navbar-link:hover {
+/* Localized invisible bridge to prevent hover gap flicker */
+.aurora-navbar-link::before {
+  content: '';
+  position: absolute;
+  bottom: -1rem;
+  left: 0;
+  right: 0;
+  height: 1rem;
+  background: transparent;
+}
+
+.aurora-navbar-link:hover,
+.aurora-navbar-item-wrapper:hover .aurora-navbar-link {
   color: var(--accent);
 }
 
@@ -98,7 +114,8 @@
   transition: width 0.3s ease;
 }
 
-.aurora-navbar-link:hover::after {
+.aurora-navbar-link:hover::after,
+.aurora-navbar-item-wrapper:hover .aurora-navbar-link::after {
   width: 100%;
 }
 
@@ -209,18 +226,169 @@
   color: var(--foreground);
   font-family: inherit;
   font-size: 1rem;
-  width: calc(100% - 3rem);
-  padding-right: 1rem;
+  width: 0;
+  padding-right: 0;
   opacity: 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .aurora-navbar-search:hover .aurora-navbar-search-input,
 .aurora-navbar-search:focus-within .aurora-navbar-search-input {
   opacity: 1;
-  transition-delay: 0.15s;
+  width: 12rem;
+  padding-right: 1rem;
+  transition-delay: 0.1s;
 }
 
 .aurora-navbar-search-input::placeholder {
   color: var(--foreground-muted);
 }
+
+/* Compact NavBar for short displays (like height <= 700px) */
+@media (max-height: 700px) {
+  .aurora-navbar {
+    padding: 0.5rem 2rem;
+  }
+  
+  .aurora-navbar--scrolled {
+    top: 0.5rem;
+    padding: 0.4rem 1.5rem;
+  }
+
+  .aurora-navbar-brand svg {
+    width: 90px !important;
+    height: 50px !important;
+  }
+  
+  .aurora-navbar--scrolled .aurora-navbar-brand svg {
+    width: 75px !important;
+    height: 41px !important;
+  }
+}
+
+/* ==========================================
+   Mobile Bottom Navigation Bar
+   ========================================== */
+.aurora-mobile-bottom-nav {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  left: 1.5rem;
+  right: 1.5rem;
+  height: 64px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 32px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  z-index: 100;
+  display: none; /* Hidden on desktop */
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .aurora-mobile-bottom-nav {
+    display: block;
+  }
+}
+
+.aurora-mobile-bottom-nav-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  height: 100%;
+  position: relative;
+  padding: 0 0.75rem;
+  box-sizing: border-box;
+}
+
+.aurora-mobile-bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--foreground-secondary);
+  font-family: var(--font-family-theme);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  height: 100%;
+}
+
+.aurora-mobile-bottom-nav-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  color: currentColor;
+}
+
+.aurora-mobile-bottom-nav-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  margin-top: 4px;
+  opacity: 1;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  color: currentColor;
+}
+
+/* Active State: Raised Circle with Accent Background */
+.aurora-mobile-bottom-nav-item.active {
+  color: var(--accent);
+}
+
+.aurora-mobile-bottom-nav-item.active .aurora-mobile-bottom-nav-icon-wrapper {
+  transform: translateY(-16px);
+  background-color: var(--accent);
+  color: var(--surface);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.aurora-mobile-bottom-nav-item.active .aurora-mobile-bottom-nav-label {
+  transform: translateY(-4px);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Responsive Non-Sticky Mobile Header styling */
+@media (max-width: 768px) {
+  .aurora-navbar,
+  .aurora-navbar.aurora-navbar--scrolled {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+  }
+
+  .aurora-navbar::before,
+  .aurora-navbar.aurora-navbar--scrolled::before {
+    display: none !important;
+  }
+
+  .aurora-navbar-container {
+    justify-content: center !important;
+  }
+
+  .aurora-navbar-actions {
+    display: none !important;
+  }
+
+  .aurora-navbar-menu {
+    display: none !important;
+  }
+}
+

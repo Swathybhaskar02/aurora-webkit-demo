@@ -1,0 +1,192 @@
+.timeline-gallery-container {
+  position: relative;
+  width: 100%;
+}
+
+.timeline-gallery-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.timeline-gallery-nav {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8rem 2rem 1rem;
+  flex-shrink: 0;
+  background: linear-gradient(to bottom, var(--surface) 0%, color-mix(in srgb, var(--surface) 80%, transparent) 50%, transparent 100%);
+}
+
+.timeline-gallery-nav-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.timeline-gallery-nav-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  gap: 0.75rem;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--foreground-muted);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+/* Connects to the next dot dynamically */
+.timeline-gallery-nav-item::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background-color: var(--border);
+  z-index: -1;
+}
+
+/* Hide the line on the last dot */
+.timeline-gallery-nav-item:last-child::after {
+  display: none;
+}
+
+.timeline-gallery-nav-item:hover {
+  color: var(--foreground);
+}
+
+.timeline-gallery-nav-item.active {
+  color: var(--accent);
+}
+
+/* Animate the inner elements instead of the parent so the connecting line doesn't move */
+.timeline-gallery-nav-dot,
+.timeline-gallery-nav-label {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+
+.timeline-gallery-nav-item:hover .timeline-gallery-nav-dot {
+  transform: scale(1.2);
+}
+
+.timeline-gallery-nav-item.active .timeline-gallery-nav-dot {
+  transform: scale(1.5);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px var(--background), 0 0 20px 2px var(--accent);
+}
+
+.timeline-gallery-nav-item.active .timeline-gallery-nav-label {
+  transform: scale(1.05);
+}
+
+.timeline-gallery-nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background-color: var(--background);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 0 4px var(--background);
+}
+
+
+.timeline-gallery-nav-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+.timeline-gallery-nav-item.active .timeline-gallery-nav-label {
+  opacity: 1;
+}
+
+.timeline-gallery-track {
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.timeline-gallery-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 1rem 2rem 2rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .timeline-gallery-nav {
+    padding: 2.25rem 1rem 1rem; /* Reduced padding since top mobile header is non-sticky */
+  }
+
+  .timeline-gallery-nav-track {
+    gap: 1rem;
+    padding: 0 0.75rem; /* Prevents first and last labels from clipping at viewport edges */
+  }
+
+  .timeline-gallery-nav-item::after {
+    width: calc(100% + 1rem); /* Extend connecting line to bridge the 1rem flex gap */
+  }
+
+  .timeline-gallery-nav-label {
+    font-size: clamp(0.6rem, 2.5vw, 0.72rem); /* Dynamic scale based on viewport width */
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    max-width: 85px;
+  }
+
+  .timeline-gallery-panel {
+    padding: 0.5rem 0.25rem 0;
+  }
+
+  /* Hide redundant gallery header on mobile — the timeline nav already shows the section name */
+  .timeline-gallery-panel .gallery-header {
+    display: none;
+  }
+}
+
+/* Support for legacy or extremely short displays (like 1024x564) */
+@media (max-height: 700px) and (min-width: 769px) {
+  .timeline-gallery-nav {
+    padding-top: 5.5rem;
+    /* Clear the compact 64px NavBar */
+    padding-bottom: 0.5rem;
+  }
+
+  .timeline-gallery-panel {
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .timeline-gallery-panel .gallery-header {
+    margin-bottom: 0.5rem;
+  }
+
+  .timeline-gallery-panel .gallery-title {
+    margin-bottom: 0.1rem;
+  }
+}

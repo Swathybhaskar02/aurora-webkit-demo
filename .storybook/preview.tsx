@@ -10,6 +10,7 @@ const suiteThemeMap: Record<string, string[]> = {
 
 const preview: Preview = {
   parameters: {
+    layout: 'fullscreen',
     controls: {
       matchers: {
         color: /(background|color)$/i,

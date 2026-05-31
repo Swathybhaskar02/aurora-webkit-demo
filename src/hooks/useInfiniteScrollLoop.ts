@@ -8,7 +8,10 @@ import React from "react";
  * @param trackRef Reference to the scrolling container
  * @param speed Speed of the auto-scroll
  */
-export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement | null>, speed: number = 0.5) {
+export function useInfiniteScrollLoop(
+  trackRef: React.RefObject<HTMLDivElement | null>,
+  speed: number = 0.5
+) {
   React.useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -41,10 +44,10 @@ export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement |
 
     const handleScroll = () => {
       if (jumpDistance === 0) calculateDistance();
-      
+
       const scrollLeft = track.scrollLeft;
-      
-      // Use 'scroll' event instead of 'scrollend' to seamlessly loop 
+
+      // Use 'scroll' event instead of 'scrollend' to seamlessly loop
       // even while the user is actively scrolling/swiping!
       if (scrollLeft < jumpDistance * 0.2) {
         track.scrollLeft = scrollLeft + jumpDistance;
@@ -64,6 +67,10 @@ export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement |
     };
 
     const autoScroll = () => {
+      if (!track || track.offsetParent === null || speed === 0) {
+        animationFrameId = requestAnimationFrame(autoScroll);
+        return;
+      }
       // Only auto-scroll if not paused, user isn't swiping/scrolling, and distance is valid
       if (!isPaused && !isUserScrolling && jumpDistance > 0) {
         exactScrollLeft += speed;
@@ -78,14 +85,18 @@ export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement |
     // Start auto-scroll loop
     animationFrameId = requestAnimationFrame(autoScroll);
 
-    const pause = () => { isPaused = true; };
-    const play = () => { isPaused = false; };
+    const pause = () => {
+      isPaused = true;
+    };
+    const play = () => {
+      isPaused = false;
+    };
 
     const handleTouchStart = () => {
       isUserScrolling = true;
       isPaused = true;
     };
-    
+
     const handleTouchEnd = () => {
       isPaused = false;
       clearTimeout(scrollTimeout);
@@ -93,7 +104,7 @@ export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement |
         isUserScrolling = false;
       }, 150);
     };
-    
+
     const handleWheel = () => {
       isUserScrolling = true;
       clearTimeout(scrollTimeout);
@@ -110,7 +121,7 @@ export function useInfiniteScrollLoop(trackRef: React.RefObject<HTMLDivElement |
     track.addEventListener("touchend", handleTouchEnd, { passive: true });
     track.addEventListener("wheel", handleWheel, { passive: true });
     window.addEventListener("resize", calculateDistance);
-    
+
     return () => {
       clearTimeout(timeout);
       clearTimeout(scrollTimeout);

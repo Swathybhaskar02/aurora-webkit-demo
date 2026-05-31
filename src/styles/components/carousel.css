@@ -1,0 +1,113 @@
+/* ImageCarousel (Fade) */
+.carousel-fade-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.carousel-fade-slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  z-index: 0;
+}
+
+.carousel-fade-slide-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.carousel-fade-indicators {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.carousel-fade-indicator {
+  height: 0.5rem;
+  width: 0.5rem;
+  border-radius: 9999px;
+  background-color: color-mix(in srgb, var(--foreground) 50%, transparent);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.carousel-fade-indicator-active {
+  width: 2rem;
+  background-color: var(--foreground);
+}
+
+/* ProductCarousel (Snap) */
+.carousel-snap-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.carousel-snap-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  gap: 1.5rem;
+  padding-top: 0.75rem; /* Space for top card shadow */
+  padding-bottom: 2.25rem; /* Space for bottom card shadow */
+  padding-left: 1.5rem; /* Space for left card shadow of the first item */
+  padding-right: 1.5rem; /* Space for right card shadow of the last item */
+  margin-top: -0.75rem; /* Offset top padding */
+  margin-bottom: -1.25rem; /* Offset bottom padding */
+  margin-left: -1.5rem; /* Bleed left edge to allow first item shadow to paint */
+  margin-right: -1.5rem; /* Bleed right edge to allow last item shadow to paint */
+}
+
+.carousel-snap-track::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.carousel-snap-item {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  /* Default width on mobile */
+  width: calc(85% - 1.5rem);
+}
+
+@media (min-width: 768px) {
+  .carousel-snap-item {
+    /* 3 items on tablet */
+    width: calc(33.333% - 1rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .carousel-snap-item {
+    /* 4 items on desktop */
+    width: calc(25% - 1.125rem);
+  }
+}
+
+/* Nav Buttons for Snap Carousel */
+.carousel-snap-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: none; /* Hidden on mobile */
+}
+
+.carousel-snap-nav-prev { left: -1rem; }
+.carousel-snap-nav-next { right: -1rem; }
+
+@media (min-width: 768px) {
+  .carousel-snap-nav {
+    display: flex;
+  }
+}

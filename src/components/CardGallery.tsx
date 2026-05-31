@@ -22,17 +22,7 @@ export interface CardGalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, "
 
 export const CardGallery = React.forwardRef<HTMLDivElement, CardGalleryProps>(
   (
-    {
-      children,
-      layout = "grid",
-      title,
-      subtitle,
-      columns,
-      gap = "lg",
-      className,
-      style,
-      ...rest
-    },
+    { children, layout = "grid", title, subtitle, columns, gap = "lg", className, style, ...rest },
     ref
   ) => {
     const customStyles = useGridColumns("gallery", columns, style);
@@ -50,15 +40,7 @@ export const CardGallery = React.forwardRef<HTMLDivElement, CardGalleryProps>(
             {subtitle && <p className="gallery-subtitle">{subtitle}</p>}
           </div>
         )}
-        <div
-          className={clsx(
-            "gallery-track",
-            `gallery-${layout}`,
-            `gap-${gap}`
-          )}
-        >
-          {children}
-        </div>
+        <div className={clsx("gallery-track", `gallery-${layout}`, `gap-${gap}`)}>{children}</div>
       </div>
     );
   }

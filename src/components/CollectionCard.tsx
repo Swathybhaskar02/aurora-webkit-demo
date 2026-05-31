@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { ChevronRight } from "lucide-react";
 import React, { type ElementType, type HTMLAttributes } from "react";
+import { Image } from "./Image";
 
 export interface CollectionCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Title of the collection */
@@ -57,18 +58,17 @@ export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardPro
           </div>
         </div>
         <div className={clsx("card-collection-img-wrapper", `frame-${frameVariant}`)}>
-          {imageElement ? (
-            imageElement
-          ) : (
-            imageUrl && (
-              <img
-                src={imageUrl}
-                alt={imageAlt || (typeof title === "string" ? title : "Collection image")}
-                className="card-collection-img"
-                loading="lazy"
-              />
-            )
-          )}
+          {imageElement
+            ? imageElement
+            : imageUrl && (
+                <Image
+                  src={imageUrl}
+                  alt={imageAlt || (typeof title === "string" ? title : "Collection image")}
+                  className="card-collection-img"
+                  transparent={frameVariant === "raw"}
+                  objectFit={frameVariant === "raw" ? "contain" : "cover"}
+                />
+              )}
         </div>
       </div>
     );

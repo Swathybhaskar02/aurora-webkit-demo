@@ -1,27 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { ShoppingBag, Eye } from "lucide-react";
 import React from "react";
+import { Button } from "../components/Button";
 import { CardGallery } from "../components/CardGallery";
-import { SplitCardGallery } from "../components/SplitCardGallery";
 import { CollectionCard } from "../components/CollectionCard";
 import { ProductCard } from "../components/ProductCard";
-import { Button } from "../components/Button";
+import { SplitCardGallery } from "../components/SplitCardGallery";
 import { ThemeProvider as WebkitThemeProvider } from "../components/ThemeProvider";
-import { ShoppingBag, Eye } from "lucide-react";
 
 // Local high-end cohesive jewelry photography assets
-import empressRingImg from "./assets/the_empress_ring.png";
-import bloomDropEarringsImg from "./assets/bloom_drop_earrings.png";
-import serenityBangleImg from "./assets/serenity_bangle.png";
 import auraDiamondPendantImg from "./assets/aura_diamond_pendant.png";
-import starlightEternityRingImg from "./assets/starlight_eternity_ring.png";
-import vanguardChronoWatchImg from "./assets/vanguard_chrono_watch.png";
-
-import collectionRingsImg from "./assets/collections/trans/ring.png";
-import collectionEarringsImg from "./assets/collections/trans/earrings.png";
+import bloomDropEarringsImg from "./assets/bloom_drop_earrings.png";
 import collectionBanglesImg from "./assets/collections/trans/bangles.png";
-import collectionPendantsImg from "./assets/collections/trans/pendants.png";
-import collectionStudsImg from "./assets/collections/trans/stud.png";
 import collectionChainsImg from "./assets/collections/trans/chain.png";
+import collectionEarringsImg from "./assets/collections/trans/earrings.png";
+import collectionPendantsImg from "./assets/collections/trans/pendants.png";
+import collectionRingsImg from "./assets/collections/trans/ring.png";
+import collectionStudsImg from "./assets/collections/trans/stud.png";
+import serenityBangleImg from "./assets/serenity_bangle.png";
+import starlightEternityRingImg from "./assets/starlight_eternity_ring.png";
+import empressRingImg from "./assets/the_empress_ring.png";
+import vanguardChronoWatchImg from "./assets/vanguard_chrono_watch.png";
 
 const meta: Meta<typeof CardGallery> = {
   title: "components/layout/CardGallery",
@@ -77,44 +76,8 @@ const mockProducts = [
     subtitle: "Obsidian Bezel, Gold Dial accents",
     price: "$8,900",
     imageUrl: vanguardChronoWatchImg,
-  }
+  },
 ];
-
-const mockCollectionsLight = [
-  {
-    title: "Featured Rings",
-    imageUrl: collectionRingsImg,
-    frameVariant: "raw" as const,
-  },
-  {
-    title: "Featured Earrings",
-    imageUrl: collectionEarringsImg,
-    frameVariant: "raw" as const,
-  },
-  {
-    title: "Featured Bangles",
-    imageUrl: collectionBanglesImg,
-    frameVariant: "raw" as const,
-  },
-  {
-    title: "Pendant Collections",
-    imageUrl: collectionPendantsImg,
-    frameVariant: "raw" as const,
-  },
-  {
-    title: "Bespoke Studs",
-    imageUrl: collectionStudsImg,
-    frameVariant: "raw" as const,
-  },
-  {
-    title: "Curated Chains",
-    imageUrl: collectionChainsImg,
-    frameVariant: "raw" as const,
-  }
-];
-
-const mockCollectionsDark = mockCollectionsLight;
-const mockCollectionsDefault = mockCollectionsLight;
 
 const themes = [
   { suite: "ecom" as const, theme: "warm" as const, label: "Warm Theme (E-Commerce)" },
@@ -127,17 +90,51 @@ export const StandardGrid: Story = {
   render: () => (
     <div className="space-y-12 p-8 max-w-7xl mx-auto" style={{ fontFamily: "Outfit, sans-serif" }}>
       <div style={{ textAlign: "center", marginBottom: "2rem" }}>
-        <h1 style={{ fontSize: "2rem", fontWeight: 700, color: "#1e293b", margin: 0 }}>CardGallery - Standard Grid</h1>
-        <p style={{ color: "#64748b", margin: "0.5rem 0 0 0" }}>Intelligent grid mapping across themes and suites.</p>
+        <h1 style={{ fontSize: "2rem", fontWeight: 700, color: "#1e293b", margin: 0 }}>
+          CardGallery - Standard Grid
+        </h1>
+        <p style={{ color: "#64748b", margin: "0.5rem 0 0 0" }}>
+          Intelligent grid mapping across themes and suites.
+        </p>
       </div>
 
       {themes.map(({ suite, theme, label }) => (
-        <div key={`${suite}-${theme}`} style={{ border: "1px solid #e2e8f0", borderRadius: "1rem", overflow: "hidden", marginBottom: "3rem" }}>
-          <div style={{ padding: "1rem 1.5rem", background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
-            <span style={{ fontSize: "0.75rem", fontWeight: "bold", textTransform: "uppercase", color: "#475569" }}>
+        <div
+          key={`${suite}-${theme}`}
+          style={{
+            border: "1px solid #e2e8f0",
+            borderRadius: "1rem",
+            overflow: "hidden",
+            marginBottom: "3rem",
+          }}
+        >
+          <div
+            style={{
+              padding: "1rem 1.5rem",
+              background: "#f8fafc",
+              borderBottom: "1px solid #e2e8f0",
+            }}
+          >
+            <span
+              style={{
+                fontSize: "0.75rem",
+                fontWeight: "bold",
+                textTransform: "uppercase",
+                color: "#475569",
+              }}
+            >
               {suite.toUpperCase()} Suite
             </span>
-            <h3 style={{ fontSize: "1.125rem", fontWeight: "bold", color: "#0f172a", marginTop: "0.25rem" }}>{label}</h3>
+            <h3
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: "bold",
+                color: "#0f172a",
+                marginTop: "0.25rem",
+              }}
+            >
+              {label}
+            </h3>
           </div>
 
           <WebkitThemeProvider suite={suite} theme={theme}>
@@ -178,7 +175,6 @@ export const StandardGrid: Story = {
     </div>
   ),
 };
-
 
 export const SplitLuxuryShowcase: Story = {
   render: () => {
@@ -247,36 +243,32 @@ export const SplitLuxuryShowcase: Story = {
         rightColumns={{ sm: 1, md: 2, lg: 2, xl: 2, xxl: 3 }}
         mobileLayout="carousel"
         enableReflection={true}
-        leftChildren={
-          splitCollections.map((col, idx) => (
-            <CollectionCard
-              key={idx}
-              title={col.title}
-              imageUrl={col.imageUrl}
-              frameVariant="raw"
-              href="#"
-            />
-          ))
-        }
-        rightChildren={
-          splitProducts.map((prod, idx) => (
-            <ProductCard
-              key={idx}
-              title={prod.title}
-              subtitle={prod.subtitle}
-              price={prod.price}
-              imageUrl={prod.imageUrl}
-              badgeText={prod.badgeText}
-              counterText={prod.counterText}
-              actionOverlay={
-                <Button variant="primary" shape="rounded" icon={<ShoppingBag size={14} />}>
-                  Add
-                </Button>
-              }
-              href="#"
-            />
-          ))
-        }
+        leftChildren={splitCollections.map((col, idx) => (
+          <CollectionCard
+            key={idx}
+            title={col.title}
+            imageUrl={col.imageUrl}
+            frameVariant="raw"
+            href="#"
+          />
+        ))}
+        rightChildren={splitProducts.map((prod, idx) => (
+          <ProductCard
+            key={idx}
+            title={prod.title}
+            subtitle={prod.subtitle}
+            price={prod.price}
+            imageUrl={prod.imageUrl}
+            badgeText={prod.badgeText}
+            counterText={prod.counterText}
+            actionOverlay={
+              <Button variant="primary" shape="rounded" icon={<ShoppingBag size={14} />}>
+                Add
+              </Button>
+            }
+            href="#"
+          />
+        ))}
       />
     );
   },

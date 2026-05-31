@@ -24,7 +24,7 @@ export function useGridColumns(
   baseStyle?: CSSProperties
 ): CSSProperties {
   return React.useMemo(() => {
-    const customStyles = { ...baseStyle } as React.CSSProperties & Record<string, any>;
+    const customStyles = { ...baseStyle } as React.CSSProperties & Record<string, unknown>;
 
     if (typeof columns === "number") {
       customStyles[`--${prefix}-cols-sm`] = columns;

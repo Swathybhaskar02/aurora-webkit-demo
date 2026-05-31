@@ -1,5 +1,7 @@
 import clsx from "clsx";
 import React, { type ElementType, type HTMLAttributes } from "react";
+import { Badge } from "./Badge";
+import { Image } from "./Image";
 
 export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Product title */
@@ -7,7 +9,7 @@ export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, "tit
   /** Secondary details (e.g. material description) */
   subtitle?: React.ReactNode;
   /** Product price */
-  price: React.ReactNode;
+  price?: React.ReactNode;
   /** Image source URL */
   imageUrl?: string;
   /** Accessibility text for the image */
@@ -66,23 +68,25 @@ export const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
         {...rest}
       >
         <div className="card-product-img-container">
-          {imageElement ? (
-            imageElement
-          ) : (
-            imageUrl && (
-              <img
-                src={imageUrl}
-                alt={imageAlt || (typeof title === "string" ? title : "Product image")}
-                className="card-product-img"
-                loading={priority ? "eager" : "lazy"}
-              />
-            )
+          {imageElement
+            ? imageElement
+            : imageUrl && (
+                <Image
+                  src={imageUrl}
+                  alt={imageAlt || (typeof title === "string" ? title : "Product image")}
+                  className="card-product-img"
+                  priority={priority}
+                />
+              )}
+
+          {badgeText && (
+            <Badge variant="pill" className="card-badge-position-pill">
+              {badgeText}
+            </Badge>
           )}
 
-          {badgeText && <span className="card-badge-pill">{badgeText}</span>}
-
           {actionOverlay && (
-            <div className="card-product-overlay" onClick={(e) => e.stopPropagation()}>
+            <div className="card-product-overlay" onClick={e => e.stopPropagation()}>
               {actionOverlay}
             </div>
           )}
@@ -100,13 +104,15 @@ export const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
                 : title}
             </h3>
             {counterText !== undefined && counterText !== "" && (
-              <span className="card-badge-circle" aria-label={`Counter: ${counterText}`}>
-                {counterText}
-              </span>
+              <Badge
+                variant="counter"
+                count={counterText}
+                className="card-badge-position-counter"
+              />
             )}
           </div>
           {subtitle && <p className="card-product-subtitle">{subtitle}</p>}
-          <div className="card-product-price">{price}</div>
+          {price && <div className="card-product-price">{price}</div>}
         </div>
       </div>
     );

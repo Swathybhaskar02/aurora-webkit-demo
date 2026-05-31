@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import React, { type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { Image } from "./Image";
 
 export interface BannerCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** The primary heading of the banner */
@@ -52,15 +53,13 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
       <>
         {(variant === "hero" || variant === "split") && (
           <div className="card-banner-img-container">
-            {imageUrl ? (
-              <img
+            {imageUrl && (
+              <Image
                 src={imageUrl}
                 alt={imageAlt || (typeof title === "string" ? title : "Banner image")}
                 className="card-banner-img"
-                loading={priority ? "eager" : "lazy"}
+                priority={priority}
               />
-            ) : (
-              <div className="card-banner-img-fallback" />
             )}
             {variant === "hero" && <div className="card-banner-overlay" />}
           </div>
@@ -70,10 +69,7 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
           <div className="card-banner-text">
             <h2 className="card-banner-title">
               {href && actionButton ? (
-                <LinkComponent
-                  href={href}
-                  className="card-stretched-link"
-                >
+                <LinkComponent href={href} className="card-stretched-link">
                   {title}
                 </LinkComponent>
               ) : (
@@ -82,12 +78,8 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
             </h2>
             {description && <p className="card-banner-desc">{description}</p>}
           </div>
-          
-          {actionButton && (
-            <div className="card-banner-action">
-              {actionButton}
-            </div>
-          )}
+
+          {actionButton && <div className="card-banner-action">{actionButton}</div>}
         </div>
       </>
     );
@@ -101,11 +93,7 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
     }
 
     return (
-      <div
-        ref={ref as React.Ref<HTMLDivElement>}
-        className={sharedClassName}
-        {...rest}
-      >
+      <div ref={ref as React.Ref<HTMLDivElement>} className={sharedClassName} {...rest}>
         {innerContent}
       </div>
     );

@@ -16,6 +16,13 @@ const config: StorybookConfig = {
   async viteFinal(config) {
     config.plugins = config.plugins || [];
     config.plugins.push(tailwindcss());
+    
+    // Provide a mock for process.env since next/image expects it
+    config.define = {
+      ...config.define,
+      'process.env': {},
+    };
+    
     return config;
   }
 };

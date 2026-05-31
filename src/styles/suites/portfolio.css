@@ -13,7 +13,7 @@
   --badge-pill-color: var(--accent);
   --badge-circle-bg: color-mix(in srgb, var(--surface) 88%, transparent);
   --badge-circle-glow: color-mix(in srgb, var(--accent) 25%, transparent);
-  --card-counter-ring: var(--accent);
+  --badge-circle-ring: var(--accent);
 
   /* Image tray overrides: clean light surface, no dark studio */
   --card-img-bg: var(--surface);

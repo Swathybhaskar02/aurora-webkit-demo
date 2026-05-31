@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import React from "react";
-import { CollectionCard } from "../components/CollectionCard";
 import { CardGallery } from "../components/CardGallery";
+import { CollectionCard } from "../components/CollectionCard";
 import { ThemeProvider as WebkitThemeProvider } from "../components/ThemeProvider";
 
-import collectionRingsImg from "./assets/collections/trans/ring.png";
-import collectionEarringsImg from "./assets/collections/trans/earrings.png";
 import collectionBanglesImg from "./assets/collections/trans/bangles.png";
+import collectionEarringsImg from "./assets/collections/trans/earrings.png";
+import collectionRingsImg from "./assets/collections/trans/ring.png";
 
 const meta: Meta<typeof CollectionCard> = {
   title: "components/common/CollectionCard",
@@ -99,7 +99,10 @@ export const Gallery: Story = {
     ];
 
     return (
-      <div className="space-y-12 p-6 max-w-7xl mx-auto" style={{ fontFamily: "Outfit, sans-serif" }}>
+      <div
+        className="space-y-12 p-6 max-w-7xl mx-auto"
+        style={{ fontFamily: "Outfit, sans-serif" }}
+      >
         <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
           <h2 style={{ fontSize: "1.875rem", fontWeight: 800, color: "#0f172a" }}>
             Collection Card Showcase
@@ -111,12 +114,35 @@ export const Gallery: Story = {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           {suitesAndThemes.map(({ suite, theme, name }) => (
-            <div key={`${suite}-${theme}`} style={{ border: "1px solid #e2e8f0", borderRadius: "1rem", overflow: "hidden" }}>
-              <div style={{ padding: "1rem 1.5rem", background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: "bold", textTransform: "uppercase", color: "#475569" }}>
+            <div
+              key={`${suite}-${theme}`}
+              style={{ border: "1px solid #e2e8f0", borderRadius: "1rem", overflow: "hidden" }}
+            >
+              <div
+                style={{
+                  padding: "1rem 1.5rem",
+                  background: "#f8fafc",
+                  borderBottom: "1px solid #e2e8f0",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: "bold",
+                    textTransform: "uppercase",
+                    color: "#475569",
+                  }}
+                >
                   {suite.toUpperCase()} Suite
                 </span>
-                <h3 style={{ fontSize: "1.125rem", fontWeight: "bold", color: "#0f172a", marginTop: "0.25rem" }}>
+                <h3
+                  style={{
+                    fontSize: "1.125rem",
+                    fontWeight: "bold",
+                    color: "#0f172a",
+                    marginTop: "0.25rem",
+                  }}
+                >
                   {name}
                 </h3>
               </div>
@@ -146,4 +172,3 @@ export const Gallery: Story = {
     );
   },
 };
-

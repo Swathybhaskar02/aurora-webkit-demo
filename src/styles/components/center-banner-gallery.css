@@ -57,7 +57,7 @@
 }
 
 .center-banner-carousel-item {
-  flex: 0 0 75%;
+  flex: 0 0 35%;
   max-width: 280px;
   display: flex;
   /* Allows child ProductCard with height: 100% to stretch properly */
@@ -135,5 +135,34 @@
     grid-row: 1 / span var(--hero-span, 2);
     aspect-ratio: 1 / 1;
     min-height: unset;
+  }
+}
+
+/* Override desktop grid and hero layout on short screens */
+@media (min-width: 1024px) and (max-height: 700px) {
+  .center-banner-gallery {
+    height: 100%;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .center-banner-hero {
+    aspect-ratio: auto;
+  }
+
+  .center-banner-hero > * {
+    height: 100%;
+  }
+
+  .center-banner-item {
+    height: 100%;
+  }
+
+  .center-banner-hero .card-banner-content {
+    padding: 1rem;
+  }
+
+  .center-banner-hero .card-banner-action {
+    margin-top: 0.5rem;
   }
 }

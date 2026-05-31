@@ -12,7 +12,7 @@
 }
 
 .gallery-header {
-  margin-bottom: 2.5rem;
+  margin-bottom: clamp(1rem, 5vh, 2.5rem);
   text-align: left;
 }
 
@@ -22,7 +22,7 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--foreground);
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 clamp(0.25rem, 2vh, 0.75rem) 0;
 }
 
 .gallery-subtitle {
@@ -109,8 +109,8 @@
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
-  padding-bottom: 1rem; /* Space for shadows */
-  margin: 0 -1rem; /* Edge bleed */
+  padding-bottom: 2rem; /* Space for shadows, increased to prevent clipping */
+  margin: 0 -1rem -1rem; /* Edge bleed and offset bottom padding */
   padding-left: 1rem;
   padding-right: 1rem;
 }

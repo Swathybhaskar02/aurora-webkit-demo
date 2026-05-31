@@ -12,7 +12,7 @@
 
   /* Override card badge tokens for the near-black studio dark experience */
   --card-img-bg: rgba(8, 8, 10, 0.92);    /* Near-black studio backdrop for product tray */
-  --card-counter-ring: #C8A84B;            /* Warm champagne gold ring (same as root default, explicit for clarity) */
+  --badge-circle-ring: #C8A84B;            /* Warm champagne gold ring (same as root default, explicit for clarity) */
   --badge-circle-glow: rgba(200, 168, 75, 0.4); /* Slightly stronger glow on dark background */
   --card-bg: linear-gradient(135deg, 
     rgba(50, 50, 55, 0.75) 0%, 

@@ -29,16 +29,7 @@
   object-fit: cover;
 }
 
-.card-banner-img-fallback {
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--surface) 50%, transparent) 25%,
-    color-mix(in srgb, var(--surface) 100%, transparent) 50%,
-    color-mix(in srgb, var(--surface) 50%, transparent) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2.5s infinite linear;
-}
+
 
 .card-banner-overlay {
   position: absolute;

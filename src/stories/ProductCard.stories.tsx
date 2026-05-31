@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { ShoppingBag } from "lucide-react";
 import React from "react";
-import { ProductCard } from "../components/ProductCard";
 import { Button } from "../components/Button";
 import { CardGallery } from "../components/CardGallery";
+import { ProductCard } from "../components/ProductCard";
 import { ThemeProvider as WebkitThemeProvider } from "../components/ThemeProvider";
-import { ShoppingBag } from "lucide-react";
 
-import empressRingImg from "./assets/the_empress_ring.png";
 import bloomDropEarringsImg from "./assets/bloom_drop_earrings.png";
 import serenityBangleImg from "./assets/serenity_bangle.png";
+import empressRingImg from "./assets/the_empress_ring.png";
 const meta: Meta<typeof ProductCard> = {
   title: "components/common/ProductCard",
   component: ProductCard,
@@ -70,11 +70,13 @@ export const WithActionOverlay: Story = {
 };
 
 export const HorizontalLayout: Story = {
-  decorators: [(Story) => (
-    <div style={{ maxWidth: "420px", margin: "0 auto" }}>
-      <Story />
-    </div>
-  )],
+  decorators: [
+    Story => (
+      <div style={{ maxWidth: "420px", margin: "0 auto" }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     layout: "horizontal",
     badgeText: "Price Lock Bulckaż",
@@ -147,12 +149,35 @@ export const Gallery: Story = {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
           {suitesAndThemes.map(({ suite, theme, name }) => (
-            <div key={`${suite}-${theme}`} style={{ border: "1px solid #e2e8f0", borderRadius: "1rem", overflow: "hidden" }}>
-              <div style={{ padding: "1rem 1.5rem", background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
-                <span style={{ fontSize: "0.75rem", fontWeight: "bold", textTransform: "uppercase", color: "#475569" }}>
+            <div
+              key={`${suite}-${theme}`}
+              style={{ border: "1px solid #e2e8f0", borderRadius: "1rem", overflow: "hidden" }}
+            >
+              <div
+                style={{
+                  padding: "1rem 1.5rem",
+                  background: "#f8fafc",
+                  borderBottom: "1px solid #e2e8f0",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "0.75rem",
+                    fontWeight: "bold",
+                    textTransform: "uppercase",
+                    color: "#475569",
+                  }}
+                >
                   {suite.toUpperCase()} Suite
                 </span>
-                <h3 style={{ fontSize: "1.125rem", fontWeight: "bold", color: "#0f172a", marginTop: "0.25rem" }}>
+                <h3
+                  style={{
+                    fontSize: "1.125rem",
+                    fontWeight: "bold",
+                    color: "#0f172a",
+                    marginTop: "0.25rem",
+                  }}
+                >
                   {name}
                 </h3>
               </div>
@@ -174,7 +199,11 @@ export const Gallery: Story = {
                         badgeText={prod.badgeText}
                         counterText={prod.counterText}
                         actionOverlay={
-                          <Button variant="urgency" shape="rounded" icon={<ShoppingBag size={14} />}>
+                          <Button
+                            variant="urgency"
+                            shape="rounded"
+                            icon={<ShoppingBag size={14} />}
+                          >
                             Add
                           </Button>
                         }
@@ -191,4 +220,3 @@ export const Gallery: Story = {
     );
   },
 };
-

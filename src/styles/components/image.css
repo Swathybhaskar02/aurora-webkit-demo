@@ -1,0 +1,24 @@
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--border);
+}
+
+.image-aspect-square { aspect-ratio: 1 / 1; }
+.image-aspect-video { aspect-ratio: 16 / 9; }
+.image-aspect-portrait { aspect-ratio: 4 / 5; }
+
+.image-content {
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.image-loading {
+  opacity: 0;
+}
+
+.image-loaded {
+  opacity: 1;
+}

@@ -69,13 +69,13 @@
 
 /* Responsive typography for the hero banner inside this specific layout */
 .center-banner-hero .card-banner-title {
-  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-size: var(--center-banner-title-size);
   margin-bottom: 0.5rem;
   line-height: 1.2;
 }
 
 .center-banner-hero .card-banner-desc {
-  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  font-size: var(--center-banner-desc-size);
   display: -webkit-box;
   line-clamp: 4;
   -webkit-line-clamp: 4;
@@ -84,7 +84,7 @@
 }
 
 .center-banner-hero .card-banner-content {
-  padding: clamp(1rem, 3vw, 2rem);
+  padding: var(--center-banner-padding);
   min-height: unset;
   justify-content: flex-end;
 }

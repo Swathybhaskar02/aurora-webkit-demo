@@ -151,7 +151,7 @@
   }
 
   .timeline-gallery-nav-label {
-    font-size: clamp(0.6rem, 2.5vw, 0.72rem); /* Dynamic scale based on viewport width */
+    font-size: var(--timeline-nav-label-size);
     letter-spacing: 0.03em;
     line-height: 1.25;
     max-width: 85px;

@@ -116,7 +116,75 @@ Introducing a new font (e.g., adding `Inter` or `Playfair Display`) requires:
 
 ---
 
-## 6. Setup & Compilation Reference
+## 6. Responsive Fluid Typography Tokens
+
+The design system uses CSS `clamp()` functions for fluid responsive typography. These tokens ensure text scales smoothly between mobile (320px) and desktop (1440px) viewports while respecting user font-size preferences via `rem` units.
+
+### Token Definitions
+
+| Token | Min | Preferred | Max | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| `--gallery-title-size` | `1.5rem` | `1.25rem + 1.5vw` | `2.25rem` | Section/gallery headings (h2 equivalent) |
+| `--gallery-subtitle-size` | `0.875rem` | `0.8rem + 0.5vw` | `1rem` | Section subtitles |
+| `--banner-title-size` | `1.5rem` | `1.25rem + 1.5vw` | `2.25rem` | Banner/hero titles |
+| `--banner-desc-size` | `0.9375rem` | `0.875rem + 0.4vw` | `1.0625rem` | Banner descriptions |
+| `--product-title-size` | `0.9375rem` | `0.875rem + 0.3vw` | `1.0625rem` | Product card titles |
+| `--product-subtitle-size` | `0.8125rem` | `0.75rem + 0.3vw` | `0.9375rem` | Product card subtitles |
+| `--product-price-size` | `1rem` | `0.9375rem + 0.3vw` | `1.125rem` | Product prices |
+| `--collection-title-size` | `1rem` | `0.9375rem + 0.4vw` | `1.25rem` | Collection card titles |
+| `--center-banner-title-size` | `1.25rem` | `1rem + 1.5vw` | `1.75rem` | Center banner hero titles |
+| `--center-banner-desc-size` | `0.875rem` | `0.8rem + 0.5vw` | `1rem` | Center banner hero descriptions |
+| `--timeline-nav-label-size` | `0.6rem` | `0.5rem + 0.5vw` | `0.72rem` | Timeline navigation labels |
+| `--hero-title-size` | `2.5rem` | `2rem + 3vw` | `4rem` | Landing page hero titles |
+
+### Spacing Tokens
+
+| Token | Min | Preferred | Max | Usage |
+| :--- | :--- | :--- | :--- | :--- |
+| `--gallery-header-margin` | `1rem` | `0.5rem + 4vh` | `2.5rem` | Gallery header bottom margin |
+| `--gallery-title-margin` | `0.25rem` | `0.125rem + 1.5vh` | `0.75rem` | Gallery title bottom margin |
+| `--center-banner-padding` | `1rem` | `0.5rem + 2vw` | `2rem` | Center banner content padding |
+
+### Implementation
+
+```css
+/* In base.css :root — Typography Size Tokens */
+--gallery-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+--gallery-subtitle-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+--banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+--banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
+--product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
+--product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+--product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
+--collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
+--center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+--center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+--timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
+--hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+
+/* Spacing Tokens */
+--gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);
+--gallery-title-margin: clamp(0.25rem, 0.125rem + 1.5vh, 0.75rem);
+--center-banner-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+```
+
+### Usage in Components
+
+```css
+/* ✅ CORRECT — use the token variable */
+.gallery-title {
+  font-size: var(--gallery-title-size);
+}
+
+/* ❌ INCORRECT — hardcoded clamp breaks theming */
+.gallery-title {
+  font-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+}
+```
+
+---
+
+## 7. Setup & Compilation Reference
 
 **Google Fonts Import** (in `globals.css`):
 ```css

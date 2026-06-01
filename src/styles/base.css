@@ -1,7 +1,6 @@
 @theme {
   --font-family-outfit: var(--font-outfit, "Outfit", sans-serif);
   --font-family-cormorant: "Cormorant Garamond", Georgia, serif;
-  --font-family-system: Roboto, sans-serif;
   --transition-timing-function-vault: cubic-bezier(0.22, 1, 0.36, 1);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -76,18 +75,46 @@ input, button, select, textarea {
   --banner-hero-text-color: #ffffff;
   --banner-hero-text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 
-  /* Responsive Fluid Typography Tokens */
-  /* These clamp functions ensure titles smoothly shrink on short screens without media queries */
-  --gallery-title-size: clamp(0.8rem, 2.2vh, 2.25rem);
-  --gallery-subtitle-size: clamp(0.5rem, 1vh, 0.75rem);
+  /*
+    RESPONSIVE FLUID TYPOGRAPHY TOKENS
+    Based on UI/UX best practices:
+    - Base body: 16px (1rem)
+    - Scale ratio: Major Third (1.25) for balanced hierarchy
+    - Viewport range: 320px (mobile) to 1440px (desktop)
+    - Uses clamp(min, preferred, max) for smooth scaling
+    - All values in rem for accessibility (respects user font settings)
+  */
   
-  --banner-title-size: clamp(0.85rem, 2.4vh, 2.25rem);
-  --banner-desc-size: clamp(0.7rem, 1.3vh, 1.1rem);
+  /* Section/Gallery Titles - h2 equivalent */
+  --gallery-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+  --gallery-subtitle-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+  
+  /* Banner/Hero Typography */
+  --banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+  --banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
 
-  /* Fluid typography for product cards */
-  --product-title-size: clamp(0.7rem, 1.6vh, 0.9375rem);
-  --product-subtitle-size: clamp(0.55rem, 1.2vh, 0.75rem);
-  --product-price-size: clamp(0.75rem, 1.8vh, 1rem);
+  /* Product Card Typography */
+  --product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
+  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  --product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
+  
+  /* Collection Card Title */
+  --collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
+
+  /* Center Banner Hero Typography */
+  --center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+  --center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+  --center-banner-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
+
+  /* Timeline Gallery Nav Label */
+  --timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
+
+  /* Landing Page Hero Typography */
+  --hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+
+  /* Gallery Spacing Tokens */
+  --gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);
+  --gallery-title-margin: clamp(0.25rem, 0.125rem + 1.5vh, 0.75rem);
 
   /*
     COMPONENT LAYOUT TOKENS (Hardcoded value abstraction)

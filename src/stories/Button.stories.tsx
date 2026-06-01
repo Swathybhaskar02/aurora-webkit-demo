@@ -10,7 +10,7 @@ const meta: Meta<typeof Button> = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "urgency", "secondary", "icon"],
+      options: ["primary", "urgency", "secondary", "icon", "link"],
     },
     shape: {
       control: "select",
@@ -77,6 +77,13 @@ export const IconOnly: Story = {
   },
 };
 
+export const Link: Story = {
+  args: {
+    variant: "link",
+    children: "Shop Now",
+  },
+};
+
 export const Loading: Story = {
   args: {
     variant: "primary",
@@ -119,6 +126,9 @@ export const ButtonGallery: Story = {
             Secondary
           </Button>
           <Button variant="icon" icon={<Star size={18} />} {...args} />
+          <Button variant="link" {...args}>
+            Shop Now
+          </Button>
         </div>
       </div>
 

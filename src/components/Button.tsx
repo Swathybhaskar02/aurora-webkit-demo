@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { Badge } from "./Badge";
 
-export type ButtonVariant = "primary" | "urgency" | "secondary" | "icon";
+export type ButtonVariant = "primary" | "urgency" | "secondary" | "icon" | "link";
 export type ButtonShape = "rect" | "rounded" | "pill";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -42,6 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const isIconOnly = variant === "icon";
+    const isLink = variant === "link";
     const isDisabled = disabled || loading;
     const content = children || title;
 
@@ -52,11 +53,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         "btn-urgency": variant === "urgency",
         "btn-secondary": variant === "secondary",
         "btn-icon-only": variant === "icon",
+        "btn-link": variant === "link",
         "w-full": fullWidth,
         "opacity-50 cursor-not-allowed pointer-events-none": isDisabled,
-        "btn-shape-rect": shape === "rect",
-        "btn-shape-rounded": shape === "rounded",
-        "btn-shape-pill": shape === "pill",
+        "btn-shape-rect": shape === "rect" && !isLink,
+        "btn-shape-rounded": shape === "rounded" && !isLink,
+        "btn-shape-pill": shape === "pill" && !isLink,
       },
       className
     );

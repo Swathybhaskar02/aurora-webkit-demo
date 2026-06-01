@@ -35,7 +35,6 @@ import { QuickViewModal } from "./QuickViewModal";
 import { CartDrawer } from "./CartDrawer";
 import { WishlistDrawer } from "./WishlistDrawer";
 import { CustomInquiryDrawer } from "./CustomInquiryDrawer";
-import { GoldCalculator } from "./GoldCalculator";
 import { AlternatingSplitGallery } from "./AlternatingSplitGallery";
 
 import "../styles/templates/trichy-gold-landing-page.css";
@@ -54,6 +53,7 @@ import serenityBangleImg from "../stories/assets/serenity_bangle.png";
 import starlightEternityRingImg from "../stories/assets/starlight_eternity_ring.png";
 import empressRingImg from "../stories/assets/the_empress_ring.png";
 import vanguardChronoWatchImg from "../stories/assets/vanguard_chrono_watch.png";
+import heroMainImg from "../stories/assets/hero_main.png";
 
 // Helper to parse price string to number
 const parsePrice = (priceStr: string) => {
@@ -65,7 +65,7 @@ const parsePrice = (priceStr: string) => {
 // ==========================================
 
 const heroImages = [
-  { src: collectionRingsImg, alt: "Bridal Jewellery" },
+  { src: heroMainImg, alt: "Luxury Gold Jewellery" },
   { src: empressRingImg, alt: "Diamond Collection" },
   { src: bloomDropEarringsImg, alt: "Heritage Gold Collection" },
 ];
@@ -610,18 +610,23 @@ export const TrichyGoldLandingPage = () => {
 
           <div className="tg-hero-overlay">
             <h1 className="tg-hero-title">
-              <span className="tg-hero-title-accent">Trichy Gold</span>
+              A Symphony of Brilliance and Elegance
             </h1>
             <p className="tg-hero-subtitle">
-              A premium jewellery destination specializing in Heritage Gold, 
-              Italian Modern chic, and bespoke Wedding Thali collections.
+              Uncover our array of precious jewels and gems – Trichy Gold, where timeless allure meets modern design.
             </p>
-            <div className="tg-hero-action">
-              <Button variant="primary" onClick={() => {
+            <div className="tg-hero-actions">
+              <Button variant="primary" shape="rect" onClick={() => {
                 const element = document.querySelector(".tg-main-content-container");
                 if (element) element.scrollIntoView({ behavior: "smooth" });
               }}>
-                Explore Collections
+                Shop Now
+              </Button>
+              <Button variant="link" onClick={() => {
+                const element = document.querySelector(".tg-main-content-container");
+                if (element) element.scrollIntoView({ behavior: "smooth" });
+              }}>
+                Explore Collection
               </Button>
             </div>
           </div>
@@ -800,11 +805,6 @@ export const TrichyGoldLandingPage = () => {
             </CardGallery>
           </section>
         </div>
-
-        {/* E-Commerce Interactive Gold Rate Calculator (Moved to just above footer) */}
-        <section className="tg-main-content-container" style={{ paddingTop: 0, paddingBottom: "2rem" }}>
-          <GoldCalculator />
-        </section>
 
         {/* Footer */}
         <Footer

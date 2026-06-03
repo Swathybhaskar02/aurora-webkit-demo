@@ -6,6 +6,8 @@ import { Image } from "./Image";
 export interface CollectionCardProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   /** Title of the collection */
   title: React.ReactNode;
+  /** Optional subtitle or label below the title */
+  subtitle?: React.ReactNode;
   /** Image source URL */
   imageUrl?: string;
   /** Accessibility text for the image */
@@ -26,6 +28,7 @@ export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardPro
   (
     {
       title,
+      subtitle,
       imageUrl,
       imageAlt,
       href,
@@ -49,15 +52,18 @@ export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardPro
         {...rest}
       >
         <div className="card-collection-content flex flex-col justify-between h-full pr-2">
-          <h3 className="card-collection-title">
-            {href
-              ? React.createElement(
-                  LinkComponent,
-                  { href, className: "card-stretched-link" },
-                  title
-                )
-              : title}
-          </h3>
+          <div>
+            <h3 className="card-collection-title">
+              {href
+                ? React.createElement(
+                    LinkComponent,
+                    { href, className: "card-stretched-link" },
+                    title
+                  )
+                : title}
+            </h3>
+            {subtitle && <div className="card-collection-subtitle">{subtitle}</div>}
+          </div>
           <div>
             <span className="card-collection-btn" aria-hidden="true">
               <ChevronRight size={18} />

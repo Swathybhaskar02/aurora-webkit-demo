@@ -56,7 +56,7 @@
   font-size: var(--hero-title-size);
   font-weight: 300;
   font-style: normal;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
   margin-bottom: 1.5rem;
   max-width: 500px;
 }
@@ -72,7 +72,7 @@
   margin-bottom: 2rem;
   color: var(--hero-subtitle-color);
   font-weight: 400;
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 
 .tg-hero-actions {
@@ -117,14 +117,14 @@
 .tg-section-title {
   font-size: var(--gallery-title-size);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: var(--line-height-heading);
 }
 
 .tg-section-subtitle {
   font-size: var(--gallery-subtitle-size);
   color: var(--foreground-muted);
   margin-top: 0.5rem;
-  line-height: 1.6;
+  line-height: var(--line-height-body);
 }
 
 .tg-section-icon {

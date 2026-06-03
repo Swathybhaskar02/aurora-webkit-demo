@@ -1,0 +1,84 @@
+/* ==========================================
+   Label Component Styles
+   Variants: default | accent | muted | price | success | warning
+   Sizes: sm | md | lg
+   ========================================== */
+
+.label-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-family: var(--font-family-theme);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ----- Sizes ----- */
+.label-sm {
+  font-size: 0.6875rem;
+}
+
+.label-md {
+  font-size: 0.8125rem;
+}
+
+.label-lg {
+  font-size: 0.9375rem;
+}
+
+/* ----- Prefix styling ----- */
+.label-prefix {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.label-content {
+  font-weight: 600;
+}
+
+/* ----- Variants ----- */
+.label-default {
+  color: var(--foreground);
+}
+
+.label-accent {
+  color: var(--accent);
+}
+
+.label-muted {
+  color: var(--foreground-muted);
+}
+
+.label-price {
+  color: var(--accent);
+}
+
+.label-price .label-prefix {
+  color: var(--foreground-muted);
+  font-weight: 400;
+}
+
+.label-price .label-content {
+  font-weight: 700;
+}
+
+.label-success {
+  color: var(--color-success);
+}
+
+.label-warning {
+  color: var(--accent);
+}
+
+/* ----- Hover state for interactive labels ----- */
+.label-base[role="button"],
+a .label-base {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.label-base[role="button"]:hover,
+a:hover .label-base {
+  opacity: 0.8;
+}

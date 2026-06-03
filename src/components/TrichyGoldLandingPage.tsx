@@ -40,6 +40,7 @@ import { CenterBannerGallery } from "./CenterBannerGallery";
 import { CollectionCard } from "./CollectionCard";
 import { CustomInquiryDrawer } from "./CustomInquiryDrawer";
 import { Footer } from "./Footer";
+import { Label } from "./Label";
 import { NavBar } from "./NavBar";
 import { QuickViewModal } from "./QuickViewModal";
 import { TimelineGallery } from "./TimelineGallery";
@@ -797,7 +798,9 @@ export const TrichyGoldLandingPage = () => {
             <div className="tg-section-header">
               <Gem size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">Regional Craftsmanship</h2>
-              <p className="tg-section-subtitle">Visual entry points into specialized artistry.</p>
+              <p className="tg-section-subtitle">
+                Discover artisan techniques from across South India and beyond.
+              </p>
             </div>
             <CardGallery layout="grid" columns={{ sm: 2, md: 3, lg: 4 }} gap="xs">
               {styleCollections.map((col, idx) => (
@@ -824,7 +827,7 @@ export const TrichyGoldLandingPage = () => {
                 variant="hero"
                 compact
                 title="Bridal Perfection"
-                description="The ultimate collection for your big day."
+                description="Complete bridal sets with matching jewellery. Starting from $2,500."
                 actionButton={
                   <Button
                     variant="link"
@@ -842,7 +845,7 @@ export const TrichyGoldLandingPage = () => {
                 variant="hero"
                 compact
                 title="Party Wear"
-                description="Stand out with our modern Italian statement pieces."
+                description="Statement pieces for special evenings. Starting from $850."
                 actionButton={
                   <Button
                     variant="link"
@@ -860,7 +863,7 @@ export const TrichyGoldLandingPage = () => {
                 variant="hero"
                 compact
                 title="Daily Wear"
-                description="Lightweight elegance for your everyday luxury."
+                description="Lightweight elegance for everyday. Starting from $350."
                 actionButton={
                   <Button
                     variant="link"
@@ -878,7 +881,7 @@ export const TrichyGoldLandingPage = () => {
                 variant="hero"
                 compact
                 title="Gifting"
-                description="Thoughtful treasures for your loved ones."
+                description="Thoughtful treasures for loved ones. Starting from $250."
                 actionButton={
                   <Button
                     variant="link"
@@ -901,8 +904,8 @@ export const TrichyGoldLandingPage = () => {
               <Heart size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">Sacred Unions: Wedding Thali</h2>
               <p className="tg-section-subtitle">
-                Heritage thali designs crafted across regional customs and traditional
-                specifications.
+                Authentic regional thali designs. Tamil, Kerala, Telugu & custom styles starting
+                from $1,200.
               </p>
             </div>
             <AlternatingSplitGallery
@@ -915,8 +918,8 @@ export const TrichyGoldLandingPage = () => {
           <section>
             <BannerCard
               variant="split"
-              title="Scripted Name Pendants & Bespoke Commissions"
-              description="Design your dream jewellery. Choose your language (Tamil, Arabic, English, Hindi, Malayalam), font, gold purity, and diamonds. Our experts will craft it to perfection based on your exact budget and weight requirements."
+              title="Bespoke Jewellery & Name Pendants"
+              description="Create your dream piece from scratch. Choose your script (Tamil, Arabic, English, Hindi, Malayalam), gold purity (18K/22K/24K), and stone settings. Starting from $299 with free design consultation."
               imageUrl={bloomDropEarringsImg}
               actionButton={
                 <Button variant="primary" onClick={() => setIsCustomInquiryOpen(true)}>
@@ -932,42 +935,48 @@ export const TrichyGoldLandingPage = () => {
               <Gift size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">The Gift of Gold</h2>
               <p className="tg-section-subtitle">
-                Premium packaging, personalized messages, and emotion-driven collections.
+                Luxury gift sets with premium packaging and personalized messages.
               </p>
             </div>
             <CardGallery layout="grid" columns={{ sm: 1, md: 2, lg: 3 }}>
               <CollectionCard
                 title="Wedding Gifts"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$500</Label>}
                 imageUrl={collectionBanglesImg}
                 frameVariant="dome"
                 href="#"
               />
               <CollectionCard
                 title="Anniversary Gifts"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$350</Label>}
                 imageUrl={collectionPendantsImg}
                 frameVariant="dome"
                 href="#"
               />
               <CollectionCard
                 title="Baby & Birth"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$150</Label>}
                 imageUrl={collectionStudsImg}
                 frameVariant="dome"
                 href="#"
               />
               <CollectionCard
                 title="Festive Gifts"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$200</Label>}
                 imageUrl={collectionRingsImg}
                 frameVariant="dome"
                 href="#"
               />
               <CollectionCard
-                title="Corporate Gifts"
+                title="Gold Coins & Bars"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$100</Label>}
                 imageUrl={collectionChainsImg}
                 frameVariant="dome"
                 href="#"
               />
               <CollectionCard
-                title="Premium Return Gifts"
+                title="Gift Vouchers"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$50</Label>}
                 imageUrl={collectionEarringsImg}
                 frameVariant="dome"
                 href="#"

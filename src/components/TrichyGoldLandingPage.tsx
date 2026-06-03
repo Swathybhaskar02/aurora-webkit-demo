@@ -435,7 +435,7 @@ export const TrichyGoldLandingPage = () => {
         content: (
           <div className="tg-timeline-node-wrapper">
             <CenterBannerGallery
-              style={{ width: "100%", maxWidth: "1100px" }}
+              className="tg-center-banner-wrapper"
               title="Heritage Gold Masterpieces"
               subtitle="Imperial temple craftsmanship and regional specialities."
               collection={{
@@ -455,7 +455,7 @@ export const TrichyGoldLandingPage = () => {
         content: (
           <div className="tg-timeline-node-wrapper">
             <CenterBannerGallery
-              style={{ width: "100%", maxWidth: "1100px" }}
+              className="tg-center-banner-wrapper"
               title="Italian Modern Chic"
               subtitle="Lightweight modernist elegance for daily luxury."
               collection={{
@@ -475,7 +475,7 @@ export const TrichyGoldLandingPage = () => {
         content: (
           <div className="tg-timeline-node-wrapper">
             <CenterBannerGallery
-              style={{ width: "100%", maxWidth: "1100px" }}
+              className="tg-center-banner-wrapper"
               title="Polki & Heritage Diamonds"
               subtitle="Brilliant certified solitaires and heritage raw uncut diamonds."
               collection={{
@@ -729,7 +729,7 @@ export const TrichyGoldLandingPage = () => {
 
           {/* 5. Wedding Thali Specialisation */}
           <section>
-            <div className="tg-section-header" style={{ marginBottom: "2rem" }}>
+            <div className="tg-section-header tg-section-header--compact">
               <h2 className="tg-section-title">Sacred Unions: Wedding Thali</h2>
               <p className="tg-section-subtitle">
                 Heritage thali designs crafted across regional customs and traditional specifications.

@@ -10,7 +10,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 3rem;
-  max-width: var(--gallery-asymmetric-max-width-lg, 1040px);
+  max-width: var(--section-max-width, 1400px);
   margin: 0 auto;
 }
 
@@ -75,6 +75,9 @@
   align-items: center;
   gap: 1rem;
   text-align: center;
+  max-width: var(--section-max-width, 1400px);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 @media (min-width: 768px) {

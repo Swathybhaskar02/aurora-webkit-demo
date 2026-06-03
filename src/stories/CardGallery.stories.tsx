@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { ShoppingBag, Eye } from "lucide-react";
+import { Eye, ShoppingBag } from "lucide-react";
 import React from "react";
+import { BannerCard } from "../components/BannerCard";
 import { Button } from "../components/Button";
 import { CardGallery } from "../components/CardGallery";
 import { CollectionCard } from "../components/CollectionCard";
@@ -8,7 +9,6 @@ import { ProductCard } from "../components/ProductCard";
 import { SplitCardGallery } from "../components/SplitCardGallery";
 import { ThemeProvider as WebkitThemeProvider } from "../components/ThemeProvider";
 
-// Local high-end cohesive jewelry photography assets
 import auraDiamondPendantImg from "./assets/aura_diamond_pendant.png";
 import bloomDropEarringsImg from "./assets/bloom_drop_earrings.png";
 import collectionBanglesImg from "./assets/collections/trans/bangles.png";
@@ -167,6 +167,106 @@ export const StandardGrid: Story = {
                     href="#"
                   />
                 ))}
+              </CardGallery>
+            </div>
+          </WebkitThemeProvider>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+export const BentoLayout: Story = {
+  render: () => (
+    <div className="space-y-12 p-8 max-w-7xl mx-auto" style={{ fontFamily: "Outfit, sans-serif" }}>
+      <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+        <h1 style={{ fontSize: "2rem", fontWeight: 700, color: "#1e293b", margin: 0 }}>
+          CardGallery - Bento Layout
+        </h1>
+        <p style={{ color: "#64748b", margin: "0.5rem 0 0 0" }}>
+          Asymmetric 4-card grid for "Shop by Occasion" layouts. First card spans 2 rows.
+        </p>
+      </div>
+
+      {themes.slice(0, 2).map(({ suite, theme, label }) => (
+        <div
+          key={`${suite}-${theme}`}
+          style={{
+            border: "1px solid #e2e8f0",
+            borderRadius: "1rem",
+            overflow: "hidden",
+            marginBottom: "3rem",
+          }}
+        >
+          <div
+            style={{
+              padding: "1rem 1.5rem",
+              background: "#f8fafc",
+              borderBottom: "1px solid #e2e8f0",
+            }}
+          >
+            <span
+              style={{
+                fontSize: "0.75rem",
+                fontWeight: "bold",
+                textTransform: "uppercase",
+                color: "#475569",
+              }}
+            >
+              {suite.toUpperCase()} Suite
+            </span>
+            <h3
+              style={{
+                fontSize: "1.125rem",
+                fontWeight: "bold",
+                color: "#0f172a",
+                marginTop: "0.25rem",
+              }}
+            >
+              {label}
+            </h3>
+          </div>
+
+          <WebkitThemeProvider suite={suite} theme={theme}>
+            <div style={{ padding: "3rem 2rem" }}>
+              <CardGallery
+                layout="bento"
+                gap="xs"
+                title="Shop by Occasion"
+                subtitle="Find the perfect piece for your special moments."
+              >
+                <BannerCard
+                  variant="hero"
+                  compact
+                  title="Bridal Perfection"
+                  description="The ultimate collection for your big day."
+                  actionButton={<Button variant="link">Shop Bridal</Button>}
+                  imageUrl={empressRingImg}
+                />
+                <BannerCard
+                  variant="hero"
+                  compact
+                  title="Party Wear"
+                  description="Stand out with our modern Italian statement pieces."
+                  actionButton={<Button variant="link">Shop Party</Button>}
+                  imageUrl={auraDiamondPendantImg}
+                />
+                <BannerCard
+                  variant="hero"
+                  compact
+                  title="Daily Wear"
+                  description="Lightweight elegance for your everyday luxury."
+                  actionButton={<Button variant="link">Shop Daily</Button>}
+                  imageUrl={serenityBangleImg}
+                />
+                <BannerCard
+                  variant="hero"
+                  compact
+                  title="Gifting"
+                  description="Thoughtful treasures for your loved ones."
+                  actionButton={<Button variant="link">Shop Gifts</Button>}
+                  imageUrl={bloomDropEarringsImg}
+                />
               </CardGallery>
             </div>
           </WebkitThemeProvider>

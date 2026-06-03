@@ -142,13 +142,13 @@
   align-items: center;
   justify-content: center;
   color: var(--foreground-muted);
-  pointer-events: none; /* Let clicks pass to the card link */
+  pointer-events: none;
   transition: all 0.2s ease;
+  z-index: 10;
 }
 
-/* Use the group class that the ProductCard gets to trigger hover on adjacent sibling */
-.group:hover + .aurora-nav-menu-product-arrow,
-.aurora-nav-menu-product:hover + .aurora-nav-menu-product-arrow {
+/* Parent container hover triggers arrow styling */
+.aurora-nav-menu-cards > div:hover .aurora-nav-menu-product-arrow {
   background-color: var(--accent);
   color: var(--background);
   border-color: var(--accent);

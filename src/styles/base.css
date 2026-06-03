@@ -27,6 +27,7 @@
     See docs/specs/typography.md for the full specification.
   */
   --font-family-theme: var(--font-family-outfit);
+  --font-family-hero: var(--font-family-cormorant);
   font-family: var(--font-family-theme);
 }
 
@@ -91,11 +92,8 @@ input, button, select, textarea {
   --btn-link-color: #ffffff;
 
   /* Thali Gallery Tokens */
-  --thali-banner-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 15%, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.08) 42%, transparent 52%);
+  --thali-banner-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 50%, rgba(0, 0, 0, 0.2) 100%);
   --thali-banner-inset-shadow: none;
-
-  /* Banner Card Responsive Title */
-  --banner-title-size-tablet: clamp(1.25rem, 2vw, 1.75rem);
 
   /*
     DRAWER & MODAL TOKENS
@@ -146,7 +144,7 @@ input, button, select, textarea {
   --navbar-mobile-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 
   /* Center Banner Gallery Overlay */
-  --center-banner-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 15%, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.08) 42%, transparent 52%, transparent 75%, rgba(0, 0, 0, 0.15) 88%, rgba(0, 0, 0, 0.4) 100%);
+  --center-banner-overlay: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
 
   /* Card Hover Shadow Component */
   --card-hover-shadow-dark: rgba(0, 0, 0, 0.15);
@@ -161,43 +159,41 @@ input, button, select, textarea {
     - All values in rem for accessibility (respects user font settings)
   */
   
-  /*
-    TYPOGRAPHY SCALE (Balanced Hierarchy)
-    =====================================
-    Hero Title:     2.25rem - 3.5rem  (36-56px) - Main landing hero
-    Section Title:  1.375rem - 1.75rem (22-28px) - Section headings (h2)
-    Banner Title:   1.25rem - 1.5rem  (20-24px) - Card banners
-    Body/Desc:      1rem - 1.125rem   (16-18px) - Descriptions
-    Small:          0.875rem - 1rem   (14-16px) - Subtitles, labels
-  */
-  
-  /* Landing Page Hero Typography - Largest */
-  --hero-title-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
-  --hero-desc-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
-
   /* Section/Gallery Titles - h2 equivalent */
-  --gallery-title-size: clamp(1.375rem, 1.125rem + 1vw, 1.75rem);
-  --gallery-subtitle-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+  --gallery-title-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --gallery-subtitle-size: clamp(0.6875rem, 0.625rem + 0.25vw, 0.75rem);
   
-  /* Banner/Card Hero Typography */
-  --banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  /* Banner/Hero Typography */
+  --banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
   --banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
 
   /* Product Card Typography */
-  --product-title-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
-  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
-  --product-price-size: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+  --product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
+  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  --product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
   
   /* Collection Card Title */
-  --collection-title-size: clamp(1rem, 0.9375rem + 0.3vw, 1.1875rem);
+  --collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
 
-  /* Center Banner Hero Typography (Timeline Cards) */
-  --center-banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
-  --center-banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
+  /* Center Banner Hero Typography */
+  --center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
+  --center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
   --center-banner-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
 
   /* Timeline Gallery Nav Label */
-  --timeline-nav-label-size: clamp(0.625rem, 0.5rem + 0.4vw, 0.75rem);
+  --timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
+
+  /* Section Layout Token */
+  --section-max-width: 1400px;
+
+  /* Landing Page Hero Typography */
+  --hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+  --hero-subtitle-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.1rem);
+  --hero-title-size-tablet: clamp(2rem, 5vw, 3rem);
+  --hero-title-size-mobile: 1.75rem;
+  --hero-title-size-small-mobile: 1.5rem;
+  --hero-subtitle-size-mobile: 0.875rem;
+  --hero-subtitle-size-small-mobile: 0.8rem;
 
   /* Gallery Spacing Tokens */
   --gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);
@@ -213,10 +209,28 @@ input, button, select, textarea {
   --gallery-asymmetric-max-width: 960px;
   --gallery-asymmetric-max-width-lg: 1040px;
   --split-card-max-width: 320px;
-  --collection-card-max-width: 440px;
+  --collection-card-max-width: 320px;
   --collection-btn-size: 1.75rem;
   --product-img-margin: 0.5rem;
   --product-img-radius: 0.625rem;
   --product-img-aspect-ratio: 4 / 5;
   --product-info-padding: 0.75rem 1rem 1rem;
+
+  /* Bento Grid Layout Tokens */
+  --bento-row-height: 200px;
+  --bento-bottom-row-min-height: 180px;
+  --bento-gap: 0.5rem;
+  --bento-mobile-card-height: 200px;
+  --bento-mobile-offset: 3rem;
+
+  /* Banner Compact Tokens */
+  --banner-compact-min-height: 16rem;
+  --banner-compact-title-size: 1.25rem;
+  --banner-compact-desc-size: 0.8rem;
+  --banner-compact-action-margin: 0.75rem;
+
+  /* Responsive Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
 }

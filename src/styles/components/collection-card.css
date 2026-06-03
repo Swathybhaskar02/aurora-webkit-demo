@@ -6,14 +6,13 @@
 
 .card-collection {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: stretch;
-  min-height: var(--collection-card-min-height, 9rem);
-  padding: var(--collection-card-padding, 1rem);
+  min-height: var(--collection-card-min-height, 6rem);
+  padding: var(--collection-card-padding, 0.75rem);
   color: var(--foreground);
-  gap: var(--collection-card-gap, 1rem);
-  max-width: var(--collection-card-max-width, 440px);
-  justify-self: center;
+  gap: var(--collection-card-gap, 0.5rem);
+  max-width: 100%;
   width: 100%;
 }
 
@@ -28,10 +27,10 @@
 }
 
 .card-collection-title {
-  font-size: var(--collection-title-size, 1.125rem);
+  font-size: var(--collection-title-size, 0.9rem);
   font-weight: 500;
   line-height: 1.25;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.25rem 0;
   color: var(--foreground);
   letter-spacing: 0.02em;
   transition: color 0.5s ease;
@@ -48,8 +47,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--collection-btn-size, 1.75rem);
-  height: var(--collection-btn-size, 1.75rem);
+  width: var(--collection-btn-size, 1.5rem);
+  height: var(--collection-btn-size, 1.5rem);
   border-radius: 50% !important;
   border: 1.5px solid color-mix(in srgb, var(--border) 80%, transparent) !important;
   background-color: color-mix(in srgb, var(--surface) 90%, transparent) !important;
@@ -58,9 +57,11 @@
     border-color 0.6s var(--transition-timing-function-vault),
     color 0.6s var(--transition-timing-function-vault),
     box-shadow 0.6s var(--transition-timing-function-vault);
-  z-index: 20;
+  z-index: 25;
   position: relative;
   box-shadow: var(--card-btn-shadow) !important;
+  pointer-events: none;
+  isolation: isolate;
 }
 
 .card-collection-btn svg {
@@ -163,4 +164,40 @@
     var(--card-img-wrapper-hover-shadow),
     0 8px 16px -4px color-mix(in srgb, var(--accent) 35%, transparent),
     0 8px 16px -4px var(--card-hover-shadow-dark);
+}
+
+/* ----- Vertical Layout Variant ----- */
+.card-collection--vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 180px;
+  padding: 0;
+  gap: 0.75rem;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card-collection--vertical .card-collection-content {
+  order: 2;
+  align-items: center;
+  padding: 0;
+}
+
+.card-collection--vertical .card-collection-img-wrapper {
+  order: 1;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--card-border-radius, 0.75rem);
+}
+
+.card-collection--vertical .card-collection-title {
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.card-collection--vertical .card-collection-btn {
+  width: 1.5rem;
+  height: 1.5rem;
 }

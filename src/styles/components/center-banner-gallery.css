@@ -86,7 +86,7 @@
 .center-banner-hero .card-banner-content {
   padding: var(--center-banner-padding);
   min-height: unset;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
 .center-banner-hero .card-banner-action {

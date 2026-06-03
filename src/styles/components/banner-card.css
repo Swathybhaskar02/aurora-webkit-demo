@@ -81,6 +81,45 @@
   text-shadow: var(--banner-hero-text-shadow);
 }
 
+/* ----- Variant: Hero Compact (Horizontal Rectangle) ----- */
+.card-banner-hero.card-banner--compact .card-banner-content {
+  min-height: var(--banner-compact-min-height);
+  padding: 1.5rem;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
+.card-banner-hero.card-banner--compact .card-banner-text {
+  text-align: left;
+  flex: none;
+}
+
+.card-banner-hero.card-banner--compact .card-banner-title {
+  font-size: var(--banner-compact-title-size);
+  font-style: normal;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.card-banner-hero.card-banner--compact .card-banner-desc {
+  font-size: var(--banner-compact-desc-size);
+  font-style: normal;
+  line-height: 1.5;
+  max-width: 70%;
+  margin-bottom: 0.5rem;
+}
+
+.card-banner-hero.card-banner--compact .card-banner-action {
+  text-align: left;
+  margin-top: var(--banner-compact-action-margin);
+}
+
+.card-banner-hero.card-banner--compact .card-banner-action .btn-base {
+  font-size: 0.7rem;
+  padding: 0.5rem 1rem;
+  font-style: normal;
+}
+
 /* ----- Variant: Split ----- */
 .card-banner-split {
   display: grid;
@@ -118,31 +157,6 @@
 .card-banner-promo .card-banner-action {
   margin-top: 0;
   flex-shrink: 0;
-}
-
-/* ----- Tablet Responsive ----- */
-@media (max-width: 1024px) {
-  .card-banner-content {
-    padding: 1.5rem;
-  }
-
-  .card-banner-title {
-    font-size: var(--banner-title-size-tablet);
-  }
-
-  .card-banner-desc {
-    font-size: 0.875rem;
-    line-height: 1.5;
-  }
-
-  .card-banner-action {
-    margin-top: 1rem;
-  }
-
-  .card-banner-action .btn-base {
-    font-size: 0.75rem;
-    padding: 0.5rem 1rem;
-  }
 }
 
 /* ----- Mobile Responsive ----- */

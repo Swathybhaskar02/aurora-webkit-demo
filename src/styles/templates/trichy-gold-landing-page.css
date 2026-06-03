@@ -6,7 +6,7 @@
   background: var(--background);
   color: var(--foreground);
   min-height: 100vh;
-  font-family: var(--font-family-theme);
+  font-family: var(--font-family-outfit);
   scroll-snap-align: start;
 }
 
@@ -67,7 +67,7 @@
 }
 
 .tg-hero-subtitle {
-  font-size: var(--hero-desc-size);
+  font-size: var(--hero-subtitle-size);
   max-width: 400px;
   margin-bottom: 2rem;
   color: var(--hero-subtitle-color);
@@ -88,7 +88,7 @@
 
 /* Main Content Container */
 .tg-main-content-container {
-  max-width: 1400px;
+  max-width: var(--section-max-width);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -111,24 +111,18 @@
 /* Center Banner Gallery wrapper for constrained width */
 .tg-center-banner-wrapper {
   width: 100%;
-  max-width: 1400px;
-  padding: 0 2rem;
-  box-sizing: border-box;
+  max-width: var(--section-max-width);
 }
 
 .tg-section-title {
-  font-size: var(--banner-title-size);
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-size: var(--gallery-title-size);
+  font-weight: 400;
   line-height: 1.2;
-  color: var(--foreground);
 }
 
 .tg-section-subtitle {
   font-size: var(--gallery-subtitle-size);
-  font-weight: 400;
-  letter-spacing: 0.02em;
-  color: var(--foreground-secondary);
+  color: var(--foreground-muted);
   margin-top: 0.5rem;
   line-height: 1.6;
 }
@@ -147,7 +141,7 @@
 
 /* Quick Categories styling */
 .tg-quick-categories-container {
-  max-width: 1200px;
+  max-width: var(--section-max-width);
   margin: -4rem auto 4rem;
   position: relative;
   z-index: 20;
@@ -197,32 +191,82 @@
 }
 
 .tg-category-label {
-  font-size: var(--product-subtitle-size);
+  font-size: 0.9rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--foreground);
 }
 
-/* Mobile & Tablet Adjustments */
+/* Tablet Adjustments */
+@media (max-width: 1024px) {
+  .tg-hero-overlay {
+    padding: 3rem 3rem;
+  }
+
+  .tg-hero-title {
+    font-size: var(--hero-title-size-tablet);
+  }
+}
+
+/* Mobile Adjustments */
 @media (max-width: 768px) {
   /* Reduce Hero Size for Mobile visibility of categories */
   .tg-hero-section {
-    height: 42vh;
+    height: 50vh;
+    min-height: 360px;
+  }
+
+  .tg-hero-overlay {
+    padding: 2rem 1.5rem;
+    justify-content: flex-end;
+    padding-bottom: 3rem;
+  }
+
+  .tg-hero-title {
+    font-size: var(--hero-title-size-mobile);
+    margin-bottom: 0.75rem;
+    max-width: 280px;
+  }
+
+  .tg-hero-subtitle {
+    font-size: var(--hero-subtitle-size-mobile);
+    max-width: 260px;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .tg-hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .tg-hero-action .btn-base {
+    font-size: 0.8rem;
+    padding: 0.6rem 1.25rem;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .tg-hero-section {
+    height: 55vh;
     min-height: 320px;
   }
 
   .tg-hero-overlay {
     padding: 1.5rem 1rem;
+    padding-bottom: 2.5rem;
   }
 
   .tg-hero-title {
-    margin-bottom: 0.5rem;
+    font-size: var(--hero-title-size-small-mobile);
+    max-width: 220px;
   }
 
   .tg-hero-subtitle {
-    max-width: 300px;
-    margin-bottom: 1.25rem;
-    line-height: 1.4;
+    font-size: var(--hero-subtitle-size-small-mobile);
+    max-width: 200px;
   }
 
   /* BUG-04: Swipeable horizontal categories scrollbar hidden */
@@ -250,6 +294,9 @@
     height: 90px;
   }
 
+  .tg-category-label {
+    font-size: 0.8rem;
+  }
 
   /* BUG-03: Responsive card widths in snap carousels to prevent overlap */
   .tg-carousel-item-wrapper {
@@ -283,7 +330,7 @@
   border-radius: 9999px;
   text-decoration: none;
   font-weight: 500;
-  font-size: var(--product-subtitle-size);
+  font-size: 0.85rem;
   box-shadow: var(--whatsapp-shadow);
   transition: all 0.3s ease;
   pointer-events: auto;
@@ -299,5 +346,6 @@
     bottom: calc(90px + env(safe-area-inset-bottom, 0px)); /* Clear mobile bottom nav */
     right: 1rem;
     padding: 0.6rem 1rem;
+    font-size: 0.8rem;
   }
 }

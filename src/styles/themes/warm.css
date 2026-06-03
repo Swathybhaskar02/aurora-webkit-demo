@@ -1,6 +1,7 @@
 .theme-ecom-warm, :root {
   color-scheme: light;
-  --font-family-theme: var(--font-family-cormorant);
+  --font-family-theme: var(--font-family-outfit);
+  --font-family-hero: var(--font-family-cormorant);
   font-family: var(--font-family-theme);
   --background: #F7F3E8;
   --surface: #FFFDF8;

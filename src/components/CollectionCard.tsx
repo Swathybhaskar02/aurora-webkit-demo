@@ -18,6 +18,8 @@ export interface CollectionCardProps extends Omit<HTMLAttributes<HTMLElement>, "
   imageElement?: React.ReactNode;
   /** Framing style for the collection image */
   frameVariant?: "dome" | "circle" | "square" | "raw";
+  /** Layout orientation */
+  layout?: "horizontal" | "vertical";
 }
 
 export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardProps>(
@@ -30,6 +32,7 @@ export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardPro
       LinkComponent = "a",
       imageElement,
       frameVariant = "raw",
+      layout = "horizontal",
       className,
       ...rest
     },
@@ -38,7 +41,11 @@ export const CollectionCard = React.forwardRef<HTMLDivElement, CollectionCardPro
     return (
       <div
         ref={ref}
-        className={clsx("card-base card-collection group relative", className)}
+        className={clsx(
+          "card-base card-collection group relative",
+          layout === "vertical" && "card-collection--vertical",
+          className
+        )}
         {...rest}
       >
         <div className="card-collection-content flex flex-col justify-between h-full pr-2">

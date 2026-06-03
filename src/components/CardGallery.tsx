@@ -2,8 +2,8 @@ import clsx from "clsx";
 import React, { type HTMLAttributes } from "react";
 import { useGridColumns } from "../hooks/useGridColumns";
 
-export type GalleryLayout = "grid" | "asymmetric" | "carousel";
-export type GalleryGap = "sm" | "md" | "lg" | "xl";
+export type GalleryLayout = "grid" | "asymmetric" | "carousel" | "bento";
+export type GalleryGap = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface CardGalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** The cards to display in the gallery */

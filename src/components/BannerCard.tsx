@@ -21,6 +21,8 @@ export interface BannerCardProps extends Omit<HTMLAttributes<HTMLElement>, "titl
   LinkComponent?: ElementType;
   /** If true, the image will be loaded eagerly for better LCP. Defaults to false. */
   priority?: boolean;
+  /** Compact portrait-oriented card for grid layouts */
+  compact?: boolean;
 }
 
 export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
@@ -36,6 +38,7 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
       LinkComponent = "a",
       className,
       priority = false,
+      compact = false,
       ...rest
     },
     ref
@@ -45,6 +48,7 @@ export const BannerCard = React.forwardRef<HTMLElement, BannerCardProps>(
     const sharedClassName = clsx(
       "card-base card-banner group relative",
       `card-banner-${variant}`,
+      compact && "card-banner--compact",
       wrapWithLink && "card-banner-clickable",
       className
     );

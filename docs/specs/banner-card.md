@@ -1,4 +1,4 @@
-"# Design System Specification: BannerCard Component
+# Design System Specification: BannerCard Component
 
 This document defines the layout structure, visual variants, CSS variable tokens, responsive behavior, and developer guidelines for the `BannerCard` component in the Aurora Webkit.
 
@@ -6,7 +6,7 @@ This document defines the layout structure, visual variants, CSS variable tokens
 
 ## 1. Overview
 
-`BannerCard` is a full-width hero/promo/split layout component that displays a background image with overlaid text content. It wraps `.card-base` styles from the shared card system and provides three distinct layout variants.
+`BannerCard` is a full-width hero/promo/split layout component that displays a background image with overlaid text content. It wraps `.card-base` styles from the shared card system and provides three distinct layout variants, plus a `compact` modifier for grid layouts.
 
 **File location:** `src/styles/components/banner-card.css`
 
@@ -14,7 +14,7 @@ This document defines the layout structure, visual variants, CSS variable tokens
 
 ## 2. Variants
 
-### 2.1 Hero (`variant=\"hero\"`)
+### 2.1 Hero (`variant="hero"`)
 
 A full-width hero banner with dark gradient overlay for text contrast.
 
@@ -39,6 +39,40 @@ A full-width hero banner with dark gradient overlay for text contrast.
 │  │  │  Title (white)          │  │  │
 │  │  │  Description (white)    │  │  │
 │  │  │  Action (button)        │  │  │
+│  │  └─────────────────────────┘   │  │
+│  └───────────────────────────────┘  │
+└─────────────────────────────────────┘
+```
+
+### 2.1.1 Hero Compact (`variant="hero" compact`)
+
+A compact version of the hero variant designed for grid/bento layouts. Text is vertically centered instead of bottom-aligned.
+
+| Property | Value | CSS Class |
+| :--- | :--- | :--- |
+| Min height | `16rem` (256px) | `.card-banner--compact` |
+| Content alignment | Center-left | `justify-content: center` |
+| Title size | `1.25rem` | — |
+| Description size | `0.8rem` | — |
+| Action margin | `0.75rem` | — |
+
+**Use cases:**
+- Bento grid layouts (Shop by Occasion)
+- Category cards in 2x2 or 3x3 grids
+- Promotional tiles
+
+**Layout structure:**
+```
+┌─────────────────────────────────────┐
+│  Background Image (inset: 0)        │
+│  ┌───────────────────────────────┐  │
+│  │  Overlay (gradient)           │  │
+│  │  ┌─────────────────────────┐   │  │
+│  │  │  flex: column           │  │  │
+│  │  │  justify-content:center │  │  │
+│  │  │  Title (white)          │  │  │
+│  │  │  Description (white)    │  │  │
+│  │  │  Action (link button)   │  │  │
 │  │  └─────────────────────────┘   │  │
 │  └───────────────────────────────┘  │
 └─────────────────────────────────────┘

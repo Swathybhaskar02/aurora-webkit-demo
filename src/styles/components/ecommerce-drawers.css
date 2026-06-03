@@ -851,18 +851,18 @@
   flex-direction: column;
   gap: 4rem;
   margin-top: 2rem;
-  max-width: 1400px;
-  margin-left: auto;
-  margin-right: auto;
-  padding: 0 2rem;
-  box-sizing: border-box;
 }
 
 .tg-thali-row {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  background: var(--surface);
+  height: 530px;
+  gap: 0.5rem;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
@@ -871,7 +871,7 @@
 }
 
 .tg-thali-row:hover {
-  box-shadow: var(--shadow-md-hover);
+  box-shadow: none;
 }
 
 .tg-thali-row--reversed {
@@ -880,16 +880,15 @@
 
 .tg-thali-banner-wrapper {
   width: 50%;
+  height: 100%;
   flex-shrink: 0;
   overflow: hidden;
-  display: flex;
 }
 
 .tg-thali-banner-wrapper .card-banner {
-  border-radius: 0 !important;
+  border-radius: var(--card-border-radius, 0.75rem) !important;
   border: none !important;
-  width: 100% !important;
-  min-height: 100% !important;
+  height: 100% !important;
   transform: none !important;
 }
 
@@ -903,55 +902,44 @@
 
 .tg-thali-banner-wrapper .card-banner-content {
   min-height: 100% !important;
-  padding: 2rem;
-  justify-content: flex-start !important;
 }
 
 .tg-thali-banner-wrapper .card-banner-overlay {
   background: var(--thali-banner-overlay);
-  box-shadow: var(--thali-banner-inset-shadow);
-}
-
-.tg-thali-banner-wrapper .card-banner-title {
-  font-size: var(--banner-title-size);
-  line-height: 1.25;
-  margin-bottom: 0.75rem;
-}
-
-.tg-thali-banner-wrapper .card-banner-desc {
-  font-size: var(--banner-desc-size);
-  line-height: 1.5;
-  max-width: 100%;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.tg-thali-banner-wrapper .card-banner-action {
-  margin-top: 1.25rem;
 }
 
 .tg-thali-products-wrapper {
   width: 50%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 2rem;
-  background: color-mix(in srgb, var(--surface-hover) 40%, transparent);
+  padding: 0;
+  background: transparent;
   box-sizing: border-box;
 }
 
 .tg-thali-products-desktop-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.5rem;
   width: 100%;
+  height: 100%;
+  max-height: 100%;
   overflow: visible;
 }
 
 .tg-thali-product-item {
   width: 100%;
+  flex: 1;
+  display: flex;
+}
+
+.tg-thali-product-item .card-product {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-border-radius, 0.75rem);
+  box-shadow: none;
 }
 
 .tg-thali-products-mobile-track {
@@ -966,23 +954,7 @@
 
   .tg-thali-products-wrapper {
     width: 55%;
-    padding: 1.5rem;
-  }
-
-  .tg-thali-banner-wrapper .card-banner-content {
-    padding: 1.5rem;
-  }
-
-  .tg-thali-banner-wrapper .card-banner-title {
-    line-height: 1.3;
-  }
-
-  .tg-thali-banner-wrapper .card-banner-desc {
-    line-height: 1.5;
-  }
-
-  .tg-thali-banner-wrapper .card-banner-action {
-    margin-top: 1rem;
+    padding: 0;
   }
 }
 
@@ -990,24 +962,31 @@
 @media (max-width: 768px) {
   .tg-thali-gallery {
     gap: 2.5rem;
-    padding: 0 1rem;
   }
 
   .tg-thali-row, .tg-thali-row--reversed {
     flex-direction: column !important;
     height: auto !important;
-    min-height: auto !important;
+    gap: 0 !important;
+    background: var(--surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
   .tg-thali-banner-wrapper {
      width: 100% !important;
-     height: 280px !important;
+     height: 320px !important;
    }
+
+  .tg-thali-banner-wrapper .card-banner {
+    border-radius: 0 !important;
+  }
 
   .tg-thali-products-wrapper {
     width: 100% !important;
     height: auto !important;
-    padding: 1.25rem 1rem !important;
+    padding: 1.5rem 1rem !important;
+    background: color-mix(in srgb, var(--surface-hover) 40%, transparent) !important;
   }
 
   .tg-thali-products-desktop-list {

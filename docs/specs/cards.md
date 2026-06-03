@@ -171,11 +171,34 @@ A generic wrapper for any card layout.
 1. **Grid (`"grid"`) [Default]:** Responsive CSS Grid, controlled by `columns` prop.
 2. **Asymmetric (`"asymmetric"`):** 2-column editorial stagger. Even cards offset `translateY(3rem)` at desktop. Lone last card spans 2 columns and centers.
 3. **Carousel (`"carousel"`):** Touch scroll-snap container, card width `85%` → `30%` across breakpoints.
+4. **Bento (`"bento"`):** Asymmetric 4-card grid for "Shop by Occasion" layouts. Desktop: First card spans 2 rows left, cards 2-3 stack right, card 4 spans full width bottom. Mobile: 2-column grid with right column offset down by `3rem` for staggered effect.
+
+#### Bento Layout Structure (Desktop):
+```
+┌────────────────┬────────────────┐
+│                │   Card 2       │
+│   Card 1       ├────────────────┤
+│  (spans 2 rows)│   Card 3       │
+├────────────────┴────────────────┤
+│          Card 4 (full width)    │
+└─────────────────────────────────┘
+```
+
+#### Bento Layout Structure (Mobile):
+```
+┌─────────┬─────────┐
+│ Card 1  │         │
+│         │ Card 2  │  ← offset down
+├─────────┤         │
+│ Card 3  ├─────────┤
+│         │ Card 4  │  ← offset down
+└─────────┴─────────┘
+```
 
 #### Props:
-- `layout`: `"grid" | "asymmetric" | "carousel"`
+- `layout`: `"grid" | "asymmetric" | "carousel" | "bento"`
 - `columns`: `number | { sm?: number; md?: number; lg?: number }`
-- `gap`: `"sm" | "md" | "lg" | "xl"`
+- `gap`: `"xs" | "sm" | "md" | "lg" | "xl"`
 - `title` / `subtitle`: Section heading and subheading.
 
 ---

@@ -17,21 +17,22 @@
 }
 
 .gallery-title {
-  font-size: var(--gallery-title-size, 2.25rem);
+  font-size: var(--gallery-title-size, 1.25rem);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--foreground);
   margin: 0 0 var(--gallery-title-margin) 0;
+  line-height: var(--line-height-heading, 1.15);
 }
 
 .gallery-subtitle {
-  font-size: var(--gallery-subtitle-size, 0.75rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font-size: var(--gallery-subtitle-size, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.05em;
   color: var(--foreground-secondary);
   margin: 0;
+  line-height: var(--line-height-body, 1.6);
 }
 
 /* ----- Gallery Track ----- */

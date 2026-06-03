@@ -134,9 +134,10 @@
 
 .card-product.card-product--horizontal .card-product-info {
   flex: 1;
-  padding: 1.5rem 1rem 1.5rem 1.5rem;
+  padding: var(--product-horizontal-padding);
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--product-horizontal-gap);
+  text-align: left;
 }
 
 .card-product.card-product--horizontal .card-product-title {

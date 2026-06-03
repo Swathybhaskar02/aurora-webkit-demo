@@ -382,9 +382,11 @@
 }
 
 .tg-modal-spec-row {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: var(--modal-spec-label-width) 1fr;
+  gap: var(--modal-spec-gap);
   font-size: 0.85rem;
+  align-items: baseline;
 }
 
 .tg-modal-spec-label {
@@ -394,6 +396,7 @@
 .tg-modal-spec-val {
   font-weight: 500;
   color: var(--foreground);
+  text-align: right;
 }
 
 .tg-modal-actions {

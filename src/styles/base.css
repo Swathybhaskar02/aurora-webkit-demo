@@ -105,6 +105,10 @@ input, button, select, textarea {
   --modal-close-bg: rgba(0, 0, 0, 0.3);
   --modal-close-bg-hover: rgba(0, 0, 0, 0.6);
 
+  /* Modal Spec Table Layout */
+  --modal-spec-label-width: 140px;
+  --modal-spec-gap: 1rem;
+
   /* Success/Error State Colors */
   --color-success: #25D366;
   --color-success-bg: rgba(37, 211, 102, 0.1);
@@ -153,47 +157,55 @@ input, button, select, textarea {
     RESPONSIVE FLUID TYPOGRAPHY TOKENS
     Based on UI/UX best practices:
     - Base body: 16px (1rem)
+    - Mobile body: 16px-20px, Mobile headings: 28px-40px
+    - Desktop body: 18px-24px, Desktop headings: 35px-50px
     - Scale ratio: Major Third (1.25) for balanced hierarchy
     - Viewport range: 320px (mobile) to 1440px (desktop)
     - Uses clamp(min, preferred, max) for smooth scaling
     - All values in rem for accessibility (respects user font settings)
   */
+
+  /* Line Height Tokens */
+  --line-height-heading: 1.15;
+  --line-height-subheading: 1.3;
+  --line-height-body: 1.6;
+  --line-height-tight: 1.2;
   
   /* Section/Gallery Titles - h2 equivalent */
-  --gallery-title-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  --gallery-subtitle-size: clamp(0.6875rem, 0.625rem + 0.25vw, 0.75rem);
+  --gallery-title-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  --gallery-subtitle-size: clamp(0.8125rem, 0.75rem + 0.2vw, 0.875rem);
   
   /* Banner/Hero Typography */
   --banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
-  --banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
+  --banner-desc-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
 
   /* Product Card Typography */
   --product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
-  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
+  --product-subtitle-size: clamp(0.875rem, 0.8125rem + 0.25vw, 1rem);
   --product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
   
   /* Collection Card Title */
   --collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
 
   /* Center Banner Hero Typography */
-  --center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
-  --center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+  --center-banner-title-size: clamp(1.375rem, 1.125rem + 1.5vw, 1.875rem);
+  --center-banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
   --center-banner-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
 
   /* Timeline Gallery Nav Label */
-  --timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
+  --timeline-nav-label-size: clamp(0.75rem, 0.625rem + 0.4vw, 0.875rem);
 
   /* Section Layout Token */
   --section-max-width: 1400px;
 
-  /* Landing Page Hero Typography */
-  --hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
-  --hero-subtitle-size: clamp(0.875rem, 0.8rem + 0.3vw, 1.1rem);
-  --hero-title-size-tablet: clamp(2rem, 5vw, 3rem);
+  /* Landing Page Hero Typography - capped at 50px (3.125rem) */
+  --hero-title-size: clamp(2.25rem, 1.75rem + 2.5vw, 3.125rem);
+  --hero-subtitle-size: clamp(1rem, 0.9375rem + 0.3vw, 1.25rem);
+  --hero-title-size-tablet: clamp(1.75rem, 4vw, 2.5rem);
   --hero-title-size-mobile: 1.75rem;
   --hero-title-size-small-mobile: 1.5rem;
-  --hero-subtitle-size-mobile: 0.875rem;
-  --hero-subtitle-size-small-mobile: 0.8rem;
+  --hero-subtitle-size-mobile: 1rem;
+  --hero-subtitle-size-small-mobile: 0.9375rem;
 
   /* Gallery Spacing Tokens */
   --gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);
@@ -228,6 +240,10 @@ input, button, select, textarea {
   --banner-compact-title-size: 1.25rem;
   --banner-compact-desc-size: 0.8rem;
   --banner-compact-action-margin: 0.75rem;
+
+  /* Product Card Horizontal Layout Tokens */
+  --product-horizontal-padding: 1.5rem;
+  --product-horizontal-gap: 0.375rem;
 
   /* Responsive Breakpoints */
   --breakpoint-sm: 640px;

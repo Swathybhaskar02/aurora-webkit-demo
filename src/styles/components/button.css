@@ -79,7 +79,7 @@
 /* Link Variant - Minimal text link with arrow */
 .btn-link {
   background: transparent;
-  color: currentColor;
+  color: var(--btn-link-color);
   border: none;
   padding: 0;
   height: auto;

@@ -87,6 +87,70 @@ input, button, select, textarea {
   --whatsapp-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
   --whatsapp-shadow-hover: 0 6px 20px rgba(37, 211, 102, 0.4);
 
+  /* Link Button Tokens */
+  --btn-link-color: #ffffff;
+
+  /* Thali Gallery Tokens */
+  --thali-banner-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 15%, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.08) 42%, transparent 52%);
+  --thali-banner-inset-shadow: none;
+
+  /* Banner Card Responsive Title */
+  --banner-title-size-tablet: clamp(1.25rem, 2vw, 1.75rem);
+
+  /*
+    DRAWER & MODAL TOKENS
+    Overlay, shadow, and interactive element colors for drawers/modals.
+  */
+  --drawer-backdrop-bg: rgba(0, 0, 0, 0.7);
+  --drawer-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+  --modal-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  --modal-close-bg: rgba(0, 0, 0, 0.3);
+  --modal-close-bg-hover: rgba(0, 0, 0, 0.6);
+
+  /* Success/Error State Colors */
+  --color-success: #25D366;
+  --color-success-bg: rgba(37, 211, 102, 0.1);
+  --color-success-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  --color-success-shadow-hover: 0 6px 20px rgba(37, 211, 102, 0.5);
+  --color-error: #ff4d4d;
+  --color-error-bg: rgba(255, 77, 77, 0.15);
+
+  /* Overlay Button Tokens */
+  --overlay-btn-bg: rgba(26, 26, 26, 0.95);
+  --overlay-btn-border: rgba(255, 255, 255, 0.1);
+
+  /* Gold Accent Tint */
+  --gold-tint-bg: rgba(197, 160, 89, 0.08);
+
+  /* Generic Shadow Tokens */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.15);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-md-hover: 0 15px 45px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+  --shadow-lg-hover: 0 12px 30px rgba(0, 0, 0, 0.2);
+  --shadow-nav-menu: 0 15px 50px rgba(0, 0, 0, 0.15);
+  --shadow-nav-item-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Nav Menu CTA Tokens */
+  --nav-cta-bg: #3D3225;
+  --nav-cta-bg-hover: #1A1510;
+  --nav-cta-color: #FFFDF8;
+
+  /* Reflection Effect Tokens */
+  --reflection-gradient: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+  --reflection-fade: linear-gradient(to bottom, transparent, var(--background) 85%);
+
+  /* Navbar Shadow Tokens */
+  --navbar-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --navbar-dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --navbar-mobile-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  /* Center Banner Gallery Overlay */
+  --center-banner-overlay: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.45) 15%, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.08) 42%, transparent 52%, transparent 75%, rgba(0, 0, 0, 0.15) 88%, rgba(0, 0, 0, 0.4) 100%);
+
+  /* Card Hover Shadow Component */
+  --card-hover-shadow-dark: rgba(0, 0, 0, 0.15);
+
   /*
     RESPONSIVE FLUID TYPOGRAPHY TOKENS
     Based on UI/UX best practices:
@@ -97,32 +161,43 @@ input, button, select, textarea {
     - All values in rem for accessibility (respects user font settings)
   */
   
-  /* Section/Gallery Titles - h2 equivalent */
-  --gallery-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
-  --gallery-subtitle-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+  /*
+    TYPOGRAPHY SCALE (Balanced Hierarchy)
+    =====================================
+    Hero Title:     2.25rem - 3.5rem  (36-56px) - Main landing hero
+    Section Title:  1.375rem - 1.75rem (22-28px) - Section headings (h2)
+    Banner Title:   1.25rem - 1.5rem  (20-24px) - Card banners
+    Body/Desc:      1rem - 1.125rem   (16-18px) - Descriptions
+    Small:          0.875rem - 1rem   (14-16px) - Subtitles, labels
+  */
   
-  /* Banner/Hero Typography */
-  --banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+  /* Landing Page Hero Typography - Largest */
+  --hero-title-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+  --hero-desc-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+
+  /* Section/Gallery Titles - h2 equivalent */
+  --gallery-title-size: clamp(1.375rem, 1.125rem + 1vw, 1.75rem);
+  --gallery-subtitle-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+  
+  /* Banner/Card Hero Typography */
+  --banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
   --banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
 
   /* Product Card Typography */
-  --product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
-  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
-  --product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
+  --product-title-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
+  --product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+  --product-price-size: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
   
   /* Collection Card Title */
-  --collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
+  --collection-title-size: clamp(1rem, 0.9375rem + 0.3vw, 1.1875rem);
 
-  /* Center Banner Hero Typography */
-  --center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
-  --center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
+  /* Center Banner Hero Typography (Timeline Cards) */
+  --center-banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+  --center-banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
   --center-banner-padding: clamp(1rem, 0.5rem + 2vw, 2rem);
 
   /* Timeline Gallery Nav Label */
-  --timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
-
-  /* Landing Page Hero Typography */
-  --hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+  --timeline-nav-label-size: clamp(0.625rem, 0.5rem + 0.4vw, 0.75rem);
 
   /* Gallery Spacing Tokens */
   --gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);

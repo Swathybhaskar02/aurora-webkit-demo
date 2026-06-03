@@ -137,7 +137,7 @@
 
 @supports (-webkit-box-reflect: below 0px) {
   .luxury-reflection-track {
-    -webkit-box-reflect: below 4px linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+    -webkit-box-reflect: below 4px var(--reflection-gradient);
   }
   
   /* Disable expensive backdrop filters inside the reflected track to prevent extreme scroll lag */
@@ -163,12 +163,12 @@
     background: inherit;
     transform: scaleY(-1);
     pointer-events: none;
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.25) 0%, transparent 65%);
+    mask-image: var(--reflection-gradient);
+    -webkit-mask-image: var(--reflection-gradient);
   }
 
   .luxury-reflection-wrapper .luxury-reflection-track::after {
-    background: var(--background, rgb(27, 27, 27));
+    background: var(--background);
   }
 }
 
@@ -178,7 +178,7 @@
   left: 0;
   right: 0;
   height: 8rem;
-  background: linear-gradient(to bottom, transparent, var(--background, rgb(27, 27, 27)) 85%);
+  background: var(--reflection-fade);
   pointer-events: none;
   z-index: 30;
 }

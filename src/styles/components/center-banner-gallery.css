@@ -19,7 +19,7 @@
 }
 
 .center-banner-hero .card-banner-overlay {
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.1) 100%);
+  background: var(--center-banner-overlay);
   pointer-events: none;
 }
 
@@ -86,7 +86,7 @@
 .center-banner-hero .card-banner-content {
   padding: var(--center-banner-padding);
   min-height: unset;
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .center-banner-hero .card-banner-action {

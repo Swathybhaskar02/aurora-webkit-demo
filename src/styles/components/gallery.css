@@ -26,10 +26,9 @@
 }
 
 .gallery-subtitle {
-  font-size: var(--gallery-subtitle-size, 0.75rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
+  font-size: var(--gallery-subtitle-size);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   color: var(--foreground-secondary);
   margin: 0;
 }

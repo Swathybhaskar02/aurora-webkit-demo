@@ -42,7 +42,7 @@
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border-color: color-mix(in srgb, var(--foreground) 8%, transparent);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--navbar-shadow);
 }
 
 .aurora-navbar-container {
@@ -199,7 +199,7 @@
   width: 16rem;
   background-color: var(--surface);
   border-color: var(--border);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  box-shadow: var(--navbar-dropdown-shadow);
 }
 
 .aurora-navbar-search-icon {
@@ -278,7 +278,7 @@
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 32px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--navbar-mobile-shadow);
   z-index: 100;
   display: none; /* Hidden on desktop */
   box-sizing: border-box;
@@ -361,8 +361,8 @@
 .aurora-navbar-ticker {
   height: 32px;
   box-sizing: border-box;
-  background-color: var(--btn-primary-bg, #3d3225);
-  color: var(--accent, #e5cfa0);
+  background-color: var(--btn-primary-bg);
+  color: var(--accent);
   font-size: 0.72rem;
   font-weight: 600;
   display: flex;

@@ -18,8 +18,8 @@
   width: calc(100% - var(--product-img-margin, 0.5rem) * 2);
   aspect-ratio: var(--product-img-aspect-ratio, 4 / 5);
   overflow: hidden;
-  border-radius: var(--product-img-radius, 0.625rem);
-  box-shadow: inset 0 1px 3px var(--card-img-inset-shadow, rgba(0, 0, 0, 0.5));
+  border-radius: var(--product-img-radius);
+  box-shadow: inset 0 1px 3px var(--card-img-inset-shadow);
 }
 
 

@@ -162,5 +162,5 @@
   box-shadow:
     var(--card-img-wrapper-hover-shadow),
     0 8px 16px -4px color-mix(in srgb, var(--accent) 35%, transparent),
-    0 8px 16px -4px rgba(0, 0, 0, 0.15);
+    0 8px 16px -4px var(--card-hover-shadow-dark);
 }

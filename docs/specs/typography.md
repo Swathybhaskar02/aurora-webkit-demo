@@ -124,18 +124,19 @@ The design system uses CSS `clamp()` functions for fluid responsive typography. 
 
 | Token | Min | Preferred | Max | Usage |
 | :--- | :--- | :--- | :--- | :--- |
-| `--gallery-title-size` | `1.5rem` | `1.25rem + 1.5vw` | `2.25rem` | Section/gallery headings (h2 equivalent) |
-| `--gallery-subtitle-size` | `0.875rem` | `0.8rem + 0.5vw` | `1rem` | Section subtitles |
-| `--banner-title-size` | `1.5rem` | `1.25rem + 1.5vw` | `2.25rem` | Banner/hero titles |
+| `--hero-title-size` | `2.25rem` | `1.75rem + 2vw` | `3.5rem` | Landing page hero titles (largest) |
+| `--hero-desc-size` | `1rem` | `0.9375rem + 0.4vw` | `1.125rem` | Landing page hero descriptions |
+| `--gallery-title-size` | `1.375rem` | `1.125rem + 1vw` | `1.75rem` | Section/gallery headings (h2 equivalent) |
+| `--gallery-subtitle-size` | `1rem` | `0.9375rem + 0.4vw` | `1.125rem` | Section subtitles |
+| `--banner-title-size` | `1.25rem` | `1rem + 0.8vw` | `1.5rem` | Banner/card hero titles |
 | `--banner-desc-size` | `0.9375rem` | `0.875rem + 0.4vw` | `1.0625rem` | Banner descriptions |
-| `--product-title-size` | `0.9375rem` | `0.875rem + 0.3vw` | `1.0625rem` | Product card titles |
-| `--product-subtitle-size` | `0.8125rem` | `0.75rem + 0.3vw` | `0.9375rem` | Product card subtitles |
-| `--product-price-size` | `1rem` | `0.9375rem + 0.3vw` | `1.125rem` | Product prices |
-| `--collection-title-size` | `1rem` | `0.9375rem + 0.4vw` | `1.25rem` | Collection card titles |
-| `--center-banner-title-size` | `1.25rem` | `1rem + 1.5vw` | `1.75rem` | Center banner hero titles |
-| `--center-banner-desc-size` | `0.875rem` | `0.8rem + 0.5vw` | `1rem` | Center banner hero descriptions |
-| `--timeline-nav-label-size` | `0.6rem` | `0.5rem + 0.5vw` | `0.72rem` | Timeline navigation labels |
-| `--hero-title-size` | `2.5rem` | `2rem + 3vw` | `4rem` | Landing page hero titles |
+| `--product-title-size` | `0.9375rem` | `0.875rem + 0.25vw` | `1.0625rem` | Product card titles |
+| `--product-subtitle-size` | `0.8125rem` | `0.75rem + 0.25vw` | `0.9375rem` | Product card subtitles |
+| `--product-price-size` | `1rem` | `0.9375rem + 0.25vw` | `1.125rem` | Product prices |
+| `--collection-title-size` | `1rem` | `0.9375rem + 0.3vw` | `1.1875rem` | Collection card titles |
+| `--center-banner-title-size` | `1.25rem` | `1rem + 0.8vw` | `1.5rem` | Center banner/timeline card titles |
+| `--center-banner-desc-size` | `0.9375rem` | `0.875rem + 0.4vw` | `1.0625rem` | Center banner descriptions |
+| `--timeline-nav-label-size` | `0.625rem` | `0.5rem + 0.4vw` | `0.75rem` | Timeline navigation labels |
 
 ### Spacing Tokens
 
@@ -149,18 +150,19 @@ The design system uses CSS `clamp()` functions for fluid responsive typography. 
 
 ```css
 /* In base.css :root — Typography Size Tokens */
---gallery-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
---gallery-subtitle-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
---banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
+--hero-title-size: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
+--hero-desc-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+--gallery-title-size: clamp(1.375rem, 1.125rem + 1vw, 1.75rem);
+--gallery-subtitle-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+--banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
 --banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
---product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
---product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.3vw, 0.9375rem);
---product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
---collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);
---center-banner-title-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);
---center-banner-desc-size: clamp(0.875rem, 0.8rem + 0.5vw, 1rem);
---timeline-nav-label-size: clamp(0.6rem, 0.5rem + 0.5vw, 0.72rem);
---hero-title-size: clamp(2.5rem, 2rem + 3vw, 4rem);
+--product-title-size: clamp(0.9375rem, 0.875rem + 0.25vw, 1.0625rem);
+--product-subtitle-size: clamp(0.8125rem, 0.75rem + 0.25vw, 0.9375rem);
+--product-price-size: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+--collection-title-size: clamp(1rem, 0.9375rem + 0.3vw, 1.1875rem);
+--center-banner-title-size: clamp(1.25rem, 1rem + 0.8vw, 1.5rem);
+--center-banner-desc-size: clamp(0.9375rem, 0.875rem + 0.4vw, 1.0625rem);
+--timeline-nav-label-size: clamp(0.625rem, 0.5rem + 0.4vw, 0.75rem);
 
 /* Spacing Tokens */
 --gallery-header-margin: clamp(1rem, 0.5rem + 4vh, 2.5rem);

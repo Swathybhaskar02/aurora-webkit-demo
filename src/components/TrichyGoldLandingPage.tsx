@@ -54,6 +54,7 @@ import starlightEternityRingImg from "../stories/assets/starlight_eternity_ring.
 import empressRingImg from "../stories/assets/the_empress_ring.png";
 import vanguardChronoWatchImg from "../stories/assets/vanguard_chrono_watch.png";
 import heroMainImg from "../stories/assets/hero_main.png";
+import heroCarousel2Img from "../stories/assets/hero_carousel_2.png";
 
 // Helper to parse price string to number
 const parsePrice = (priceStr: string) => {
@@ -66,8 +67,7 @@ const parsePrice = (priceStr: string) => {
 
 const heroImages = [
   { src: heroMainImg, alt: "Luxury Gold Jewellery" },
-  { src: empressRingImg, alt: "Diamond Collection" },
-  { src: bloomDropEarringsImg, alt: "Heritage Gold Collection" },
+  { src: heroCarousel2Img, alt: "Diamond Collection" },
 ];
 
 const featuredProducts = [
@@ -442,7 +442,7 @@ export const TrichyGoldLandingPage = () => {
                 title: "Royal Classics",
                 description: "Timeless legacy pieces crafted in solid gold.",
                 imageUrl: collectionRingsImg,
-                actionButton: <Button variant="secondary">View Full Collection</Button>,
+                actionButton: <Button variant="link">View Full Collection</Button>,
               }}
               products={enrichedProducts}
             />
@@ -462,7 +462,7 @@ export const TrichyGoldLandingPage = () => {
                 title: "Italian Silhouettes",
                 description: "Sleek chains and minimalist earrings.",
                 imageUrl: collectionChainsImg,
-                actionButton: <Button variant="secondary">View Full Collection</Button>,
+                actionButton: <Button variant="link">View Full Collection</Button>,
               }}
               products={enrichedProducts}
             />
@@ -482,7 +482,7 @@ export const TrichyGoldLandingPage = () => {
                 title: "The Polki Room",
                 description: "Exceptional uncut diamond necklaces and bridal sets.",
                 imageUrl: collectionPendantsImg,
-                actionButton: <Button variant="secondary">View Full Collection</Button>,
+                actionButton: <Button variant="link">View Full Collection</Button>,
               }}
               products={enrichedProducts}
             />
@@ -667,6 +667,7 @@ export const TrichyGoldLandingPage = () => {
           {/* 3. Style Collections (Grid) */}
           <section>
             <div className="tg-section-header">
+              <Gem size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">Regional Craftsmanship</h2>
               <p className="tg-section-subtitle">Visual entry points into specialized artistry.</p>
             </div>
@@ -730,6 +731,7 @@ export const TrichyGoldLandingPage = () => {
           {/* 5. Wedding Thali Specialisation */}
           <section>
             <div className="tg-section-header tg-section-header--compact">
+              <Heart size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">Sacred Unions: Wedding Thali</h2>
               <p className="tg-section-subtitle">
                 Heritage thali designs crafted across regional customs and traditional specifications.

@@ -6,7 +6,7 @@
 .tg-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--drawer-backdrop-bg);
   backdrop-filter: blur(8px);
   z-index: 1000;
   opacity: 0;
@@ -28,7 +28,7 @@
   max-width: 480px;
   background: var(--surface);
   border-left: 1px solid var(--border);
-  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--drawer-shadow);
   z-index: 1001;
   display: flex;
   flex-direction: column;
@@ -182,7 +182,7 @@
 .tg-item-remove-btn {
   background: transparent;
   border: none;
-  color: var(--error, #ff4d4d);
+  color: var(--color-error);
   cursor: pointer;
   padding: 4px;
   display: flex;
@@ -248,7 +248,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #25D366;
+  background: var(--color-success);
   color: white;
   border: none;
   width: 100%;
@@ -262,7 +262,7 @@
 }
 
 .tg-drawer-checkout-btn:hover {
-  background: #20ba5a;
+  background: color-mix(in srgb, var(--color-success) 90%, black);
   transform: translateY(-1px);
 }
 
@@ -277,7 +277,7 @@
   max-height: 90vh;
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--modal-shadow);
   z-index: 1002;
   border-radius: 12px;
   overflow: hidden;
@@ -297,7 +297,7 @@
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--modal-close-bg);
   border: none;
   color: white;
   width: 32px;
@@ -312,7 +312,7 @@
 }
 
 .tg-modal-close:hover {
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--modal-close-bg-hover);
 }
 
 .tg-modal-left {
@@ -494,7 +494,7 @@
 .tg-choice-btn--active {
   border-color: var(--accent);
   color: var(--accent);
-  background: rgba(197, 160, 89, 0.08); /* Light gold overlay tint */
+  background: var(--gold-tint-bg);
 }
 
 /* Upload Area Style */
@@ -547,8 +547,8 @@
 }
 
 .tg-success-icon {
-  background: rgba(37, 211, 102, 0.1);
-  color: #25D366;
+  background: var(--color-success-bg);
+  color: var(--color-success);
   width: 64px;
   height: 64px;
   border-radius: 50%;
@@ -583,7 +583,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 2.5rem;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
   margin: 4rem auto;
   max-width: 900px;
 }
@@ -679,7 +679,7 @@
 }
 
 .tg-lock-btn:hover {
-  background: var(--accent-hover, #d4b26f);
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
@@ -697,9 +697,9 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: rgba(26, 26, 26, 0.95);
+  background: var(--overlay-btn-bg);
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--overlay-btn-border);
   padding: 0.6rem 1rem;
   border-radius: 6px;
   font-size: 0.8rem;
@@ -720,9 +720,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(26, 26, 26, 0.95);
+  background: var(--overlay-btn-bg);
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--overlay-btn-border);
   padding: 0.6rem;
   border-radius: 6px;
   cursor: pointer;
@@ -731,9 +731,9 @@
 }
 
 .tg-overlay-btn-icon:hover, .tg-overlay-btn-icon.active {
-  background: rgba(255, 77, 77, 0.15);
-  color: #ff4d4d;
-  border-color: #ff4d4d;
+  background: var(--color-error-bg);
+  color: var(--color-error);
+  border-color: var(--color-error);
 }
 
 /* Custom badge positioning for navbar icon count badges */
@@ -791,18 +791,18 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: #25D366;
+  background-color: var(--color-success);
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+  box-shadow: var(--color-success-shadow);
   transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
 .tg-whatsapp-circle:hover {
   transform: scale(1.08);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+  box-shadow: var(--color-success-shadow-hover);
 }
 
 .tg-whatsapp-dismiss {
@@ -819,16 +819,16 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-sm);
   font-size: 0.6rem;
   transition: all 0.2s;
   padding: 0;
 }
 
 .tg-whatsapp-dismiss:hover {
-  background: var(--error, #ff4d4d);
+  background: var(--color-error);
   color: white;
-  border-color: var(--error, #ff4d4d);
+  border-color: var(--color-error);
 }
 
 /* Make entire product card clickable and scale beautifully on hover */
@@ -839,7 +839,7 @@
 
 .card-product:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2) !important;
+  box-shadow: var(--shadow-lg-hover) !important;
 }
 
 /* ==========================================================================
@@ -851,23 +851,27 @@
   flex-direction: column;
   gap: 4rem;
   margin-top: 2rem;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
 }
 
 .tg-thali-row {
   display: flex;
   flex-direction: row;
   align-items: stretch;
-  height: 530px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   transition: box-shadow 0.3s ease;
 }
 
 .tg-thali-row:hover {
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-md-hover);
 }
 
 .tg-thali-row--reversed {
@@ -876,15 +880,16 @@
 
 .tg-thali-banner-wrapper {
   width: 50%;
-  height: 100%;
   flex-shrink: 0;
   overflow: hidden;
+  display: flex;
 }
 
 .tg-thali-banner-wrapper .card-banner {
   border-radius: 0 !important;
   border: none !important;
-  height: 100% !important;
+  width: 100% !important;
+  min-height: 100% !important;
   transform: none !important;
 }
 
@@ -898,15 +903,41 @@
 
 .tg-thali-banner-wrapper .card-banner-content {
   min-height: 100% !important;
+  padding: 2rem;
+  justify-content: flex-start !important;
+}
+
+.tg-thali-banner-wrapper .card-banner-overlay {
+  background: var(--thali-banner-overlay);
+  box-shadow: var(--thali-banner-inset-shadow);
+}
+
+.tg-thali-banner-wrapper .card-banner-title {
+  font-size: var(--banner-title-size);
+  line-height: 1.25;
+  margin-bottom: 0.75rem;
+}
+
+.tg-thali-banner-wrapper .card-banner-desc {
+  font-size: var(--banner-desc-size);
+  line-height: 1.5;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tg-thali-banner-wrapper .card-banner-action {
+  margin-top: 1.25rem;
 }
 
 .tg-thali-products-wrapper {
   width: 50%;
-  height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 1.5rem 2.5rem;
+  padding: 2rem;
   background: color-mix(in srgb, var(--surface-hover) 40%, transparent);
   box-sizing: border-box;
 }
@@ -916,7 +947,6 @@
   flex-direction: column;
   gap: 1rem;
   width: 100%;
-  max-height: 100%;
   overflow: visible;
 }
 
@@ -928,26 +958,56 @@
   display: none;
 }
 
+/* Responsive Tablet Layout */
+@media (max-width: 1024px) {
+  .tg-thali-banner-wrapper {
+    width: 45%;
+  }
+
+  .tg-thali-products-wrapper {
+    width: 55%;
+    padding: 1.5rem;
+  }
+
+  .tg-thali-banner-wrapper .card-banner-content {
+    padding: 1.5rem;
+  }
+
+  .tg-thali-banner-wrapper .card-banner-title {
+    line-height: 1.3;
+  }
+
+  .tg-thali-banner-wrapper .card-banner-desc {
+    line-height: 1.5;
+  }
+
+  .tg-thali-banner-wrapper .card-banner-action {
+    margin-top: 1rem;
+  }
+}
+
 /* Responsive Mobile Layout Stacking */
 @media (max-width: 768px) {
   .tg-thali-gallery {
     gap: 2.5rem;
+    padding: 0 1rem;
   }
 
   .tg-thali-row, .tg-thali-row--reversed {
     flex-direction: column !important;
     height: auto !important;
+    min-height: auto !important;
   }
 
   .tg-thali-banner-wrapper {
      width: 100% !important;
-     height: 320px !important;
+     height: 280px !important;
    }
 
   .tg-thali-products-wrapper {
     width: 100% !important;
     height: auto !important;
-    padding: 1.5rem 1rem !important;
+    padding: 1.25rem 1rem !important;
   }
 
   .tg-thali-products-desktop-list {

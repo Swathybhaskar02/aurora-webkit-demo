@@ -558,6 +558,28 @@ export const TrichyGoldLandingPage = () => {
 
   // Timeline Nodes (Now inside component so they get active callbacks/state)
   const timelineNodes = React.useMemo(() => {
+    // All three collection banners. On mobile these are cycled by the
+    // tap-to-flip semicircle; on desktop each node shows its own.
+    const heritageCollection = {
+      title: "Royal Classics",
+      description: "Timeless legacy pieces crafted in solid gold.",
+      imageUrl: collectionRingsImg,
+      actionButton: <Button variant="link">View Full Collection</Button>,
+    };
+    const italianCollection = {
+      title: "Italian Silhouettes",
+      description: "Sleek chains and minimalist earrings.",
+      imageUrl: collectionChainsImg,
+      actionButton: <Button variant="link">View Full Collection</Button>,
+    };
+    const diamondsCollection = {
+      title: "The Polki Room",
+      description: "Exceptional uncut diamond necklaces and bridal sets.",
+      imageUrl: collectionPendantsImg,
+      actionButton: <Button variant="link">View Full Collection</Button>,
+    };
+    const flipCategories = [heritageCollection, italianCollection, diamondsCollection];
+
     return [
       {
         id: "heritage",
@@ -568,12 +590,8 @@ export const TrichyGoldLandingPage = () => {
               className="tg-center-banner-wrapper"
               title="Heritage Gold Masterpieces"
               subtitle="Imperial temple craftsmanship and regional specialities."
-              collection={{
-                title: "Royal Classics",
-                description: "Timeless legacy pieces crafted in solid gold.",
-                imageUrl: collectionRingsImg,
-                actionButton: <Button variant="link">View Full Collection</Button>,
-              }}
+              collection={heritageCollection}
+              flipCategories={flipCategories}
               products={enrichedProducts}
             />
           </div>
@@ -588,12 +606,8 @@ export const TrichyGoldLandingPage = () => {
               className="tg-center-banner-wrapper"
               title="Italian Modern Chic"
               subtitle="Lightweight modernist elegance for daily luxury."
-              collection={{
-                title: "Italian Silhouettes",
-                description: "Sleek chains and minimalist earrings.",
-                imageUrl: collectionChainsImg,
-                actionButton: <Button variant="link">View Full Collection</Button>,
-              }}
+              collection={italianCollection}
+              flipCategories={flipCategories}
               products={enrichedProducts}
             />
           </div>
@@ -608,12 +622,8 @@ export const TrichyGoldLandingPage = () => {
               className="tg-center-banner-wrapper"
               title="Polki & Heritage Diamonds"
               subtitle="Brilliant certified solitaires and heritage raw uncut diamonds."
-              collection={{
-                title: "The Polki Room",
-                description: "Exceptional uncut diamond necklaces and bridal sets.",
-                imageUrl: collectionPendantsImg,
-                actionButton: <Button variant="link">View Full Collection</Button>,
-              }}
+              collection={diamondsCollection}
+              flipCategories={flipCategories}
               products={enrichedProducts}
             />
           </div>
@@ -789,7 +799,7 @@ export const TrichyGoldLandingPage = () => {
 
         {/* 3. Interactive Collections Section (Timeline + CenterBannerGallery) */}
         <section>
-          <TimelineGallery nodes={timelineNodes} />
+          <TimelineGallery nodes={timelineNodes} mobileFlip />
         </section>
 
         <div className="tg-main-content-container">

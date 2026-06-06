@@ -1,5 +1,7 @@
 import { useScroll, useTransform, motion } from "framer-motion";
 import React, { useRef, useState, useEffect } from "react";
+import { useIsMobile } from "../hooks/useIsMobile";
+import { MobileFlipScrollContext } from "./MobileFlipScrollContext";
 import "../styles/components/timeline-gallery.css";
 
 export interface TimelineNode {
@@ -11,11 +13,20 @@ export interface TimelineNode {
 export interface TimelineGalleryProps {
   nodes: TimelineNode[];
   className?: string;
+  /** Mobile-only: collapse the horizontal scroll-through into one pinned panel */
+  mobileFlip?: boolean;
 }
 
-export const TimelineGallery: React.FC<TimelineGalleryProps> = ({ nodes, className = "" }) => {
+export const TimelineGallery: React.FC<TimelineGalleryProps> = ({
+  nodes,
+  className = "",
+  mobileFlip = false,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobilePinRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const isMobile = useIsMobile();
+  const useMobilePin = mobileFlip && isMobile;
 
   // Calculate vertical height needed: e.g., 100vh per node
 
@@ -24,8 +35,37 @@ export const TimelineGallery: React.FC<TimelineGalleryProps> = ({ nodes, classNa
     offset: ["start start", "end end"],
   });
 
+  // Scroll progress of the pinned section, published via context to drive the disc.
+  const { scrollYProgress: mobileProgress } = useScroll({
+    target: mobilePinRef,
+    offset: ["start start", "end end"],
+  });
+
+  // Enable mandatory scroll-snap only while the pinned section covers the viewport,
+  // so each flick lands on exactly one category.
+  useEffect(() => {
+    if (!useMobilePin) return;
+    const el = mobilePinRef.current;
+    if (!el) return;
+    const html = document.documentElement;
+    const update = () => {
+      const r = el.getBoundingClientRect();
+      const covering = r.top <= 0 && r.bottom >= window.innerHeight;
+      html.style.scrollSnapType = covering ? "y mandatory" : "";
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      html.style.scrollSnapType = "";
+    };
+  }, [useMobilePin]);
+
   // Track scroll progress to update active index and toggle html scroll snapping dynamically
   useEffect(() => {
+    if (useMobilePin) return;
     const unsubscribe = scrollYProgress.onChange(latest => {
       const mapped = latest * (nodes.length - 1);
       const index = Math.round(mapped);
@@ -44,7 +84,7 @@ export const TimelineGallery: React.FC<TimelineGalleryProps> = ({ nodes, classNa
       unsubscribe();
       document.documentElement.style.scrollSnapType = "";
     };
-  }, [scrollYProgress, nodes.length]);
+  }, [scrollYProgress, nodes.length, useMobilePin]);
 
   // Translate X horizontally. For 3 nodes, width is 300%.
   // We need to move from 0% to -66.66% to show the 3rd node.
@@ -61,6 +101,35 @@ export const TimelineGallery: React.FC<TimelineGalleryProps> = ({ nodes, classNa
       snapPoints[index].scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  // Mobile + flip mode: pin the single panel and let its scroll progress spin the disc.
+  if (useMobilePin) {
+    return (
+      <div
+        ref={mobilePinRef}
+        className={`timeline-gallery-container timeline-gallery-mobile-flip ${className}`}
+        /* One viewport segment per category, plus a trailing segment so the last dwells */
+        style={{ height: `${(nodes.length + 1) * 100}vh` }}
+      >
+        {/* Snap points: one per category (+ a release point) */}
+        {Array.from({ length: nodes.length + 1 }).map((_, i) => (
+          <div
+            key={`cbg-snap-${i}`}
+            aria-hidden="true"
+            className="timeline-gallery-mobile-snap"
+            style={{ top: `${i * 100}vh` }}
+          />
+        ))}
+        <div className="timeline-gallery-mobile-sticky">
+          <div className="timeline-gallery-panel">
+            <MobileFlipScrollContext.Provider value={mobileProgress}>
+              {nodes[0]?.content}
+            </MobileFlipScrollContext.Provider>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>

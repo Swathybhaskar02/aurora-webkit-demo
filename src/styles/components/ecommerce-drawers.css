@@ -861,20 +861,16 @@
   flex-direction: row;
   align-items: stretch;
   height: 530px;
-  gap: 0.5rem;
-  background: transparent;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow: none;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   transition: box-shadow 0.3s ease;
 }
 
 .tg-thali-row:hover {
-  box-shadow: none;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
 }
 
 .tg-thali-row--reversed {
@@ -889,7 +885,7 @@
 }
 
 .tg-thali-banner-wrapper .card-banner {
-  border-radius: var(--card-border-radius, 0.75rem) !important;
+  border-radius: 0 !important;
   border: none !important;
   height: 100% !important;
   transform: none !important;
@@ -907,58 +903,32 @@
   min-height: 100% !important;
 }
 
-.tg-thali-banner-wrapper .card-banner-overlay {
-  background: var(--thali-banner-overlay);
-}
-
 .tg-thali-products-wrapper {
   width: 50%;
   height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0;
-  background: transparent;
+  padding: 1.5rem 2.5rem;
+  background: color-mix(in srgb, var(--surface-hover) 40%, transparent);
   box-sizing: border-box;
 }
 
 .tg-thali-products-desktop-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
   width: 100%;
-  height: 100%;
   max-height: 100%;
   overflow: visible;
 }
 
 .tg-thali-product-item {
   width: 100%;
-  flex: 1;
-  display: flex;
-}
-
-.tg-thali-product-item .card-product {
-  width: 100%;
-  height: 100%;
-  border-radius: var(--card-border-radius, 0.75rem);
-  box-shadow: none;
 }
 
 .tg-thali-products-mobile-track {
   display: none;
-}
-
-/* Responsive Tablet Layout */
-@media (max-width: 1024px) {
-  .tg-thali-banner-wrapper {
-    width: 45%;
-  }
-
-  .tg-thali-products-wrapper {
-    width: 55%;
-    padding: 0;
-  }
 }
 
 /* Responsive Mobile Layout Stacking */
@@ -970,10 +940,6 @@
   .tg-thali-row, .tg-thali-row--reversed {
     flex-direction: column !important;
     height: auto !important;
-    gap: 0 !important;
-    background: var(--surface) !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
   }
 
   .tg-thali-banner-wrapper {
@@ -981,15 +947,10 @@
      height: 320px !important;
    }
 
-  .tg-thali-banner-wrapper .card-banner {
-    border-radius: 0 !important;
-  }
-
   .tg-thali-products-wrapper {
     width: 100% !important;
     height: auto !important;
     padding: 1.5rem 1rem !important;
-    background: color-mix(in srgb, var(--surface-hover) 40%, transparent) !important;
   }
 
   .tg-thali-products-desktop-list {

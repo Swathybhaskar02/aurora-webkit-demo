@@ -176,13 +176,13 @@ input, button, select, textarea {
   --gallery-subtitle-size: clamp(0.8125rem, 0.75rem + 0.2vw, 0.875rem);
   
   /* Banner/Hero Typography */
-  --banner-title-size: clamp(1.5rem, 1.25rem + 1.5vw, 2.25rem);
-  --banner-desc-size: clamp(1rem, 0.9375rem + 0.4vw, 1.125rem);
+  --banner-title-size: clamp(0.85rem, 2.4vh, 2.25rem);
+  --banner-desc-size: clamp(0.7rem, 1.3vh, 1.1rem);
 
   /* Product Card Typography */
-  --product-title-size: clamp(0.9375rem, 0.875rem + 0.3vw, 1.0625rem);
-  --product-subtitle-size: clamp(0.875rem, 0.8125rem + 0.25vw, 1rem);
-  --product-price-size: clamp(1rem, 0.9375rem + 0.3vw, 1.125rem);
+  --product-title-size: clamp(0.7rem, 1.6vh, 0.9375rem);
+  --product-subtitle-size: clamp(0.55rem, 1.2vh, 0.75rem);
+  --product-price-size: clamp(0.75rem, 1.8vh, 1rem);
   
   /* Collection Card Title */
   --collection-title-size: clamp(1rem, 0.9375rem + 0.4vw, 1.25rem);

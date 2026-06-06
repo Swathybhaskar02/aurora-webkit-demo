@@ -24,6 +24,10 @@ import heroMainImg from "../stories/assets/hero_main.png";
 import serenityBangleImg from "../stories/assets/serenity_bangle.png";
 import starlightEternityRingImg from "../stories/assets/starlight_eternity_ring.png";
 import empressRingImg from "../stories/assets/the_empress_ring.png";
+import keralaElaMinnumaniImg from "../stories/assets/kerala_ela_minnumani.png";
+import tamilMangalyamThaliImg from "../stories/assets/tamil_mangalyam_thali.png";
+import teluguBottuThaliImg from "../stories/assets/telugu_bottu_thali.png";
+import modernMangalsutraImg from "../stories/assets/modern_mangalsutra.png";
 import vanguardChronoWatchImg from "../stories/assets/vanguard_chrono_watch.png";
 
 import "../styles/components/ecommerce-drawers.css";
@@ -125,7 +129,7 @@ const thaliCollections = [
     title: "Tamil Mangalyam & Thali",
     description:
       "Traditional Tamil custom thali structures (Amman motifs, Pillaiyar custom sizes) handcrafted according to family traditions.",
-    bannerImage: collectionPendantsImg,
+    bannerImage: tamilMangalyamThaliImg,
     products: [
       {
         title: "Traditional Tamil Choker",
@@ -153,7 +157,7 @@ const thaliCollections = [
     title: "Kerala Ela & Minnumani",
     description:
       "Beautiful Kerala leaf-like Elathali designs and Christian Minnumani motifs, customizable in weight and chain layouts.",
-    bannerImage: collectionChainsImg,
+    bannerImage: keralaElaMinnumaniImg,
     products: [
       {
         title: "Kerala Elathali Pendant",
@@ -181,7 +185,7 @@ const thaliCollections = [
     title: "Telugu Bottu Collections",
     description:
       "Double-disc Telugu Bottu custom layouts and coral-embedded Thali accessories crafted to strict regional guidelines.",
-    bannerImage: collectionStudsImg,
+    bannerImage: teluguBottuThaliImg,
     products: [
       {
         title: "Telugu Bottu Choker Set",
@@ -209,7 +213,7 @@ const thaliCollections = [
     title: "Bespoke & Fusion Mangalyam",
     description:
       "Modernized fusion layouts blending traditional motifs with white gold details or weight-locked budget customizations.",
-    bannerImage: collectionRingsImg,
+    bannerImage: modernMangalsutraImg,
     products: [
       {
         title: "Custom Fusion Mangalyam",

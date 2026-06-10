@@ -207,3 +207,52 @@
   width: 1.5rem;
   height: 1.5rem;
 }
+
+/* ----- Mobile Vertical Layout ----- */
+@media (max-width: 768px) {
+  .card-collection {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    min-height: auto;
+    gap: var(--collection-card-gap, 0.5rem);
+  }
+
+  .card-collection-img-wrapper {
+    order: 2;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+  }
+
+  /* Dome on mobile - title on top, dome below */
+  .card-collection-img-wrapper.frame-dome {
+    border-radius: 6rem 6rem var(--card-border-radius, 0.75rem) var(--card-border-radius, 0.75rem);
+    overflow: hidden !important;
+  }
+
+  /* Contain image inside dome */
+  .card-collection-img-wrapper.frame-dome .card-collection-img,
+  .card-collection-img-wrapper.frame-dome img,
+  .card-collection-img-wrapper.frame-dome svg {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    padding: var(--collection-card-padding, 0.75rem) !important;
+    box-sizing: border-box !important;
+  }
+
+  .card-collection-content {
+    order: 1;
+    text-align: center;
+    align-items: center;
+    padding-bottom: var(--spacing-xs, 0.25rem);
+  }
+
+  .card-collection-title {
+    font-size: var(--font-size-sm, 0.85rem);
+  }
+
+  /* Hide button on mobile */
+  .card-collection-btn {
+    display: none;
+  }
+}

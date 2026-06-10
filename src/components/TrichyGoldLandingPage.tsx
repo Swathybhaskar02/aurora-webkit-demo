@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   Facebook,
   Gem,
   Gift,
@@ -19,15 +20,18 @@ import collectionEarringsImg from "../stories/assets/collections/trans/earrings.
 import collectionPendantsImg from "../stories/assets/collections/trans/pendants.png";
 import collectionRingsImg from "../stories/assets/collections/trans/ring.png";
 import collectionStudsImg from "../stories/assets/collections/trans/stud.png";
+import dailyWearCollectionImg from "../stories/assets/daily_wear_collection.png";
+import giftCollectionImg from "../stories/assets/gift_collection.png";
 import heroCarousel2Img from "../stories/assets/hero_carousel_2.png";
 import heroMainImg from "../stories/assets/hero_main.png";
+import keralaElaMinnumaniImg from "../stories/assets/kerala_ela_minnumani.png";
+import modernMangalsutraImg from "../stories/assets/modern_mangalsutra.png";
 import serenityBangleImg from "../stories/assets/serenity_bangle.png";
 import starlightEternityRingImg from "../stories/assets/starlight_eternity_ring.png";
-import empressRingImg from "../stories/assets/the_empress_ring.png";
-import keralaElaMinnumaniImg from "../stories/assets/kerala_ela_minnumani.png";
+import tamilChokerImg from "../stories/assets/tamil_choker.png";
 import tamilMangalyamThaliImg from "../stories/assets/tamil_mangalyam_thali.png";
 import teluguBottuThaliImg from "../stories/assets/telugu_bottu_thali.png";
-import modernMangalsutraImg from "../stories/assets/modern_mangalsutra.png";
+import empressRingImg from "../stories/assets/the_empress_ring.png";
 import vanguardChronoWatchImg from "../stories/assets/vanguard_chrono_watch.png";
 
 import "../styles/components/ecommerce-drawers.css";
@@ -135,7 +139,7 @@ const thaliCollections = [
         title: "Traditional Tamil Choker",
         subtitle: "22KT Gold, Temple Style",
         price: "$1,450",
-        imageUrl: collectionPendantsImg,
+        imageUrl: tamilChokerImg,
         badgeText: "Tamil Custom",
       },
       {
@@ -191,7 +195,7 @@ const thaliCollections = [
         title: "Telugu Bottu Choker Set",
         subtitle: "22KT Gold, Pave Accents",
         price: "$1,900",
-        imageUrl: collectionStudsImg,
+        imageUrl: tamilChokerImg,
         badgeText: "Telugu Custom",
       },
       {
@@ -815,6 +819,9 @@ export const TrichyGoldLandingPage = () => {
               <p className="tg-section-subtitle">
                 Discover artisan techniques from across South India and beyond.
               </p>
+              <div className="tg-section-divider">
+                <span className="tg-section-divider-ornament">◆</span>
+              </div>
             </div>
             <CardGallery layout="grid" columns={{ sm: 2, md: 3, lg: 4 }} gap="xs">
               {styleCollections.map((col, idx) => (
@@ -822,7 +829,7 @@ export const TrichyGoldLandingPage = () => {
                   key={idx}
                   title={col.title}
                   imageUrl={col.imageUrl}
-                  frameVariant="raw"
+                  frameVariant="dome"
                   href="#"
                 />
               ))}
@@ -889,7 +896,7 @@ export const TrichyGoldLandingPage = () => {
                     Shop Daily
                   </Button>
                 }
-                imageUrl={serenityBangleImg}
+                imageUrl={dailyWearCollectionImg}
               />
               <BannerCard
                 variant="hero"
@@ -907,7 +914,7 @@ export const TrichyGoldLandingPage = () => {
                     Shop Gifts
                   </Button>
                 }
-                imageUrl={bloomDropEarringsImg}
+                imageUrl={giftCollectionImg}
               />
             </CardGallery>
           </section>
@@ -916,11 +923,14 @@ export const TrichyGoldLandingPage = () => {
           <section>
             <div className="tg-section-header tg-section-header--compact">
               <Heart size={40} className="tg-section-icon" />
-              <h2 className="tg-section-title">Sacred Unions: Wedding Thali</h2>
+              <h2 className="tg-section-title">The Sacred Thali</h2>
               <p className="tg-section-subtitle">
-                Authentic regional thali designs. Tamil, Kerala, Telugu & custom styles starting
-                from $1,200.
+                Handcrafted wedding thalis honoring Tamil, Kerala & Telugu traditions. Starting from
+                $1,200.
               </p>
+              <div className="tg-section-divider">
+                <span className="tg-section-divider-ornament">◆</span>
+              </div>
             </div>
             <AlternatingSplitGallery
               collections={thaliCollections}
@@ -944,58 +954,66 @@ export const TrichyGoldLandingPage = () => {
           </section>
 
           {/* 7. Gifting Showcase */}
-          <section>
-            <div className="tg-section-header">
+          <section className="tg-gift-section">
+            <div className="tg-section-header tg-section-header--compact">
               <Gift size={40} className="tg-section-icon" />
               <h2 className="tg-section-title">The Gift of Gold</h2>
               <p className="tg-section-subtitle">
                 Luxury gift sets with premium packaging and personalized messages.
               </p>
+              <div className="tg-section-divider">
+                <span className="tg-section-divider-ornament">◆</span>
+              </div>
             </div>
-            <CardGallery layout="grid" columns={{ sm: 1, md: 2, lg: 3 }}>
+            <CardGallery layout="gift-masonry" gap="xs">
               <CollectionCard
                 title="Wedding Gifts"
                 subtitle={<Label variant="price" size="sm" prefix="Starting from">$500</Label>}
                 imageUrl={collectionBanglesImg}
-                frameVariant="dome"
+                frameVariant="raw"
                 href="#"
               />
               <CollectionCard
                 title="Anniversary Gifts"
                 subtitle={<Label variant="price" size="sm" prefix="Starting from">$350</Label>}
                 imageUrl={collectionPendantsImg}
-                frameVariant="dome"
+                frameVariant="raw"
                 href="#"
               />
               <CollectionCard
                 title="Baby & Birth"
                 subtitle={<Label variant="price" size="sm" prefix="Starting from">$150</Label>}
                 imageUrl={collectionStudsImg}
-                frameVariant="dome"
-                href="#"
-              />
-              <CollectionCard
-                title="Festive Gifts"
-                subtitle={<Label variant="price" size="sm" prefix="Starting from">$200</Label>}
-                imageUrl={collectionRingsImg}
-                frameVariant="dome"
+                frameVariant="raw"
                 href="#"
               />
               <CollectionCard
                 title="Gold Coins & Bars"
                 subtitle={<Label variant="price" size="sm" prefix="Starting from">$100</Label>}
                 imageUrl={collectionChainsImg}
-                frameVariant="dome"
+                frameVariant="raw"
+                href="#"
+              />
+              <CollectionCard
+                title="Festive Gifts"
+                subtitle={<Label variant="price" size="sm" prefix="Starting from">$200</Label>}
+                imageUrl={collectionRingsImg}
+                frameVariant="raw"
                 href="#"
               />
               <CollectionCard
                 title="Gift Vouchers"
                 subtitle={<Label variant="price" size="sm" prefix="Starting from">$50</Label>}
                 imageUrl={collectionEarringsImg}
-                frameVariant="dome"
+                frameVariant="raw"
                 href="#"
               />
             </CardGallery>
+            <div className="tg-gift-cta">
+              <Button variant="secondary" icon={<ArrowRight size={18} />} iconPosition="right">
+                View All Gifts
+              </Button>
+            </div>
           </section>
         </div>
 

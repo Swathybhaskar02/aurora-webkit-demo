@@ -1,7 +1,7 @@
 import React from "react";
 import { BannerCard } from "./BannerCard";
-import { ProductCard } from "./ProductCard";
 import { Button } from "./Button";
+import { ProductCard } from "./ProductCard";
 
 export interface SplitGalleryProduct {
   title: string;
@@ -63,6 +63,7 @@ export const AlternatingSplitGallery: React.FC<AlternatingSplitGalleryProps> = (
                       price={prod.price}
                       imageUrl={prod.imageUrl}
                       badgeText={prod.badgeText}
+                      imageObjectFit="contain"
                       onClick={() => onProductClick(prod)}
                     />
                   </div>
@@ -80,6 +81,7 @@ export const AlternatingSplitGallery: React.FC<AlternatingSplitGalleryProps> = (
                       price={prod.price}
                       imageUrl={prod.imageUrl}
                       badgeText={prod.badgeText}
+                      imageObjectFit="contain"
                       onClick={() => onProductClick(prod)}
                     />
                   </div>

@@ -2,7 +2,7 @@ import clsx from "clsx";
 import React, { type HTMLAttributes } from "react";
 import { useGridColumns } from "../hooks/useGridColumns";
 
-export type GalleryLayout = "grid" | "asymmetric" | "carousel" | "bento";
+export type GalleryLayout = "grid" | "asymmetric" | "carousel" | "bento" | "gift-masonry";
 export type GalleryGap = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface CardGalleryProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {

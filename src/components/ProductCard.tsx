@@ -32,6 +32,10 @@ export interface ProductCardProps extends Omit<HTMLAttributes<HTMLElement>, "tit
   imagePosition?: "left" | "right";
   /** If true, the image will be loaded eagerly for better LCP. Defaults to false. */
   priority?: boolean;
+  /** Object-fit mode for the image. Defaults to 'cover'. */
+  imageObjectFit?: "cover" | "contain" | "fill" | "none";
+  /** If true, the image wrapper will have a transparent background. Defaults to false. */
+  imageTransparent?: boolean;
 }
 
 export const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
@@ -52,6 +56,8 @@ export const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
       layout = "vertical",
       imagePosition = "right",
       priority = false,
+      imageObjectFit = "cover",
+      imageTransparent = false,
       ...rest
     },
     ref
@@ -76,6 +82,8 @@ export const ProductCard = React.forwardRef<HTMLDivElement, ProductCardProps>(
                   alt={imageAlt || (typeof title === "string" ? title : "Product image")}
                   className="card-product-img"
                   priority={priority}
+                  objectFit={imageObjectFit}
+                  transparent={imageTransparent}
                 />
               )}
 

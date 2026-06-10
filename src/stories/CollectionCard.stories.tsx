@@ -55,6 +55,51 @@ export const CircleFrame: Story = {
   },
 };
 
+export const MobileVerticalLayout: Story = {
+  parameters: {
+    viewport: {
+      defaultViewport: "mobile1",
+    },
+    docs: {
+      description: {
+        story: "On mobile viewports (< 768px), CollectionCards switch to a vertical layout with title on top and image below. Dome frames render with contained images.",
+      },
+    },
+  },
+  render: () => (
+    <WebkitThemeProvider suite="ecom" theme="warm">
+      <div style={{ padding: "1rem", maxWidth: "400px" }}>
+        <CardGallery layout="grid" columns={{ sm: 2, md: 2 }} gap="xs">
+          <CollectionCard
+            title="Temple Jewellery"
+            imageUrl={collectionRingsImg}
+            frameVariant="dome"
+            href="#"
+          />
+          <CollectionCard
+            title="Turkish Jewellery"
+            imageUrl={collectionEarringsImg}
+            frameVariant="dome"
+            href="#"
+          />
+          <CollectionCard
+            title="Bridal Collection"
+            imageUrl={collectionBanglesImg}
+            frameVariant="dome"
+            href="#"
+          />
+          <CollectionCard
+            title="Kerala Designs"
+            imageUrl={collectionRingsImg}
+            frameVariant="dome"
+            href="#"
+          />
+        </CardGallery>
+      </div>
+    </WebkitThemeProvider>
+  ),
+};
+
 export const Gallery: Story = {
   render: () => {
     const collections = [

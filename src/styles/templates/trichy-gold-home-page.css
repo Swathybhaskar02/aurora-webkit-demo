@@ -1,0 +1,1068 @@
+/* ==========================================
+   Trichy Gold Home Page Template Styles
+   Classic storefront layout (desktop + responsive mobile).
+   All aesthetic values map to design tokens in base.css / themes.
+   ========================================== */
+
+.tg-home {
+  background: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+  font-family: var(--font-family-theme);
+}
+
+.tg-home img {
+  display: block;
+}
+
+/* Shared inner container */
+.tg-home-container {
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding-inline: var(--tg-home-gutter);
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Generic reusable image tile (used across feature/collection/persona grids) */
+.tg-home-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--tg-home-tile-radius);
+  display: block;
+  text-decoration: none;
+  color: var(--tg-home-tile-text);
+  background: var(--surface);
+}
+
+/* Subtler corner treatment (opt-in via the Tile `radius="sm"` prop) */
+.tg-home-tile--radius-sm {
+  border-radius: var(--tg-home-tile-radius-sm);
+}
+
+.tg-home-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--transition-timing-function-vault, ease);
+}
+
+.tg-home-tile:hover .tg-home-tile-img {
+  transform: scale(1.05);
+}
+
+.tg-home-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--tg-home-tile-overlay-side);
+}
+
+.tg-home-tile-overlay--bottom {
+  background: var(--tg-home-tile-overlay-bottom);
+}
+
+.tg-home-tile-body {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 2vw, 2rem);
+}
+
+.tg-home-tile-body--bottom {
+  justify-content: flex-end;
+}
+
+.tg-home-tile-body--between {
+  justify-content: space-between;
+}
+
+.tg-home-tile-title {
+  font-family: var(--font-family-hero);
+  font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+  line-height: var(--line-height-tight);
+  font-weight: 500;
+  color: var(--tg-home-tile-text);
+  margin: 0;
+}
+
+.tg-home-tile-title--sm {
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.5rem);
+}
+
+.tg-home-tile-desc {
+  font-size: 0.9rem;
+  line-height: var(--line-height-body);
+  color: var(--tg-home-tile-text);
+  opacity: 0.85;
+  max-width: 22rem;
+  margin: 0;
+}
+
+/* ==========================================
+   1. Announcement ticker
+   ========================================== */
+.tg-home-ticker {
+  background: var(--tg-home-ticker-bg);
+  color: var(--tg-home-ticker-fg);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tg-home-ticker-inner {
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding: 0.55rem var(--tg-home-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tg-home-ticker-dot {
+  color: var(--tg-home-ticker-accent);
+}
+
+.tg-home-ticker-rate strong {
+  color: var(--tg-home-ticker-accent);
+  font-weight: 600;
+}
+
+/* ==========================================
+   2. Header (logo / search / actions)
+   ========================================== */
+.tg-home-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tg-home-header-inner {
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding: 0.75rem var(--tg-home-gutter);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.tg-home-logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.tg-home-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.55rem 1.1rem;
+  color: var(--foreground-muted);
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.tg-home-search input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  color: var(--foreground);
+  font-size: 0.9rem;
+}
+
+.tg-home-search input::placeholder {
+  color: var(--foreground-muted);
+}
+
+.tg-home-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-shrink: 0;
+}
+
+.tg-home-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--foreground-secondary);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  position: relative;
+  transition: color 0.25s ease;
+  font-family: inherit;
+}
+
+.tg-home-action:hover {
+  color: var(--accent);
+}
+
+.tg-home-action-badge {
+  position: absolute;
+  top: -6px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   3. Primary category nav
+   ========================================== */
+.tg-home-nav {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tg-home-nav-list {
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--tg-home-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tg-home-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tg-home-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.9rem 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--foreground);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.tg-home-nav-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ==========================================
+   4. Hero
+   ========================================== */
+.tg-home-hero {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.tg-home-hero-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 2;
+  min-height: 360px;
+}
+
+.tg-home-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tg-home-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--tg-home-hero-overlay);
+}
+
+.tg-home-hero-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding: 0 var(--tg-home-gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.tg-home-hero-title {
+  font-family: var(--font-family-hero);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 0;
+  color: var(--foreground);
+}
+
+.tg-home-hero-title-accent {
+  display: block;
+  color: var(--accent);
+}
+
+.tg-home-hero-text {
+  font-size: clamp(0.9rem, 0.85rem + 0.3vw, 1.05rem);
+  line-height: var(--line-height-body);
+  color: var(--foreground-secondary);
+  max-width: 22rem;
+  margin: 0;
+}
+
+/* ==========================================
+   Section scaffolding + ornamental heading
+   ========================================== */
+.tg-home-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tg-home-section-gap);
+  padding: var(--tg-home-section-gap) 0;
+}
+
+.tg-home-section {
+  scroll-margin-top: 6rem;
+}
+
+/* Full-bleed surface band — lifts select sections off the cream page background
+   to create visual rhythm and group related content. */
+.tg-home-band {
+  background: var(--surface);
+  border-block: 1px solid var(--border);
+  padding-block: var(--tg-home-section-gap);
+  scroll-margin-top: 6rem;
+}
+
+/* Integrate the reused BannerCard so it reads as part of the page rather than a
+   floating, shadowed design-system card — matches the tile corner + flat treatment. */
+.tg-home .card-banner-hero,
+.tg-home .card-banner-split {
+  border-radius: var(--tg-home-tile-radius);
+  box-shadow: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.tg-home-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+
+.tg-home-heading::before,
+.tg-home-heading::after {
+  content: "";
+  width: clamp(40px, 8vw, 110px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--tg-home-divider));
+}
+
+.tg-home-heading::after {
+  background: linear-gradient(90deg, var(--tg-home-divider), transparent);
+}
+
+.tg-home-heading-text {
+  font-family: var(--font-family-hero);
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  text-align: center;
+  margin: 0;
+}
+
+.tg-home-subheading {
+  text-align: center;
+  color: var(--foreground-secondary);
+  font-size: 0.9rem;
+  margin: -1.25rem 0 2rem;
+}
+
+/* ==========================================
+   5. Shop by category (circular icons)
+   ========================================== */
+.tg-home-categories {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1rem, 3vw, 3rem);
+  flex-wrap: wrap;
+  max-width: var(--tg-home-narrow-width);
+  margin-inline: auto;
+  width: 100%;
+}
+
+.tg-home-category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: var(--foreground);
+}
+
+.tg-home-category-circle {
+  width: clamp(80px, 8vw, 118px);
+  height: clamp(80px, 8vw, 118px);
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 10px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.tg-home-category:hover .tg-home-category-circle {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.tg-home-category-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.tg-home-category-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--foreground-secondary);
+}
+
+/* ==========================================
+   6. Feature bento grid
+   ========================================== */
+.tg-home-feature-grid {
+  display: grid;
+  /* Left model column (wider) + two equal columns on the right */
+  grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 3fr);
+  grid-template-rows: repeat(2, minmax(190px, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+/* Tall model portrait: left column, full height */
+.tg-home-feature-portrait {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  min-height: 480px;
+}
+
+/* Wide banner: spans the two right-hand columns, top row */
+.tg-home-feature-wide {
+  grid-column: 2 / span 2;
+  grid-row: 1;
+}
+
+/* Two small tiles auto-fill the bottom row of the right-hand columns */
+.tg-home-feature-small {
+  grid-row: 2;
+  min-height: 200px;
+}
+
+/* ==========================================
+   7. Explore collections grid
+   ========================================== */
+.tg-home-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(180px, 1fr);
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-collection--tall {
+  grid-column: span 2;
+  grid-row: span 2;
+  min-height: 520px;
+}
+
+.tg-home-collection--wide {
+  grid-column: span 2;
+}
+
+.tg-home-collection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tg-home-tile-text);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 9999px;
+  padding: 0.45rem 1rem;
+  width: fit-content;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+.tg-home-tile:hover .tg-home-collection-link {
+  background: var(--tg-home-tile-text);
+  color: #1a1510;
+}
+
+/* ==========================================
+   8. Jewellery for everyone
+   ========================================== */
+.tg-home-everyone {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 3fr);
+  gap: var(--tg-home-tile-gap);
+  align-items: stretch;
+}
+
+.tg-home-everyone-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.tg-home-everyone-intro h2 {
+  font-family: var(--font-family-hero);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.tg-home-everyone-intro p {
+  color: var(--foreground-secondary);
+  line-height: var(--line-height-body);
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.tg-home-everyone-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-persona {
+  min-height: 300px;
+}
+
+.tg-home-persona .tg-home-tile-body {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* ==========================================
+   9. Duo banners (bespoke + wedding)
+   ========================================== */
+.tg-home-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-duo .tg-home-tile {
+  min-height: 320px;
+}
+
+/* ==========================================
+   10. Trio banners
+   ========================================== */
+.tg-home-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-trio .tg-home-tile {
+  min-height: 200px;
+}
+
+/* ==========================================
+   11. Gift grid
+   ========================================== */
+.tg-home-gift-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-gift-grid .tg-home-tile {
+  min-height: 200px;
+}
+
+/* ==========================================
+   12. Trust strip
+   ========================================== */
+.tg-home-trust {
+  background: var(--tg-home-panel-bg);
+  border-block: 1px solid var(--border);
+}
+
+.tg-home-trust-inner {
+  max-width: var(--tg-home-max-width);
+  margin: 0 auto;
+  padding: 2rem var(--tg-home-gutter);
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tg-home-trust-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  color: var(--foreground-secondary);
+}
+
+.tg-home-trust-item svg {
+  color: var(--accent);
+}
+
+.tg-home-trust-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* ==========================================
+   13. Virtual shopping
+   ========================================== */
+.tg-home-virtual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  max-width: var(--tg-home-narrow-width);
+  margin-inline: auto;
+}
+
+.tg-home-virtual-text h2 {
+  font-family: var(--font-family-hero);
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  color: var(--foreground);
+  margin: 0 0 1rem;
+}
+
+.tg-home-virtual-text p {
+  color: var(--foreground-secondary);
+  line-height: var(--line-height-body);
+  margin: 0 0 1.5rem;
+  max-width: 30rem;
+}
+
+.tg-home-virtual-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.tg-home-virtual-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--foreground-secondary);
+}
+
+.tg-home-virtual-features svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tg-home-virtual-img {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--tg-home-tile-radius);
+  overflow: hidden;
+  box-shadow: var(--tg-home-panel-shadow);
+}
+
+.tg-home-virtual-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================
+   14. Bottom row: reviews / instagram / invest
+   ========================================== */
+.tg-home-bottom {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--tg-home-tile-gap);
+}
+
+.tg-home-panel {
+  background: var(--tg-home-panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--tg-home-tile-radius);
+  padding: 1.75rem;
+  box-shadow: var(--tg-home-panel-shadow);
+}
+
+.tg-home-panel-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--foreground-muted);
+  margin: 0 0 1rem;
+}
+
+.tg-home-stars {
+  color: var(--tg-home-divider);
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+.tg-home-review-text {
+  color: var(--foreground);
+  line-height: var(--line-height-body);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.tg-home-review-author {
+  font-weight: 600;
+  color: var(--foreground);
+  font-size: 0.9rem;
+}
+
+.tg-home-review-tag {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.tg-home-insta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tg-home-insta-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.tg-home-insta-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tg-home-insta-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.tg-home-invest {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tg-home-invest-copy {
+  flex: 1;
+}
+
+.tg-home-invest-copy h3 {
+  font-family: var(--font-family-hero);
+  font-size: 1.35rem;
+  color: var(--foreground);
+  margin: 0 0 0.5rem;
+}
+
+.tg-home-invest-copy p {
+  color: var(--foreground-secondary);
+  font-size: 0.85rem;
+  line-height: var(--line-height-body);
+  margin: 0 0 1rem;
+}
+
+.tg-home-phone {
+  width: 120px;
+  aspect-ratio: 1 / 2;
+  border-radius: 1.25rem;
+  border: 4px solid var(--foreground);
+  background: var(--tg-home-ticker-bg);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tg-home-ticker-accent);
+  font-family: var(--font-family-hero);
+  font-size: 1.5rem;
+  text-align: center;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+/* App store badges */
+.tg-home-badges {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tg-home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  background: var(--tg-home-ticker-bg);
+  color: var(--tg-home-ticker-fg);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.tg-home-badge svg {
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   RESPONSIVE — Tablet
+   ========================================== */
+@media (max-width: 1024px) {
+  .tg-home-trust-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+
+  .tg-home-everyone {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-home-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE — Mobile
+   ========================================== */
+@media (max-width: 768px) {
+  :root {
+    --tg-home-gutter: 1rem;
+    --tg-home-section-gap: 3rem;
+  }
+
+  /* Header collapses: hide the desktop action labels row spacing */
+  .tg-home-header-inner {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .tg-home-search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .tg-home-actions {
+    gap: 1rem;
+    margin-left: auto;
+  }
+
+  .tg-home-action-label {
+    display: none;
+  }
+
+  .tg-home-nav-list {
+    justify-content: flex-start;
+    gap: 1.25rem;
+  }
+
+  /* Hero becomes a taller portrait crop with a solid readability base */
+  .tg-home-hero-media {
+    aspect-ratio: 4 / 5;
+    min-height: 420px;
+  }
+
+  .tg-home-hero-overlay {
+    background: linear-gradient(
+      to top,
+      var(--background) 4%,
+      color-mix(in srgb, var(--background) 45%, transparent) 40%,
+      transparent 70%
+    );
+  }
+
+  .tg-home-hero-content {
+    justify-content: flex-end;
+    padding-bottom: 2.5rem;
+    text-align: left;
+  }
+
+  .tg-home-hero-text {
+    max-width: 100%;
+  }
+
+  /* Category strip scrolls horizontally */
+  .tg-home-categories {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .tg-home-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tg-home-category {
+    flex: 0 0 auto;
+  }
+
+  /* Feature grid: portrait full width, then stacked tiles */
+  .tg-home-feature-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+  }
+
+  .tg-home-feature-portrait {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 360px;
+  }
+
+  .tg-home-feature-wide {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .tg-home-feature-small {
+    grid-row: auto;
+    min-height: 180px;
+  }
+
+  /* Collections: single column, reset spans */
+  .tg-home-collections-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .tg-home-collection--tall,
+  .tg-home-collection--wide {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 240px;
+  }
+
+  .tg-home-collection--tall {
+    min-height: 320px;
+  }
+
+  .tg-home-everyone-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-home-persona {
+    min-height: 220px;
+  }
+
+  .tg-home-duo {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-home-trio {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-home-gift-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tg-home-trust-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tg-home-virtual {
+    grid-template-columns: 1fr;
+  }
+
+  .tg-home-virtual-features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .tg-home-invest {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .tg-home-badges {
+    justify-content: center;
+  }
+}

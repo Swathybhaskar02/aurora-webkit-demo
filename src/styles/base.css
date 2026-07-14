@@ -257,4 +257,57 @@ input, button, select, textarea {
   --breakpoint-sm: 640px;
   --breakpoint-md: 768px;
   --breakpoint-lg: 1024px;
+
+  /* ==========================================
+     TRICHY GOLD HOME PAGE TEMPLATE TOKENS
+     Aesthetic values for the classic storefront home page template.
+     Kept here (not hardcoded in the template CSS) so suites/themes can
+     override them. See docs/specs/trichy-gold-home-page.md.
+     ========================================== */
+
+  /* Top announcement ticker */
+  --tg-home-ticker-bg: #1E1A3C;
+  --tg-home-ticker-fg: #F4EFE3;
+  --tg-home-ticker-accent: #E5BE4A;
+
+  /* Layout rhythm (wide, edge-to-edge, densely stacked like the reference) */
+  --tg-home-max-width: 1680px;
+  /* Narrower inner width for content-light sections (categories, virtual shopping)
+     so they don't stretch edge-to-edge like the dense tile grids */
+  --tg-home-narrow-width: 1180px;
+  --tg-home-gutter: 2.5rem;
+  --tg-home-section-gap: 2.75rem;
+  --tg-home-tile-gap: 0.75rem;
+  --tg-home-tile-radius: 0.75rem;
+  --tg-home-tile-radius-sm: 0.375rem;
+
+  /* Image tile overlays + text (always light text over dark imagery) */
+  --tg-home-tile-text: #FBF6EC;
+  --tg-home-tile-overlay-side: linear-gradient(
+    90deg,
+    rgba(15, 12, 10, 0.78) 0%,
+    rgba(15, 12, 10, 0.35) 55%,
+    rgba(15, 12, 10, 0) 100%
+  );
+  --tg-home-tile-overlay-bottom: linear-gradient(
+    to top,
+    rgba(15, 12, 10, 0.85) 0%,
+    rgba(15, 12, 10, 0.15) 55%,
+    rgba(15, 12, 10, 0) 100%
+  );
+
+  /* Hero readability wash (adapts to the active theme background) */
+  --tg-home-hero-overlay: linear-gradient(
+    90deg,
+    var(--background) 0%,
+    color-mix(in srgb, var(--background) 55%, transparent) 34%,
+    transparent 62%
+  );
+
+  /* Ornamental gold divider used in section headings */
+  --tg-home-divider: #C9A24B;
+
+  /* Panels (trust strip, virtual shopping, bottom row) */
+  --tg-home-panel-bg: var(--surface);
+  --tg-home-panel-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
 }

@@ -1,0 +1,25 @@
+---
+description: Never commit or push automatically; hand the user the exact command to run
+alwaysApply: true
+---
+
+# Git Commit & Push Policy
+
+- NEVER run `git commit`, `git push`, or any other history-altering / remote-updating
+  git command on the user's behalf, even if the user says "commit this" or "push this".
+- Instead, after you finish a set of changes, STOP and give the user the exact
+  command(s) to run themselves so they stay in control of what enters history.
+- Present the command in a copy-pasteable code block, including a suggested commit
+  message when relevant. For example:
+
+```bash
+git add <files>
+git commit -m "<concise message describing the change>"
+git push
+```
+
+- You MAY run read-only git commands to gather context (e.g. `git status`,
+  `git diff`, `git log`, `git branch`).
+- If the user explicitly and unambiguously insists you run the commit/push yourself
+  in that specific message, you may do so — but the default is always to hand the
+  command back to the user.

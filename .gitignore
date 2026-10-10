@@ -16,3 +16,7 @@ storybook-static/
 
 #Ignore cursor AI rules
 .cursor/rules/codacy.mdc
+.vercel
+
+# Local debug screenshots
+.playwright-shots/

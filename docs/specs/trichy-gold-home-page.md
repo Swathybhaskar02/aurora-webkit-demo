@@ -21,7 +21,7 @@ from Aurora Webkit tokens + reusable components; responsive across desktop, tabl
 6. Feature grid (1 portrait + 1 wide + 2 small)
 7. Explore Collections (1 tall + 1 wide + 2 small)
 8. Jewellery for Everyone (intro + 3 persona cards)
-9. Bespoke — split banner card (`BannerCard variant="split"`)
+9. Bespoke — full-width hero banner (`BannerCard variant="hero"`)
 10. Wedding — single-row alternating split gallery (`AlternatingSplitGallery`: banner + 3 product cards)
 11. Everyday / Statement / Light Luxury banners (3)
 12. Find the Perfect Gift (4 tiles)
@@ -49,7 +49,7 @@ text-safe zones inside the frame.
 | 7 | Collection — Heritage (wide) | 1 | 21:8 · 1320×504 | 16:9 · 1080×608 | JPG · product spread |
 | 8 | Collection — Kerala / Kolkata | 2 | 5:4 · 660×528 | 16:9 · 1080×608 | JPG · product / model |
 | 9 | Persona — Womens / Mens / Kids | 3 | 11:10 · 660×600 | 16:9 · 1080×608 | JPG · lifestyle |
-| 10 | Bespoke — Split Banner | 1 | 3:2 · 1340×900 | 16:9 · 1080×608 | JPG · lifestyle/product, occupies the left half |
+| 10 | Bespoke — Hero Banner | 1 | 5:1 · 2560×512 | 16:9 · 1080×608 | JPG · full-width hero; subject on right, left text-safe zone |
 | 11 | Wedding — Row Banner | 1 | 4:3 · 1340×1000 | 3:2 · 1080×720 | JPG · bridal editorial, left text-safe zone |
 | 12 | Wedding — Product Shot | 3 | 4:5 · 800×1000 | 4:5 · 800×1000 | PNG/JPG · single product on clean background |
 | 13 | Banner — Everyday / Statement / Light | 3 | 20:9 · 880×400 | 2:1 · 1080×540 | JPG · model, left text-safe zone |
@@ -58,6 +58,7 @@ text-safe zones inside the frame.
 | 16 | Instagram Reel Thumb | 2 | 1:1 · 400×400 | 1:1 · 400×400 | JPG / MP4 poster |
 | 17 | Trust Signal Icon | 8 | 1:1 · 160×160 | 1:1 · 120×120 | PNG / SVG transparent · single-colour line icon on gold (#C9A24B) |
 | 18 | Invest App Mockup / Phone | 1 | 9:19.5 · 1080×2340 | 9:19.5 · 1080×2340 | PNG transparent · phone-frame graphic supplied by design team |
+| 19 | Invest — Panel Background | 1 | 3:2 · 1280×854 | 3:2 · 1080×720 | JPG · dark ambient gold texture; keep dark for overlaid text, left text-safe |
 
 **Global delivery guidance**
 

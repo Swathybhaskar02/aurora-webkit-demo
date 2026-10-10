@@ -76,11 +76,11 @@ export const IMAGE_SPECS: Record<string, ImageSpec> = {
     mobile: "16:9 · 1080×608",
     format: "JPG · lifestyle",
   },
-  bespokeSplit: {
-    name: "Bespoke — Split Banner",
-    desktop: "3:2 · 1340×900",
+  bespoke: {
+    name: "Bespoke — Hero Banner",
+    desktop: "5:1 · 2560×512",
     mobile: "16:9 · 1080×608",
-    format: "JPG · lifestyle / product, occupies the left half",
+    format: "JPG · full-width hero; subject on right, left text-safe zone",
   },
   weddingBanner: {
     name: "Wedding — Row Banner",
@@ -129,6 +129,12 @@ export const IMAGE_SPECS: Record<string, ImageSpec> = {
     desktop: "9:19.5 · 1080×2340",
     mobile: "9:19.5 · 1080×2340",
     format: "PNG (transparent) · phone-frame graphic supplied by design team",
+  },
+  investBg: {
+    name: "Invest — Panel Background",
+    desktop: "3:2 · 1280×854",
+    mobile: "3:2 · 1080×720",
+    format: "JPG · dark ambient gold texture; keep dark for overlaid text, left text-safe",
   },
 };
 
@@ -230,19 +236,10 @@ export const ImageSpecSheet: React.FC = () => {
         </div>
       </section>
 
-      {/* Bespoke split banner */}
+      {/* Bespoke hero banner */}
       <section className="tg-spec-section">
-        <SectionTitle>6 · Bespoke — Split Banner</SectionTitle>
-        <div className="tg-home-duo">
-          <Stencil specKey="bespokeSplit" style={{ minHeight: 260 }} />
-          <div
-            className="tg-stencil"
-            style={{ borderStyle: "dotted", minHeight: 260, opacity: 0.7 }}
-          >
-            <span className="tg-stencil-name">Text panel (no image)</span>
-            <span className="tg-stencil-dim">Title · copy · button</span>
-          </div>
-        </div>
+        <SectionTitle>6 · Bespoke — Hero Banner (full-width)</SectionTitle>
+        <Stencil specKey="bespoke" style={{ minHeight: 200 }} />
       </section>
 
       {/* Wedding alternating row */}
@@ -308,7 +305,10 @@ export const ImageSpecSheet: React.FC = () => {
             <Stencil specKey="instagram" style={{ aspectRatio: "1 / 1" }} />
             <Stencil specKey="instagram" style={{ aspectRatio: "1 / 1" }} />
           </div>
-          <Stencil specKey="invest" style={{ maxWidth: "160px", aspectRatio: "9 / 19.5" }} />
+          <div style={{ display: "grid", gap: "0.5rem" }}>
+            <Stencil specKey="investBg" style={{ aspectRatio: "3 / 2" }} />
+            <Stencil specKey="invest" style={{ maxWidth: "160px", aspectRatio: "9 / 19.5" }} />
+          </div>
           <div />
         </div>
       </section>

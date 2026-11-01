@@ -38,6 +38,13 @@ import sleekRingsImg from "../stories/assets/generated/sleek_rings.png";
 import stunningBanglesImg from "../stories/assets/generated/stunning_bangles.png";
 import stunningEarringsImg from "../stories/assets/generated/stunning_earrings.png";
 import turkishCollectionImg from "../assets/images/collections/turkish/desktop.jpg";
+import investBgDesktopImg from "../assets/images/invest/bg-desktop.jpg";
+import investBgMobileImg from "../assets/images/invest/bg-mobile.jpg";
+import investAppMockupImg from "../assets/images/invest/app-mockup.png";
+import weddingBannerImg from "../assets/images/wedding/banner-desktop.jpg";
+import weddingKeralaMinnuImg from "../assets/images/wedding/kerala-minnu.jpg";
+import weddingTeluguThaliImg from "../assets/images/wedding/telugu-thali.jpg";
+import weddingTempleNecklaceImg from "../assets/images/wedding/temple-necklace.jpg";
 import collectionBanglesImg from "../stories/assets/collections/trans/bangles.png";
 import collectionChainsImg from "../stories/assets/collections/trans/chain.png";
 import collectionEarringsImg from "../stories/assets/collections/trans/earrings.png";
@@ -53,7 +60,6 @@ import starlightRingImg from "../stories/assets/starlight_eternity_ring.png";
 import modernMangalsutraImg from "../stories/assets/modern_mangalsutra.png";
 import serenityBangleImg from "../stories/assets/serenity_bangle.png";
 import tamilChokerImg from "../stories/assets/tamil_choker.png";
-import tamilMangalyamThaliImg from "../stories/assets/tamil_mangalyam_thali.png";
 import teluguBottuThaliImg from "../stories/assets/telugu_bottu_thali.png";
 import empressRingImg from "../stories/assets/the_empress_ring.png";
 
@@ -69,6 +75,7 @@ import bespokeBannerImg from "../assets/images/bespoke/desktop.jpg";
 import giftBirthdayImg from "../assets/images/gifts/birthday/desktop.jpg";
 import giftAnniversaryImg from "../assets/images/gifts/anniversary/desktop.jpg";
 import giftCorporateImg from "../assets/images/gifts/corporate/desktop.jpg";
+import giftFestiveImg from "../assets/images/gifts/festive/desktop.jpg";
 
 import "../styles/components/ecommerce-drawers.css";
 import "../styles/components/navbar.css";
@@ -440,26 +447,26 @@ const weddingCollections = [
     title: "Wedding. Your Story. Your Design.",
     description:
       "Celebrate your special moments with complete bridal jewellery crafted just for you. From choker to haram, designed around your traditions.",
-    bannerImage: tamilMangalyamThaliImg,
+    bannerImage: weddingBannerImg,
     products: [
       {
         title: "Bridal Temple Choker",
         subtitle: "22KT Gold, Temple Style",
         price: "₹1,45,000",
-        imageUrl: tamilChokerImg,
+        imageUrl: weddingTempleNecklaceImg,
         badgeText: "Bridal",
       },
       {
         title: "Heritage Layered Haram",
         subtitle: "22KT Gold, Multi-layer",
         price: "₹2,80,000",
-        imageUrl: keralaElaMinnumaniImg,
+        imageUrl: weddingKeralaMinnuImg,
       },
       {
         title: "Mangalyam Thali",
         subtitle: "22KT Gold, Handcrafted",
         price: "₹98,000",
-        imageUrl: modernMangalsutraImg,
+        imageUrl: weddingTeluguThaliImg,
       },
     ],
   },
@@ -501,7 +508,7 @@ const giftItems = [
   },
   { title: "Anniversary Gold", subtitle: "Celebrate the milestones.", img: giftAnniversaryImg },
   { title: "Corporate Gifting", subtitle: "A refined gesture for every occasion.", img: giftCorporateImg },
-  { title: "Festive Treasures", subtitle: "Auspicious gifting picks.", img: teluguBottuThaliImg },
+  { title: "Festive Treasures", subtitle: "Auspicious gifting picks.", img: giftFestiveImg },
 ];
 
 const trustSignals = [
@@ -1035,13 +1042,16 @@ export const TrichyGoldHomePage: React.FC<{ imageSet?: TrichyGoldImageSet }> = (
             </div>
 
             <div className="tg-home-panel tg-home-panel--invest">
-              <img
-                src={serenityBangleImg}
-                alt=""
-                aria-hidden="true"
-                className="tg-home-panel-bg"
-                loading="lazy"
-              />
+              <picture>
+                <source media="(max-width: 768px)" srcSet={investBgMobileImg} />
+                <img
+                  src={investBgDesktopImg}
+                  alt=""
+                  aria-hidden="true"
+                  className="tg-home-panel-bg"
+                  loading="lazy"
+                />
+              </picture>
               <span className="tg-home-panel-overlay" aria-hidden="true" />
               <div className="tg-home-panel-inner">
                 <p className="tg-home-panel-title">Invest in Gold</p>
@@ -1060,7 +1070,7 @@ export const TrichyGoldHomePage: React.FC<{ imageSet?: TrichyGoldImageSet }> = (
                   </div>
                   <div className="tg-home-phone">
                     <img
-                      src={auraDiamondPendantImg}
+                      src={investAppMockupImg}
                       alt="Trichy Gold gold-savings app preview"
                       loading="lazy"
                     />

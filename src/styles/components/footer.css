@@ -14,6 +14,40 @@
   margin: 0 auto;
 }
 
+/* Compact the footer on phones: trim the generous desktop spacing and lay the
+   link groups out two-up (brand spans the full width) so it isn't one long stack. */
+@media (max-width: 767px) {
+  .footer-container {
+    padding: 2.25rem 1.25rem 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1.25rem;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    gap: 1rem;
+  }
+
+  .footer-col-title {
+    margin-bottom: 0.85rem;
+    font-size: 1rem;
+  }
+
+  .footer-link {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+  }
+}
+
 @media (min-width: 768px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);

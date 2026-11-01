@@ -672,6 +672,13 @@
    Scoped to .tg-home so the shared TrichyGoldLandingPage is untouched.
    ------------------------------------------ */
 
+/* Give the row enough height for the portrait 4:5 necklace shots to read
+   without being chopped. The three cards then share this height evenly via
+   flex (no fixed per-card min-height, which would overflow the fixed row). */
+.tg-home .tg-thali-row {
+  height: 760px;
+}
+
 /* Stop centering the stack — let it fill the container height. */
 .tg-home .tg-thali-products-wrapper {
   justify-content: stretch;
@@ -685,6 +692,8 @@
 
 .tg-home .tg-thali-products-desktop-list .tg-thali-product-item {
   flex: 1 1 0;
+  /* min-height:0 lets flex divide the row height evenly instead of forcing a
+     total taller than the row (which overflowed into the next section). */
   min-height: 0;
   display: flex;
 }
@@ -694,15 +703,35 @@
   height: 100%;
 }
 
-/* Product image fills its (now taller) container instead of floating inside it.
-   !important overrides the inline object-fit set by Image.tsx. */
+/* The photos are 4:5 portraits, so the image box is made 4:5 too (below) — the
+   necklace then fills the box exactly, no cropped edges and no empty bars. */
 .tg-home .tg-thali-gallery .card-product-img .image-content {
   object-fit: cover !important;
+  object-position: center !important;
 }
 
-/* Trim the gap around the image so the photo hugs the card edges. */
+/* Wedding banner copy: cluster the heading, description and Explore button
+   together at the top-left (over the darker backdrop for contrast) instead of
+   letting the text stretch and leave a large empty gap above the button. */
+.tg-home .tg-thali-banner-wrapper .card-banner-content {
+  justify-content: flex-start;
+}
+
+.tg-home .tg-thali-banner-wrapper .card-banner-text {
+  flex: none;
+}
+
+.tg-home .tg-thali-banner-wrapper .card-banner-action {
+  margin-top: 1.25rem;
+}
+
+/* Portrait (4:5) image box matching the necklace photos: height is driven by
+   the card, width follows the aspect ratio. The necklace fills it with no
+   chipped edges and no empty side bars. */
 .tg-home .tg-thali-gallery .card-product.card-product--horizontal .card-product-img-container {
-  width: 48%;
+  width: auto;
+  aspect-ratio: 4 / 5;
+  flex-shrink: 0;
   margin: 0.35rem;
 }
 
@@ -868,11 +897,11 @@
   margin: 0 0 1rem;
 }
 
-/* Invest panel: full-bleed image-container background with copy + phone overlaid */
+/* Invest panel: full-bleed image-container background with copy + phone overlaid.
+   Light treatment so it sits alongside the white review/instagram tiles. */
 .tg-home-panel--invest {
   position: relative;
   overflow: hidden;
-  border-color: transparent;
 }
 
 .tg-home-panel-bg {
@@ -894,16 +923,21 @@
   z-index: 1;
 }
 
+/* Drop the dark side-vignette — the background is light now. */
+.tg-home-panel--invest .tg-home-panel-overlay {
+  background: none;
+}
+
 .tg-home-panel--invest .tg-home-panel-title {
-  color: color-mix(in srgb, var(--tg-home-tile-text) 80%, transparent);
+  color: var(--foreground-muted);
 }
 
 .tg-home-panel--invest .tg-home-invest-copy h3 {
-  color: var(--tg-home-tile-text);
+  color: var(--foreground);
 }
 
 .tg-home-panel--invest .tg-home-invest-copy p {
-  color: color-mix(in srgb, var(--tg-home-tile-text) 85%, transparent);
+  color: var(--foreground-secondary);
 }
 
 .tg-home-stars {
@@ -1222,12 +1256,40 @@
 }
 
 @media (max-width: 480px) {
+  /* Keep the invest tile compact on phones: copy beside a smaller mock-up
+     instead of a tall stacked column. */
+  .tg-home-panel {
+    padding: 1.25rem;
+  }
+
+  .tg-home-panel-title {
+    margin-bottom: 0.6rem;
+  }
+
   .tg-home-invest {
-    flex-direction: column;
-    text-align: center;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: 0.9rem;
+  }
+
+  .tg-home-invest-copy h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .tg-home-invest-copy p {
+    margin-bottom: 0.75rem;
   }
 
   .tg-home-badges {
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  .tg-home-phone {
+    width: 96px;
+    border-width: 3px;
+    border-radius: 0.9rem;
   }
 }

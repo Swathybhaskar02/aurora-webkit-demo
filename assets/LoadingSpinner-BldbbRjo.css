@@ -1,0 +1,1 @@
+@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.spinner-base{animation:1s linear infinite spin;display:inline-block}.spinner-track{opacity:.2}.spinner-head{opacity:1}

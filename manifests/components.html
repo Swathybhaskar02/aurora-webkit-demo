@@ -588,7 +588,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/25 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/25 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/74 story errors</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">26/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/83 story errors</a></div>
   </div>
 </header>
 <main>
@@ -934,9 +934,9 @@ variant?: &quot;hero&quot; | &quot;split&quot; | &quot;promo&quot; = &quot;hero&
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-2-components-common-button-props" class="badge ok as-toggle">11 prop types</label>
+        <label for="c-2-components-common-button-props" class="badge ok as-toggle">13 prop types</label>
         <label for="c-2-components-common-button-info" class="badge info as-toggle">1 info</label>
-        <label for="c-2-components-common-button-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-2-components-common-button-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -970,11 +970,17 @@ variant?: &quot;hero&quot; | &quot;split&quot; | &quot;promo&quot; = &quot;hero&
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">11 prop types</span>
+              <span class="badge ok">13 prop types</span>
             </div>
             <pre><code>Component: src/components/Button.tsx::Button</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>badgeCount?: number | string
+            <pre><code>/**
+ * `span` renders the same styling without a `&lt;button&gt;`, for a call to action
+ * that sits inside another link (a `&lt;button&gt;` inside an `&lt;a&gt;` is invalid HTML).
+ */
+as?: &quot;button&quot; | &quot;span&quot; = &quot;button&quot;
+
+badgeCount?: number | string
 
 children?: ReactNode
 
@@ -990,11 +996,16 @@ loading?: boolean = false
 
 shape?: &quot;rect&quot; | &quot;rounded&quot; | &quot;pill&quot; = &quot;rounded&quot;
 
+/**
+ * `md` follows the suite height; `sm` and `xs` are compact sizes for cards and tiles.
+ */
+size?: &quot;md&quot; | &quot;sm&quot; | &quot;xs&quot; = &quot;md&quot;
+
 title?: string
 
 type?: any = &quot;button&quot;
 
-variant?: &quot;primary&quot; | &quot;urgency&quot; | &quot;secondary&quot; | &quot;icon&quot; | &quot;link&quot; = &quot;primary&quot;</code></pre>
+variant?: &quot;primary&quot; | &quot;urgency&quot; | &quot;secondary&quot; | &quot;gold&quot; | &quot;icon&quot; | &quot;link&quot; = &quot;primary&quot;</code></pre>
           </div>
         </div>
     
@@ -1006,7 +1017,7 @@ variant?: &quot;primary&quot; | &quot;urgency&quot; | &quot;secondary&quot; | &q
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { ArrowRight, Heart, ShoppingBag, Star } from "lucide-react";
+                <pre><code>import { ArrowRight, ChevronRight, Heart, ShoppingBag, Star } from "lucide-react";
 import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</code></pre>
               </div>
           
@@ -1056,6 +1067,81 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
     disabled={false}
     icon={&lt;ArrowRight size={18} /&gt;}
     iconPosition=&quot;right&quot;&gt;Secondary Action&lt;/Button&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Gold</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Gold = () =&gt; &lt;Button
+    variant=&quot;gold&quot;
+    shape=&quot;pill&quot;
+    loading={false}
+    fullWidth={false}
+    disabled={false}
+    icon={&lt;ArrowRight size={18} /&gt;}
+    iconPosition=&quot;right&quot;&gt;Shop Collections&lt;/Button&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Gold Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const GoldSizes = () =&gt; (
+  &lt;div style={{ display: &quot;flex&quot;, flexWrap: &quot;wrap&quot;, gap: &quot;1rem&quot;, alignItems: &quot;center&quot; }}&gt;
+    {([&quot;md&quot;, &quot;sm&quot;, &quot;xs&quot;] as const).map(size =&gt; (
+      &lt;Button
+        key={size}
+        variant=&quot;gold&quot;
+        shape=&quot;pill&quot;
+        size={size}
+        icon={&lt;ChevronRight size={size === &quot;md&quot; ? 18 : size === &quot;sm&quot; ? 14 : 12} /&gt;}
+        iconPosition=&quot;right&quot;
+      &gt;
+        {`Shop Now (${size})`}
+      &lt;/Button&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">As Span Inside Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`as=&quot;span&quot;`: button styling inside a link, where a real `&lt;button&gt;` would be invalid.</div>
+              <pre><code>const AsSpanInsideLink = () =&gt; (
+  &lt;a
+    href=&quot;#&quot;
+    style={{
+      display: &quot;inline-flex&quot;,
+      flexDirection: &quot;column&quot;,
+      gap: &quot;0.75rem&quot;,
+      padding: &quot;1.5rem&quot;,
+      border: &quot;1px solid var(--border)&quot;,
+      borderRadius: &quot;0.75rem&quot;,
+      color: &quot;var(--foreground)&quot;,
+      textDecoration: &quot;none&quot;,
+    }}
+  &gt;
+    &lt;strong&gt;Elegant Earrings&lt;/strong&gt;
+    &lt;Button
+      as=&quot;span&quot;
+      variant=&quot;gold&quot;
+      shape=&quot;pill&quot;
+      size=&quot;sm&quot;
+      icon={&lt;ChevronRight size={14} /&gt;}
+      iconPosition=&quot;right&quot;
+    &gt;
+      Shop Now
+    &lt;/Button&gt;
+  &lt;/a&gt;
+);</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -1136,39 +1222,47 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
         &lt;div
             style={{ display: &quot;flex&quot;, flexWrap: &quot;wrap&quot;, gap: &quot;1rem&quot;, alignItems: &quot;center&quot; }}&gt;
             &lt;Button
-                variant=&quot;primary&quot;
                 shape=&quot;rounded&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Primary
+                disabled={false}
+                variant=&quot;primary&quot;&gt;Primary
                           &lt;/Button&gt;
             &lt;Button
-                variant=&quot;urgency&quot;
                 shape=&quot;rounded&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Urgency
+                disabled={false}
+                variant=&quot;urgency&quot;&gt;Urgency
                           &lt;/Button&gt;
             &lt;Button
-                variant=&quot;secondary&quot;
                 shape=&quot;rounded&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Secondary
+                disabled={false}
+                variant=&quot;secondary&quot;&gt;Secondary
                           &lt;/Button&gt;
             &lt;Button
+                shape=&quot;rounded&quot;
+                loading={false}
+                fullWidth={false}
+                disabled={false}
+                variant=&quot;gold&quot;&gt;Gold
+                          &lt;/Button&gt;
+            &lt;Button
+                shape=&quot;rounded&quot;
+                loading={false}
+                fullWidth={false}
+                disabled={false}
                 variant=&quot;icon&quot;
                 icon={&lt;Star size={18} /&gt;}
-                shape=&quot;rounded&quot;
-                loading={false}
-                fullWidth={false}
-                disabled={false}&gt;Button Text&lt;/Button&gt;
+                aria-label=&quot;Favourite&quot;&gt;Button Text&lt;/Button&gt;
             &lt;Button
-                variant=&quot;link&quot;
                 shape=&quot;rounded&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Shop Now
+                disabled={false}
+                variant=&quot;link&quot;&gt;Shop Now
                           &lt;/Button&gt;
         &lt;/div&gt;
     &lt;/div&gt;
@@ -1185,25 +1279,25 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
         &lt;div
             style={{ display: &quot;flex&quot;, flexWrap: &quot;wrap&quot;, gap: &quot;1rem&quot;, alignItems: &quot;center&quot; }}&gt;
             &lt;Button
-                shape=&quot;rect&quot;
                 variant=&quot;primary&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Rectangular
+                disabled={false}
+                shape=&quot;rect&quot;&gt;Rectangular
                           &lt;/Button&gt;
             &lt;Button
-                shape=&quot;rounded&quot;
                 variant=&quot;primary&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Rounded (Default)
+                disabled={false}
+                shape=&quot;rounded&quot;&gt;Rounded (Default)
                           &lt;/Button&gt;
             &lt;Button
-                shape=&quot;pill&quot;
                 variant=&quot;primary&quot;
                 loading={false}
                 fullWidth={false}
-                disabled={false}&gt;Pill Shape
+                disabled={false}
+                shape=&quot;pill&quot;&gt;Pill Shape
                           &lt;/Button&gt;
         &lt;/div&gt;
     &lt;/div&gt;
@@ -1421,6 +1515,9 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
                     &lt;/Button&gt;
                     &lt;Button variant=&quot;secondary&quot; fullWidth={false}&gt;
                       Secondary
+                    &lt;/Button&gt;
+                    &lt;Button variant=&quot;gold&quot; fullWidth={false}&gt;
+                      Gold
                     &lt;/Button&gt;
                     &lt;Button
                       variant=&quot;icon&quot;
@@ -2902,14 +2999,255 @@ images: { src: string; alt: string; link?: string }[]</code></pre>
   no-story-error
   no-doc-error"
   role="listitem"
+  aria-label="ImageTile">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> ImageTile</h2>
+      <div class="badges">
+        <label for="c-11-components-common-imagetile-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-11-components-common-imagetile-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-components-common-imagetile-stories" class="badge ok as-toggle">6 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/ImageTile.stories.tsx">components-common-imagetile · ./src/stories/ImageTile.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-11-components-common-imagetile-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-components-common-imagetile-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-11-components-common-imagetile-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">13 prop types</span>
+            </div>
+            <pre><code>Component: src/components/ImageTile.tsx::ImageTile</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Call to action rendered after the copy. Use a `&lt;Button as=&quot;span&quot;&gt;`:
+ * the whole tile is already the link.
+ */
+action?: ReactNode
+
+align?: &quot;center&quot; | &quot;bottom&quot; | &quot;between&quot; = &quot;bottom&quot;
+
+/**
+ * Extra content placed between the copy and the action.
+ */
+children?: ReactNode
+
+description?: ReactNode
+
+href?: any = &quot;#&quot;
+
+image: string
+
+imageAlt: string
+
+/**
+ * Per-image crop tuning, e.g. `objectPosition` or a CSS variable.
+ */
+imageStyle?: CSSProperties
+
+layout?: &quot;overlay&quot; | &quot;caption&quot; = &quot;overlay&quot;
+
+overlay?: &quot;side&quot; | &quot;bottom&quot; | &quot;corner&quot; | &quot;corner-bottom&quot; | &quot;none&quot; = &quot;bottom&quot;
+
+radius?: &quot;default&quot; | &quot;sm&quot; = &quot;default&quot;
+
+title?: ReactNode
+
+titleSize?: &quot;lg&quot; | &quot;sm&quot; = &quot;lg&quot;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { Button, ImageTile } from "@aurora/webkit";
+import { ChevronRight } from "lucide-react";</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Default</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Default = () =&gt; &lt;Frame&gt;
+    &lt;ImageTile
+        image={personaImg}
+        imageAlt=&quot;Gold necklace and earrings on cream silk&quot;
+        title=&quot;Women&quot;
+        titleSize=&quot;sm&quot;
+        overlay=&quot;bottom&quot;
+        align=&quot;bottom&quot;
+        layout=&quot;overlay&quot;
+        radius=&quot;default&quot;
+        action={&lt;ShopNow /&gt;} /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Side Overlay</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const SideOverlay = () =&gt; &lt;Frame width={640} height={260}&gt;
+    &lt;ImageTile
+        image={banglesImg}
+        imageAlt=&quot;Four diamond-set rose gold bangles&quot;
+        title=&quot;Exquisite Bangles&quot;
+        titleSize=&quot;lg&quot;
+        overlay=&quot;side&quot;
+        align=&quot;center&quot;
+        layout=&quot;overlay&quot;
+        radius=&quot;default&quot;
+        action={&lt;ShopNow /&gt;} /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Corner Overlay</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Dark photo: only the corner behind the title is shaded; small gold pill bottom-left.</div>
+              <pre><code>const CornerOverlay = () =&gt; &lt;Frame&gt;
+    &lt;ImageTile
+        image={heritageImg}
+        imageAlt=&quot;Antique gold necklace with rubies and pearls&quot;
+        title=&quot;Heritage Collection&quot;
+        titleSize=&quot;sm&quot;
+        overlay=&quot;corner&quot;
+        align=&quot;between&quot;
+        layout=&quot;overlay&quot;
+        radius=&quot;default&quot;
+        action={&lt;ShopNow size=&quot;xs&quot; /&gt;}
+        description=&quot;Trusted for Generations&quot; /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Caption</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Copy in a strip below the photo, off the product.</div>
+              <pre><code>const Caption = () =&gt; &lt;Frame width={420} height={320}&gt;
+    &lt;ImageTile
+        image={earringsImg}
+        imageAlt=&quot;Diamond drop earrings&quot;
+        title=&quot;Elegant Earrings&quot;
+        titleSize=&quot;sm&quot;
+        overlay=&quot;bottom&quot;
+        align=&quot;bottom&quot;
+        layout=&quot;caption&quot;
+        radius=&quot;default&quot;
+        action={&lt;ShopNow /&gt;} /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Without Action</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithoutAction = () =&gt; &lt;Frame width={300} height={380}&gt;
+    &lt;ImageTile
+        image={giftImg}
+        imageAlt=&quot;Heart pendant in a gift box&quot;
+        title=&quot;Anniversary Gold&quot;
+        titleSize=&quot;sm&quot;
+        overlay=&quot;side&quot;
+        align=&quot;bottom&quot;
+        layout=&quot;overlay&quot;
+        radius=&quot;sm&quot;
+        action={undefined}
+        description=&quot;Celebrate the milestones.&quot; /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Overlay Gallery</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OverlayGallery = () =&gt; (
+  &lt;div
+    style={{
+      display: &quot;grid&quot;,
+      gridTemplateColumns: &quot;repeat(auto-fill, minmax(240px, 1fr))&quot;,
+      gap: &quot;0.75rem&quot;,
+    }}
+  &gt;
+    {([&quot;side&quot;, &quot;bottom&quot;, &quot;corner&quot;, &quot;corner-bottom&quot;, &quot;none&quot;] as const).map(overlay =&gt; (
+      &lt;div key={overlay} style={{ height: 300, display: &quot;grid&quot; }}&gt;
+        &lt;ImageTile
+          image={personaImg}
+          imageAlt=&quot;Gold necklace and earrings on cream silk&quot;
+          title={`overlay=&quot;${overlay}&quot;`}
+          titleSize=&quot;sm&quot;
+          overlay={overlay}
+          align={overlay === &quot;corner&quot; ? &quot;between&quot; : &quot;bottom&quot;}
+          action={&lt;ShopNow /&gt;}
+        /&gt;
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  class="card 
+  no-error 
+  has-info 
+  no-story-error
+  no-doc-error"
+  role="listitem"
   aria-label="Label">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Label</h2>
       <div class="badges">
-        <label for="c-11-components-primitives-label-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-11-components-primitives-label-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-primitives-label-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-12-components-primitives-label-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-12-components-primitives-label-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-components-primitives-label-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -2922,11 +3260,11 @@ images: { src: string; alt: string; link?: string }[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-11-components-primitives-label-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-components-primitives-label-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-components-primitives-label-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-components-primitives-label-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-11-components-primitives-label-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-12-components-primitives-label-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3202,9 +3540,9 @@ variant?: &quot;default&quot; | &quot;accent&quot; | &quot;muted&quot; | &quot;p
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> LoadingSpinner</h2>
       <div class="badges">
-        <label for="c-12-atoms-loadingspinner-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-12-atoms-loadingspinner-info" class="badge info as-toggle">1 info</label>
-        <label for="c-12-atoms-loadingspinner-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-13-atoms-loadingspinner-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-13-atoms-loadingspinner-info" class="badge info as-toggle">1 info</label>
+        <label for="c-13-atoms-loadingspinner-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3217,11 +3555,11 @@ variant?: &quot;default&quot; | &quot;accent&quot; | &quot;muted&quot; | &quot;p
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-12-atoms-loadingspinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-12-atoms-loadingspinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-atoms-loadingspinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-13-atoms-loadingspinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-atoms-loadingspinner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-atoms-loadingspinner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3308,9 +3646,9 @@ size?: number | string = &quot;1em&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NavBar</h2>
       <div class="badges">
-        <label for="c-13-components-navbar-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-13-components-navbar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-13-components-navbar-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-14-components-navbar-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-14-components-navbar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-14-components-navbar-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -3323,11 +3661,11 @@ size?: number | string = &quot;1em&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-13-components-navbar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-13-components-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-navbar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-14-components-navbar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-13-components-navbar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-navbar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3480,9 +3818,9 @@ items?: NavItem[] = []</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NavBar</h2>
       <div class="badges">
-        <label for="c-14-navigation-navbarwithnavmenu-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-14-navigation-navbarwithnavmenu-info" class="badge info as-toggle">1 info</label>
-        <label for="c-14-navigation-navbarwithnavmenu-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-15-navigation-navbarwithnavmenu-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-15-navigation-navbarwithnavmenu-info" class="badge info as-toggle">1 info</label>
+        <label for="c-15-navigation-navbarwithnavmenu-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -3495,11 +3833,11 @@ items?: NavItem[] = []</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-14-navigation-navbarwithnavmenu-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-14-navigation-navbarwithnavmenu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-navigation-navbarwithnavmenu-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-15-navigation-navbarwithnavmenu-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-14-navigation-navbarwithnavmenu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-navigation-navbarwithnavmenu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3719,9 +4057,9 @@ items?: NavItem[] = []</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> NavMenu</h2>
       <div class="badges">
-        <label for="c-15-navigation-navmenu-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-15-navigation-navmenu-info" class="badge info as-toggle">1 info</label>
-        <label for="c-15-navigation-navmenu-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-16-navigation-navmenu-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-16-navigation-navmenu-info" class="badge info as-toggle">1 info</label>
+        <label for="c-16-navigation-navmenu-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -3734,11 +4072,11 @@ items?: NavItem[] = []</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-15-navigation-navmenu-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-15-navigation-navmenu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-navigation-navmenu-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-16-navigation-navmenu-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-navigation-navmenu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-navigation-navmenu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3828,9 +4166,9 @@ isOpen: boolean</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Pagination</h2>
       <div class="badges">
-        <label for="c-16-molecules-pagination-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-16-molecules-pagination-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-molecules-pagination-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-17-molecules-pagination-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-17-molecules-pagination-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-molecules-pagination-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -3843,11 +4181,11 @@ isOpen: boolean</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-molecules-pagination-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-molecules-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-molecules-pagination-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-molecules-pagination-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-molecules-pagination-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-molecules-pagination-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -3943,9 +4281,9 @@ totalPages: number</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ProductCard</h2>
       <div class="badges">
-        <label for="c-17-components-common-productcard-props" class="badge ok as-toggle">16 prop types</label>
-        <label for="c-17-components-common-productcard-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-components-common-productcard-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-18-components-common-productcard-props" class="badge ok as-toggle">16 prop types</label>
+        <label for="c-18-components-common-productcard-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-components-common-productcard-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -3958,11 +4296,11 @@ totalPages: number</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-17-components-common-productcard-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-components-common-productcard-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-components-common-productcard-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-components-common-productcard-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-17-components-common-productcard-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-18-components-common-productcard-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4304,9 +4642,9 @@ import { ShoppingBag } from "lucide-react";</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ReviewBoard</h2>
       <div class="badges">
-        <label for="c-18-review-trichy-gold-imagery-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-18-review-trichy-gold-imagery-info" class="badge info as-toggle">1 info</label>
-        <label for="c-18-review-trichy-gold-imagery-stories" class="badge err as-toggle">1/1 story errors</label>
+        <label for="c-19-review-trichy-gold-imagery-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-19-review-trichy-gold-imagery-info" class="badge info as-toggle">1 info</label>
+        <label for="c-19-review-trichy-gold-imagery-stories" class="badge err as-toggle">1/1 story errors</label>
         
         
       </div>
@@ -4318,9 +4656,9 @@ import { ShoppingBag } from "lucide-react";</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-18-review-trichy-gold-imagery-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-18-review-trichy-gold-imagery-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-18-review-trichy-gold-imagery-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-review-trichy-gold-imagery-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-19-review-trichy-gold-imagery-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-19-review-trichy-gold-imagery-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4558,9 +4896,9 @@ export const SpecFittingImagery: Story = {};
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
-        <label for="c-19-atoms-skeleton-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-19-atoms-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-19-atoms-skeleton-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-20-atoms-skeleton-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-20-atoms-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-20-atoms-skeleton-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -4573,11 +4911,11 @@ export const SpecFittingImagery: Story = {};
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-atoms-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-atoms-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-atoms-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-atoms-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-atoms-skeleton-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-atoms-skeleton-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4685,9 +5023,9 @@ width?: string | number = &quot;100%&quot;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TimelineGallery</h2>
       <div class="badges">
-        <label for="c-20-organisms-timelinegallery-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-20-organisms-timelinegallery-info" class="badge info as-toggle">1 info</label>
-        <label for="c-20-organisms-timelinegallery-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-21-organisms-timelinegallery-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-21-organisms-timelinegallery-info" class="badge info as-toggle">1 info</label>
+        <label for="c-21-organisms-timelinegallery-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4700,11 +5038,11 @@ width?: string | number = &quot;100%&quot;</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-organisms-timelinegallery-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-organisms-timelinegallery-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-organisms-timelinegallery-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-organisms-timelinegallery-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-organisms-timelinegallery-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-organisms-timelinegallery-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4803,9 +5141,9 @@ nodes: TimelineNode[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TrichyGoldHomePage</h2>
       <div class="badges">
-        <label for="c-21-templates-trichygoldhomepage-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-21-templates-trichygoldhomepage-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-templates-trichygoldhomepage-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-22-templates-trichygoldhomepage-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-22-templates-trichygoldhomepage-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-templates-trichygoldhomepage-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -4818,11 +5156,11 @@ nodes: TimelineNode[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-21-templates-trichygoldhomepage-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-templates-trichygoldhomepage-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-22-templates-trichygoldhomepage-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-templates-trichygoldhomepage-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-21-templates-trichygoldhomepage-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-22-templates-trichygoldhomepage-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4913,8 +5251,8 @@ nodes: TimelineNode[]</code></pre>
       <h2><span class="status-dot dot-ok"></span> TrichyGoldLandingPage</h2>
       <div class="badges">
         
-        <label for="c-22-templates-trichygoldlandingpage-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-templates-trichygoldlandingpage-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-23-templates-trichygoldlandingpage-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-templates-trichygoldlandingpage-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -4927,8 +5265,8 @@ nodes: TimelineNode[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-22-templates-trichygoldlandingpage-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-templates-trichygoldlandingpage-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-templates-trichygoldlandingpage-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-templates-trichygoldlandingpage-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -4983,9 +5321,9 @@ nodes: TimelineNode[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Typography</h2>
       <div class="badges">
-        <label for="c-23-foundation-typography-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-23-foundation-typography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-23-foundation-typography-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-24-foundation-typography-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-24-foundation-typography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-24-foundation-typography-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -4997,9 +5335,9 @@ nodes: TimelineNode[]</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-23-foundation-typography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-23-foundation-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-foundation-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-foundation-typography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-24-foundation-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-foundation-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5571,9 +5909,9 @@ export const BannerPreview: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> TypographyPairings</h2>
       <div class="badges">
-        <label for="c-24-foundation-typography-pairings-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-24-foundation-typography-pairings-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-24-foundation-typography-pairings-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-25-foundation-typography-pairings-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-25-foundation-typography-pairings-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-25-foundation-typography-pairings-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5585,9 +5923,9 @@ export const BannerPreview: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-24-foundation-typography-pairings-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-24-foundation-typography-pairings-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-foundation-typography-pairings-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-25-foundation-typography-pairings-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-25-foundation-typography-pairings-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-25-foundation-typography-pairings-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   

@@ -588,7 +588,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">26/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/83 story errors</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/83 story errors</a></div>
   </div>
 </header>
 <main>
@@ -934,7 +934,7 @@ variant?: &quot;hero&quot; | &quot;split&quot; | &quot;promo&quot; = &quot;hero&
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-2-components-common-button-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-2-components-common-button-props" class="badge ok as-toggle">14 prop types</label>
         <label for="c-2-components-common-button-info" class="badge info as-toggle">1 info</label>
         <label for="c-2-components-common-button-stories" class="badge ok as-toggle">12 stories</label>
         
@@ -970,15 +970,16 @@ variant?: &quot;hero&quot; | &quot;split&quot; | &quot;promo&quot; = &quot;hero&
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">13 prop types</span>
+              <span class="badge ok">14 prop types</span>
             </div>
             <pre><code>Component: src/components/Button.tsx::Button</code></pre>
             <pre><code>Props:</code></pre>
             <pre><code>/**
- * `span` renders the same styling without a `&lt;button&gt;`, for a call to action
- * that sits inside another link (a `&lt;button&gt;` inside an `&lt;a&gt;` is invalid HTML).
+ * `a` renders a link styled as a button (pass `href`). `span` renders the same
+ * styling without a `&lt;button&gt;`, for a call to action that sits inside another
+ * link (a `&lt;button&gt;` inside an `&lt;a&gt;` is invalid HTML).
  */
-as?: &quot;button&quot; | &quot;span&quot; = &quot;button&quot;
+as?: &quot;button&quot; | &quot;span&quot; | &quot;a&quot; = &quot;button&quot;
 
 badgeCount?: number | string
 
@@ -987,6 +988,11 @@ children?: ReactNode
 disabled?: any = false
 
 fullWidth?: boolean = false
+
+/**
+ * Link target when `as=&quot;a&quot;`.
+ */
+href?: string
 
 icon?: ReactNode
 
@@ -5132,7 +5138,7 @@ nodes: TimelineNode[]</code></pre>
 <article
   class="card 
   no-error 
-  has-info 
+  no-info 
   no-story-error
   no-doc-error"
   role="listitem"
@@ -5142,7 +5148,7 @@ nodes: TimelineNode[]</code></pre>
       <h2><span class="status-dot dot-ok"></span> TrichyGoldHomePage</h2>
       <div class="badges">
         <label for="c-22-templates-trichygoldhomepage-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-22-templates-trichygoldhomepage-info" class="badge info as-toggle">1 info</label>
+        
         <label for="c-22-templates-trichygoldhomepage-stories" class="badge ok as-toggle">4 stories</label>
         
         
@@ -5150,13 +5156,13 @@ nodes: TimelineNode[]</code></pre>
     </div>
     <div class="meta" title="./src/stories/TrichyGoldHomePage.stories.tsx">templates-trichygoldhomepage · ./src/stories/TrichyGoldHomePage.stories.tsx</div>
     
-    
+    <div class="hint">Trichy Gold classic storefront home page. Layout and styling only: every piece of copy, link, image and price comes from `content` (see TrichyGoldHomePage.types.ts).</div>
     
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-22-templates-trichygoldhomepage-info" class="tg tg-info" type="checkbox" hidden />
+  
   <input id="c-22-templates-trichygoldhomepage-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
@@ -5165,13 +5171,6 @@ nodes: TimelineNode[]</code></pre>
   <div class="panels">
     
     
-        <div class="panel panel-info">
-          
-    <div class="note info">
-      <div class="note-title">Info</div>
-      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
-    </div>
-        </div>
     
         <div class="panel panel-props">
           <div class="note ok">
@@ -5181,7 +5180,7 @@ nodes: TimelineNode[]</code></pre>
             </div>
             <pre><code>Component: src/components/TrichyGoldHomePage.tsx::TrichyGoldHomePage</code></pre>
             <pre><code>Props:</code></pre>
-            <pre><code>imageSet?: &quot;generated&quot; | &quot;placeholder&quot; = &quot;generated&quot;</code></pre>
+            <pre><code>content: TrichyGoldHomeContent</code></pre>
           </div>
         </div>
     
@@ -5204,7 +5203,7 @@ nodes: TimelineNode[]</code></pre>
               </div>
               
               
-              <pre><code>const Desktop = () =&gt; &lt;TrichyGoldHomePage imageSet=&quot;generated&quot; /&gt;;</code></pre>
+              <pre><code>const Desktop = () =&gt; &lt;TrichyGoldHomePage content={trichyGoldHomeSample} /&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5213,7 +5212,7 @@ nodes: TimelineNode[]</code></pre>
               </div>
               
               
-              <pre><code>const Mobile = () =&gt; &lt;TrichyGoldHomePage imageSet=&quot;generated&quot; /&gt;;</code></pre>
+              <pre><code>const Mobile = () =&gt; &lt;TrichyGoldHomePage content={trichyGoldHomeSample} /&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5222,7 +5221,7 @@ nodes: TimelineNode[]</code></pre>
               </div>
               
               
-              <pre><code>const PlaceholderDesktop = () =&gt; &lt;TrichyGoldHomePage imageSet=&quot;placeholder&quot; /&gt;;</code></pre>
+              <pre><code>const PlaceholderDesktop = () =&gt; &lt;TrichyGoldHomePage content={placeholderContent} /&gt;;</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
@@ -5231,7 +5230,7 @@ nodes: TimelineNode[]</code></pre>
               </div>
               
               
-              <pre><code>const PlaceholderMobile = () =&gt; &lt;TrichyGoldHomePage imageSet=&quot;placeholder&quot; /&gt;;</code></pre>
+              <pre><code>const PlaceholderMobile = () =&gt; &lt;TrichyGoldHomePage content={placeholderContent} /&gt;;</code></pre>
             </div>
         </div>
     

@@ -588,7 +588,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/83 story errors</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/84 story errors</a></div>
   </div>
 </header>
 <main>
@@ -3010,9 +3010,9 @@ images: { src: string; alt: string; link?: string }[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ImageTile</h2>
       <div class="badges">
-        <label for="c-11-components-common-imagetile-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-11-components-common-imagetile-props" class="badge ok as-toggle">15 prop types</label>
         <label for="c-11-components-common-imagetile-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-common-imagetile-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-11-components-common-imagetile-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -3046,7 +3046,7 @@ images: { src: string; alt: string; link?: string }[]</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">13 prop types</span>
+              <span class="badge ok">15 prop types</span>
             </div>
             <pre><code>Component: src/components/ImageTile.tsx::ImageTile</code></pre>
             <pre><code>Props:</code></pre>
@@ -3070,6 +3070,17 @@ href?: any = &quot;#&quot;
 image: string
 
 imageAlt: string
+
+/**
+ * Separate file for small screens, cut to the phone tile&#39;s ratio. Served through
+ * `&lt;picture&gt;`, so each device downloads only its own file.
+ */
+imageMobile?: string
+
+/**
+ * Media query that selects `imageMobile`.
+ */
+imageMobileMedia?: string = &quot;(max-width: 480px)&quot;
 
 /**
  * Per-image crop tuning, e.g. `objectPosition` or a CSS variable.
@@ -3180,6 +3191,27 @@ import { ChevronRight } from "lucide-react";</code></pre>
         layout=&quot;caption&quot;
         radius=&quot;default&quot;
         action={&lt;ShopNow /&gt;} /&gt;
+&lt;/Frame&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Art Directed</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Phones (≤480px) download `imageMobile`, cut to the phone tile ratio; larger screens get `image`.</div>
+              <pre><code>const ArtDirected = () =&gt; &lt;Frame width={360} height={280}&gt;
+    &lt;ImageTile
+        image={heritageImg}
+        imageAlt=&quot;Heritage temple necklace set&quot;
+        title=&quot;Heritage Collection&quot;
+        titleSize=&quot;sm&quot;
+        overlay=&quot;corner&quot;
+        align=&quot;between&quot;
+        layout=&quot;overlay&quot;
+        radius=&quot;default&quot;
+        action={&lt;ShopNow /&gt;}
+        imageMobile={heritageMobileImg} /&gt;
 &lt;/Frame&gt;;</code></pre>
             </div>
             <div class="note ok">

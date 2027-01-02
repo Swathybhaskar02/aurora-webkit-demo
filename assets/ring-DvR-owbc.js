@@ -1,1 +1,0 @@
-import{i as e}from"./preload-helper-usAeo7Bx.js";var t,n=e((()=>{t=``+new URL(`ring-27wozktI.png`,import.meta.url).href}));export{t as n,n as t};

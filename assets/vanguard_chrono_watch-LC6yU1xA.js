@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-usAeo7Bx.js";var t,n=e((()=>{t=``+new URL(`vanguard_chrono_watch-DhPkUU_j.webp`,import.meta.url).href}));export{t as n,n as t};

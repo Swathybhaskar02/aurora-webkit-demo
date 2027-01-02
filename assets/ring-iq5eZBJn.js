@@ -1,0 +1,1 @@
+import{i as e}from"./preload-helper-usAeo7Bx.js";var t,n=e((()=>{t=``+new URL(`ring-DEOTam03.webp`,import.meta.url).href}));export{t as n,n as t};

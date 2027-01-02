@@ -1263,13 +1263,11 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
                 variant=&quot;icon&quot;
                 icon={&lt;Star size={18} /&gt;}
                 aria-label=&quot;Favourite&quot;&gt;Button Text&lt;/Button&gt;
-            &lt;Button
-                shape=&quot;rounded&quot;
-                loading={false}
-                fullWidth={false}
-                disabled={false}
-                variant=&quot;link&quot;&gt;Shop Now
-                          &lt;/Button&gt;
+            {onDarkBanner(
+              &lt;Button {...args} variant=&quot;link&quot;&gt;
+                Shop Now
+              &lt;/Button&gt;
+            )}
         &lt;/div&gt;
     &lt;/div&gt;
     &lt;div&gt;
@@ -1412,7 +1410,13 @@ import { Button, ThemeProvider as WebkitThemeProvider } from "@aurora/webkit";</
         &gt;
           Aurora Design System
         &lt;/h2&gt;
-        &lt;p style={{ marginTop: &quot;0.5rem&quot;, fontSize: &quot;0.875rem&quot;, color: &quot;#64748b&quot; }}&gt;
+        &lt;p
+          style={{
+            marginTop: &quot;0.5rem&quot;,
+            fontSize: &quot;0.875rem&quot;,
+            color: &quot;var(--foreground-secondary)&quot;,
+          }}
+        &gt;
           Button Component combinations across all Suites and exclusive Themes.
         &lt;/p&gt;
       &lt;/div&gt;
@@ -1744,7 +1748,7 @@ import { Eye, ShoppingBag } from "lucide-react";</code></pre>
       &lt;h1 style={{ fontSize: &quot;2rem&quot;, fontWeight: 700, color: &quot;#1e293b&quot;, margin: 0 }}&gt;
         CardGallery - Standard Grid
       &lt;/h1&gt;
-      &lt;p style={{ color: &quot;#64748b&quot;, margin: &quot;0.5rem 0 0 0&quot; }}&gt;
+      &lt;p style={{ color: &quot;var(--foreground-secondary)&quot;, margin: &quot;0.5rem 0 0 0&quot; }}&gt;
         Intelligent grid mapping across themes and suites.
       &lt;/p&gt;
     &lt;/div&gt;
@@ -1839,7 +1843,7 @@ import { Eye, ShoppingBag } from "lucide-react";</code></pre>
       &lt;h1 style={{ fontSize: &quot;2rem&quot;, fontWeight: 700, color: &quot;#1e293b&quot;, margin: 0 }}&gt;
         CardGallery - Bento Layout
       &lt;/h1&gt;
-      &lt;p style={{ color: &quot;#64748b&quot;, margin: &quot;0.5rem 0 0 0&quot; }}&gt;
+      &lt;p style={{ color: &quot;var(--foreground-secondary)&quot;, margin: &quot;0.5rem 0 0 0&quot; }}&gt;
         Asymmetric 4-card grid for &quot;Shop by Occasion&quot; layouts. First card spans 2 rows.
       &lt;/p&gt;
     &lt;/div&gt;
@@ -2403,7 +2407,7 @@ title: React.ReactNode</code></pre>
         &lt;h2 style={{ fontSize: &quot;1.875rem&quot;, fontWeight: 800, color: &quot;#0f172a&quot; }}&gt;
           Collection Card Showcase
         &lt;/h2&gt;
-        &lt;p style={{ marginTop: &quot;0.5rem&quot;, fontSize: &quot;0.875rem&quot;, color: &quot;#64748b&quot; }}&gt;
+        &lt;p style={{ marginTop: &quot;0.5rem&quot;, fontSize: &quot;0.875rem&quot;, color: &quot;var(--foreground-secondary)&quot; }}&gt;
           Luxury collection grid items adapting dynamically to themes and suites.
         &lt;/p&gt;
       &lt;/div&gt;
@@ -2794,7 +2798,7 @@ transparent?: boolean = false</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ImageCarousel</h2>
       <div class="badges">
-        <label for="c-9-molecules-carousel-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-9-molecules-carousel-props" class="badge ok as-toggle">4 prop types</label>
         <label for="c-9-molecules-carousel-info" class="badge info as-toggle">1 info</label>
         <label for="c-9-molecules-carousel-stories" class="badge ok as-toggle">2 stories</label>
         
@@ -2830,7 +2834,7 @@ transparent?: boolean = false</code></pre>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-docgen)</small></span>
-              <span class="badge ok">3 prop types</span>
+              <span class="badge ok">4 prop types</span>
             </div>
             <pre><code>Component: src/components/Carousel.tsx::ImageCarousel</code></pre>
             <pre><code>Props:</code></pre>
@@ -2838,7 +2842,12 @@ transparent?: boolean = false</code></pre>
 
 className?: string = &quot;&quot;
 
-images: { src: string; alt: string; link?: string }[]</code></pre>
+images: { src: string; alt: string; link?: string }[]
+
+/**
+ * Load the first slide eagerly at high priority. Set for above-the-fold heroes.
+ */
+priority?: boolean = false</code></pre>
           </div>
         </div>
     
@@ -4585,7 +4594,7 @@ import { ShoppingBag } from "lucide-react";</code></pre>
         &lt;h2 style={{ fontSize: &quot;1.875rem&quot;, fontWeight: 800, color: &quot;#0f172a&quot; }}&gt;
           Product Card Showcase
         &lt;/h2&gt;
-        &lt;p style={{ marginTop: &quot;0.5rem&quot;, fontSize: &quot;0.875rem&quot;, color: &quot;#64748b&quot; }}&gt;
+        &lt;p style={{ marginTop: &quot;0.5rem&quot;, fontSize: &quot;0.875rem&quot;, color: &quot;var(--foreground-secondary)&quot; }}&gt;
           Luxury product cards adapting dynamically to themes, showing overlays on hover.
         &lt;/p&gt;
       &lt;/div&gt;
@@ -4721,19 +4730,19 @@ import type { Meta, StoryObj } from &quot;@storybook/react&quot;;
 import React from &quot;react&quot;;
 
 // Collections — shared by Shameem Nilofer (styling variations + options)
-import collectionA from &quot;../assets/images/collections/collection-a.png&quot;;
-import collectionB from &quot;../assets/images/collections/collection-b.png&quot;;
-import collectionD from &quot;../assets/images/collections/collection-d.png&quot;;
-import collectionE from &quot;../assets/images/collections/collection-e.png&quot;;
-import collectionF from &quot;../assets/images/collections/collection-f.png&quot;;
-import collectionV1t from &quot;../assets/images/collections/v1t.png&quot;;
-import collectionV2 from &quot;../assets/images/collections/v2.png&quot;;
-import collectionV3t from &quot;../assets/images/collections/v3t.png&quot;;
+import collectionA from &quot;../assets/images/collections/collection-a.webp&quot;;
+import collectionB from &quot;../assets/images/collections/collection-b.webp&quot;;
+import collectionD from &quot;../assets/images/collections/collection-d.webp&quot;;
+import collectionE from &quot;../assets/images/collections/collection-e.webp&quot;;
+import collectionF from &quot;../assets/images/collections/collection-f.webp&quot;;
+import collectionV1t from &quot;../assets/images/collections/v1t.webp&quot;;
+import collectionV2 from &quot;../assets/images/collections/v2.webp&quot;;
+import collectionV3t from &quot;../assets/images/collections/v3t.webp&quot;;
 
 // Diamond section — shared by Shameem Nilofer
-import diamond03 from &quot;../assets/images/diamond-section/diamond-03.png&quot;;
-import diamond04 from &quot;../assets/images/diamond-section/diamond-04.png&quot;;
-import diamond05 from &quot;../assets/images/diamond-section/diamond-05.png&quot;;
+import diamond03 from &quot;../assets/images/diamond-section/diamond-03.webp&quot;;
+import diamond04 from &quot;../assets/images/diamond-section/diamond-04.webp&quot;;
+import diamond05 from &quot;../assets/images/diamond-section/diamond-05.webp&quot;;
 
 interface Shot {
   label: string;
@@ -4798,7 +4807,7 @@ const Gallery: React.FC&lt;{ group: SpecGroup }&gt; = ({ group }) =&gt; (
         marginBottom: &quot;1.5rem&quot;,
       }}
     &gt;
-      {group.slot} &lt;span style={{ color: &quot;#C9A24B&quot;, fontSize: &quot;0.95rem&quot; }}&gt;({group.shots.length})&lt;/span&gt;
+      {group.slot} &lt;span style={{ color: &quot;var(--accent)&quot;, fontSize: &quot;0.95rem&quot; }}&gt;({group.shots.length})&lt;/span&gt;
     &lt;/h2&gt;
     &lt;div
       style={{
@@ -4859,7 +4868,7 @@ const ReviewBoard: React.FC = () =&gt; (
       &gt;
         Trichy Gold — Imagery Review
       &lt;/h1&gt;
-      &lt;p style={{ fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;, color: &quot;#777&quot;, marginTop: &quot;0.5rem&quot; }}&gt;
+      &lt;p style={{ fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;, color: &quot;var(--foreground-secondary)&quot;, marginTop: &quot;0.5rem&quot; }}&gt;
         Assets from Shameem Nilofer that match the home-page image spec, shown at their correct
         aspect ratios. Five 2:3 portrait shots were omitted — they fit no spec container.
       &lt;/p&gt;
@@ -5487,7 +5496,7 @@ const TypographyPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;2rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Typography Preview
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.7, fontSize: &quot;0.95rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.95rem&quot; }}&gt;
             Compare font options for luxury jewelry e-commerce
           &lt;/p&gt;
         &lt;/div&gt;
@@ -5500,7 +5509,7 @@ const TypographyPreview = () =&gt; {
               textTransform: &quot;uppercase&quot;,
               letterSpacing: &quot;0.1em&quot;,
               marginBottom: &quot;1.5rem&quot;,
-              opacity: 0.6,
+              opacity: 0.75,
             }}
           &gt;
             Banner Title Preview (Italic)
@@ -5558,7 +5567,7 @@ const TypographyPreview = () =&gt; {
                   }}&gt;
                     &lt;span style={{ 
                       fontSize: &quot;0.6rem&quot;, 
-                      opacity: 0.4, 
+                      opacity: 0.75, 
                       textTransform: &quot;uppercase&quot;,
                       letterSpacing: &quot;0.1em&quot;,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
@@ -5586,7 +5595,7 @@ const TypographyPreview = () =&gt; {
                       fontSize: &quot;0.7rem&quot;,
                       textTransform: &quot;uppercase&quot;,
                       letterSpacing: &quot;0.05em&quot;,
-                      opacity: 0.5,
+                      opacity: 0.75,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                       marginTop: &quot;1rem&quot;,
                       paddingTop: &quot;0.75rem&quot;,
@@ -5608,7 +5617,7 @@ const TypographyPreview = () =&gt; {
               textTransform: &quot;uppercase&quot;,
               letterSpacing: &quot;0.1em&quot;,
               marginBottom: &quot;1.5rem&quot;,
-              opacity: 0.6,
+              opacity: 0.75,
             }}
           &gt;
             Full Font Specimens
@@ -5637,7 +5646,7 @@ const TypographyPreview = () =&gt; {
                     &lt;h3 style={{ fontSize: &quot;1.1rem&quot;, fontWeight: 600, marginBottom: &quot;0.25rem&quot; }}&gt;
                       {font.name}
                     &lt;/h3&gt;
-                    &lt;p style={{ fontSize: &quot;0.8rem&quot;, opacity: 0.6 }}&gt;{font.description}&lt;/p&gt;
+                    &lt;p style={{ fontSize: &quot;0.8rem&quot;, opacity: 0.75 }}&gt;{font.description}&lt;/p&gt;
                   &lt;/div&gt;
                   &lt;code
                     style={{
@@ -5645,7 +5654,7 @@ const TypographyPreview = () =&gt; {
                       padding: &quot;0.25rem 0.5rem&quot;,
                       background: &quot;var(--surface, #f5f5f5)&quot;,
                       borderRadius: &quot;4px&quot;,
-                      opacity: 0.7,
+                      opacity: 0.75,
                     }}
                   &gt;
                     {font.family.split(&quot;,&quot;)[0]}
@@ -5690,7 +5699,7 @@ const TypographyPreview = () =&gt; {
                 &gt;
                   {font.weights.map((weight) =&gt; (
                     &lt;div key={weight} style={{ fontFamily: font.family }}&gt;
-                      &lt;span style={{ fontSize: &quot;0.65rem&quot;, opacity: 0.5, display: &quot;block&quot; }}&gt;
+                      &lt;span style={{ fontSize: &quot;0.65rem&quot;, opacity: 0.75, display: &quot;block&quot; }}&gt;
                         {weight}
                       &lt;/span&gt;
                       &lt;span style={{ fontSize: &quot;1.25rem&quot;, fontWeight: weight }}&gt;Aa Bb Cc&lt;/span&gt;
@@ -5788,7 +5797,7 @@ export const BannerPreview: Story = {
                 &lt;span
                   style={{
                     fontSize: &quot;0.65rem&quot;,
-                    opacity: 0.5,
+                    opacity: 0.75,
                     fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                     marginLeft: &quot;auto&quot;,
                   }}
@@ -5909,7 +5918,7 @@ export const BannerPreview: Story = {
               &lt;span
                 style={{
                   fontSize: &quot;0.65rem&quot;,
-                  opacity: 0.5,
+                  opacity: 0.75,
                   fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                   marginLeft: &quot;auto&quot;,
                 }}
@@ -6062,7 +6071,7 @@ const PairingPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;1.5rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Cormorant + Description Font Pairings
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.6, fontSize: &quot;0.9rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.9rem&quot; }}&gt;
             Title: Cormorant | Description: Various modern sans-serif options
           &lt;/p&gt;
         &lt;/div&gt;
@@ -6153,7 +6162,7 @@ const PairingPreview = () =&gt; {
                   &lt;div
                     style={{
                       fontSize: &quot;0.7rem&quot;,
-                      opacity: 0.5,
+                      opacity: 0.75,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                     }}
                   &gt;
@@ -6185,7 +6194,7 @@ const LightPairingPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;1.5rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Light Background Pairings
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.6, fontSize: &quot;0.9rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.9rem&quot; }}&gt;
             See how the fonts look on the warm theme
           &lt;/p&gt;
         &lt;/div&gt;
@@ -6262,7 +6271,7 @@ const LightPairingPreview = () =&gt; {
                 }}
               &gt;
                 &lt;div style={{ fontSize: &quot;0.85rem&quot;, fontWeight: 600 }}&gt;{font.name}&lt;/div&gt;
-                &lt;div style={{ fontSize: &quot;0.7rem&quot;, opacity: 0.5 }}&gt;{font.description}&lt;/div&gt;
+                &lt;div style={{ fontSize: &quot;0.7rem&quot;, opacity: 0.75 }}&gt;{font.description}&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
           ))}
@@ -6493,7 +6502,7 @@ const TypographyPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;2rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Typography Preview
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.7, fontSize: &quot;0.95rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.95rem&quot; }}&gt;
             Compare font options for luxury jewelry e-commerce
           &lt;/p&gt;
         &lt;/div&gt;
@@ -6506,7 +6515,7 @@ const TypographyPreview = () =&gt; {
               textTransform: &quot;uppercase&quot;,
               letterSpacing: &quot;0.1em&quot;,
               marginBottom: &quot;1.5rem&quot;,
-              opacity: 0.6,
+              opacity: 0.75,
             }}
           &gt;
             Banner Title Preview (Italic)
@@ -6564,7 +6573,7 @@ const TypographyPreview = () =&gt; {
                   }}&gt;
                     &lt;span style={{ 
                       fontSize: &quot;0.6rem&quot;, 
-                      opacity: 0.4, 
+                      opacity: 0.75, 
                       textTransform: &quot;uppercase&quot;,
                       letterSpacing: &quot;0.1em&quot;,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
@@ -6592,7 +6601,7 @@ const TypographyPreview = () =&gt; {
                       fontSize: &quot;0.7rem&quot;,
                       textTransform: &quot;uppercase&quot;,
                       letterSpacing: &quot;0.05em&quot;,
-                      opacity: 0.5,
+                      opacity: 0.75,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                       marginTop: &quot;1rem&quot;,
                       paddingTop: &quot;0.75rem&quot;,
@@ -6614,7 +6623,7 @@ const TypographyPreview = () =&gt; {
               textTransform: &quot;uppercase&quot;,
               letterSpacing: &quot;0.1em&quot;,
               marginBottom: &quot;1.5rem&quot;,
-              opacity: 0.6,
+              opacity: 0.75,
             }}
           &gt;
             Full Font Specimens
@@ -6643,7 +6652,7 @@ const TypographyPreview = () =&gt; {
                     &lt;h3 style={{ fontSize: &quot;1.1rem&quot;, fontWeight: 600, marginBottom: &quot;0.25rem&quot; }}&gt;
                       {font.name}
                     &lt;/h3&gt;
-                    &lt;p style={{ fontSize: &quot;0.8rem&quot;, opacity: 0.6 }}&gt;{font.description}&lt;/p&gt;
+                    &lt;p style={{ fontSize: &quot;0.8rem&quot;, opacity: 0.75 }}&gt;{font.description}&lt;/p&gt;
                   &lt;/div&gt;
                   &lt;code
                     style={{
@@ -6651,7 +6660,7 @@ const TypographyPreview = () =&gt; {
                       padding: &quot;0.25rem 0.5rem&quot;,
                       background: &quot;var(--surface, #f5f5f5)&quot;,
                       borderRadius: &quot;4px&quot;,
-                      opacity: 0.7,
+                      opacity: 0.75,
                     }}
                   &gt;
                     {font.family.split(&quot;,&quot;)[0]}
@@ -6696,7 +6705,7 @@ const TypographyPreview = () =&gt; {
                 &gt;
                   {font.weights.map((weight) =&gt; (
                     &lt;div key={weight} style={{ fontFamily: font.family }}&gt;
-                      &lt;span style={{ fontSize: &quot;0.65rem&quot;, opacity: 0.5, display: &quot;block&quot; }}&gt;
+                      &lt;span style={{ fontSize: &quot;0.65rem&quot;, opacity: 0.75, display: &quot;block&quot; }}&gt;
                         {weight}
                       &lt;/span&gt;
                       &lt;span style={{ fontSize: &quot;1.25rem&quot;, fontWeight: weight }}&gt;Aa Bb Cc&lt;/span&gt;
@@ -6794,7 +6803,7 @@ export const BannerPreview: Story = {
                 &lt;span
                   style={{
                     fontSize: &quot;0.65rem&quot;,
-                    opacity: 0.5,
+                    opacity: 0.75,
                     fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                     marginLeft: &quot;auto&quot;,
                   }}
@@ -6915,7 +6924,7 @@ export const BannerPreview: Story = {
               &lt;span
                 style={{
                   fontSize: &quot;0.65rem&quot;,
-                  opacity: 0.5,
+                  opacity: 0.75,
                   fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                   marginLeft: &quot;auto&quot;,
                 }}
@@ -7068,7 +7077,7 @@ const PairingPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;1.5rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Cormorant + Description Font Pairings
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.6, fontSize: &quot;0.9rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.9rem&quot; }}&gt;
             Title: Cormorant | Description: Various modern sans-serif options
           &lt;/p&gt;
         &lt;/div&gt;
@@ -7159,7 +7168,7 @@ const PairingPreview = () =&gt; {
                   &lt;div
                     style={{
                       fontSize: &quot;0.7rem&quot;,
-                      opacity: 0.5,
+                      opacity: 0.75,
                       fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;,
                     }}
                   &gt;
@@ -7191,7 +7200,7 @@ const LightPairingPreview = () =&gt; {
           &lt;h1 style={{ fontSize: &quot;1.5rem&quot;, fontWeight: 300, marginBottom: &quot;0.5rem&quot; }}&gt;
             Light Background Pairings
           &lt;/h1&gt;
-          &lt;p style={{ opacity: 0.6, fontSize: &quot;0.9rem&quot; }}&gt;
+          &lt;p style={{ opacity: 0.75, fontSize: &quot;0.9rem&quot; }}&gt;
             See how the fonts look on the warm theme
           &lt;/p&gt;
         &lt;/div&gt;
@@ -7268,7 +7277,7 @@ const LightPairingPreview = () =&gt; {
                 }}
               &gt;
                 &lt;div style={{ fontSize: &quot;0.85rem&quot;, fontWeight: 600 }}&gt;{font.name}&lt;/div&gt;
-                &lt;div style={{ fontSize: &quot;0.7rem&quot;, opacity: 0.5 }}&gt;{font.description}&lt;/div&gt;
+                &lt;div style={{ fontSize: &quot;0.7rem&quot;, opacity: 0.75 }}&gt;{font.description}&lt;/div&gt;
               &lt;/div&gt;
             &lt;/div&gt;
           ))}
@@ -7405,19 +7414,19 @@ import type { Meta, StoryObj } from &quot;@storybook/react&quot;;
 import React from &quot;react&quot;;
 
 // Collections — shared by Shameem Nilofer (styling variations + options)
-import collectionA from &quot;../assets/images/collections/collection-a.png&quot;;
-import collectionB from &quot;../assets/images/collections/collection-b.png&quot;;
-import collectionD from &quot;../assets/images/collections/collection-d.png&quot;;
-import collectionE from &quot;../assets/images/collections/collection-e.png&quot;;
-import collectionF from &quot;../assets/images/collections/collection-f.png&quot;;
-import collectionV1t from &quot;../assets/images/collections/v1t.png&quot;;
-import collectionV2 from &quot;../assets/images/collections/v2.png&quot;;
-import collectionV3t from &quot;../assets/images/collections/v3t.png&quot;;
+import collectionA from &quot;../assets/images/collections/collection-a.webp&quot;;
+import collectionB from &quot;../assets/images/collections/collection-b.webp&quot;;
+import collectionD from &quot;../assets/images/collections/collection-d.webp&quot;;
+import collectionE from &quot;../assets/images/collections/collection-e.webp&quot;;
+import collectionF from &quot;../assets/images/collections/collection-f.webp&quot;;
+import collectionV1t from &quot;../assets/images/collections/v1t.webp&quot;;
+import collectionV2 from &quot;../assets/images/collections/v2.webp&quot;;
+import collectionV3t from &quot;../assets/images/collections/v3t.webp&quot;;
 
 // Diamond section — shared by Shameem Nilofer
-import diamond03 from &quot;../assets/images/diamond-section/diamond-03.png&quot;;
-import diamond04 from &quot;../assets/images/diamond-section/diamond-04.png&quot;;
-import diamond05 from &quot;../assets/images/diamond-section/diamond-05.png&quot;;
+import diamond03 from &quot;../assets/images/diamond-section/diamond-03.webp&quot;;
+import diamond04 from &quot;../assets/images/diamond-section/diamond-04.webp&quot;;
+import diamond05 from &quot;../assets/images/diamond-section/diamond-05.webp&quot;;
 
 interface Shot {
   label: string;
@@ -7482,7 +7491,7 @@ const Gallery: React.FC&lt;{ group: SpecGroup }&gt; = ({ group }) =&gt; (
         marginBottom: &quot;1.5rem&quot;,
       }}
     &gt;
-      {group.slot} &lt;span style={{ color: &quot;#C9A24B&quot;, fontSize: &quot;0.95rem&quot; }}&gt;({group.shots.length})&lt;/span&gt;
+      {group.slot} &lt;span style={{ color: &quot;var(--accent)&quot;, fontSize: &quot;0.95rem&quot; }}&gt;({group.shots.length})&lt;/span&gt;
     &lt;/h2&gt;
     &lt;div
       style={{
@@ -7543,7 +7552,7 @@ const ReviewBoard: React.FC = () =&gt; (
       &gt;
         Trichy Gold — Imagery Review
       &lt;/h1&gt;
-      &lt;p style={{ fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;, color: &quot;#777&quot;, marginTop: &quot;0.5rem&quot; }}&gt;
+      &lt;p style={{ fontFamily: &quot;&#39;Outfit&#39;, sans-serif&quot;, color: &quot;var(--foreground-secondary)&quot;, marginTop: &quot;0.5rem&quot; }}&gt;
         Assets from Shameem Nilofer that match the home-page image spec, shown at their correct
         aspect ratios. Five 2:3 portrait shots were omitted — they fit no spec container.
       &lt;/p&gt;

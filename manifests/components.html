@@ -588,13 +588,13 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/26 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/26 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/84 story errors</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">3/28 prop type errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">25/28 infos</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/91 story errors</a></div>
   </div>
 </header>
 <main>
   <div class="wrap">
     <div class="note info" style="margin-bottom: 16px;">
-            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.3s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
+            <strong>Tip:</strong> You are using <code>react-docgen</code> (the default). Generation took <strong>0.4s</strong>. For higher quality prop types, consider switching to <code>react-docgen-typescript</code> in your <code>main.ts</code>:
             <pre><code>typescript: {
   reactDocgen: 'react-docgen-typescript',
 }</code></pre>
@@ -5183,14 +5183,123 @@ nodes: TimelineNode[]</code></pre>
   no-story-error
   no-doc-error"
   role="listitem"
+  aria-label="TrichyGoldCollectionPage">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TrichyGoldCollectionPage</h2>
+      <div class="badges">
+        <label for="c-22-templates-trichygoldcollectionpage-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-22-templates-trichygoldcollectionpage-stories" class="badge ok as-toggle">2 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/TrichyGoldCollectionPage.stories.tsx">templates-trichygoldcollectionpage · ./src/stories/TrichyGoldCollectionPage.stories.tsx</div>
+    
+    <div class="hint">Trichy Gold collection page (Bagisto category listing): header, filters by the jewelry attributes, sort, product grid and pages. Filtering and sorting happen in the backend: the page reports changes through the callbacks and shows `content`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-22-templates-trichygoldcollectionpage-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-22-templates-trichygoldcollectionpage-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/TrichyGoldCollectionPage.tsx::TrichyGoldCollectionPage</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>content: TrichyGoldCollectionContent
+
+onFiltersChange?: (selection: CatalogFilterSelection) =&gt; void
+
+onPageChange?: (page: number) =&gt; void
+
+onSortChange?: (sort: string) =&gt; void
+
+onWishlistToggle?: (sku: string, saved: boolean) =&gt; void
+
+/**
+ * SKUs already in the shopper&#39;s wishlist.
+ */
+wishlist?: string[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { TrichyGoldCollectionPage } from "@aurora/webkit";</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Desktop</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Desktop = () =&gt; &lt;TrichyGoldCollectionPage
+    content={trichyGoldCollectionSample}
+    wishlist={[&quot;TG-NK-22-0377&quot;]}
+    onFiltersChange={fn()}
+    onSortChange={fn()}
+    onPageChange={fn()}
+    onWishlistToggle={fn()} /&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Mobile = () =&gt; &lt;TrichyGoldCollectionPage
+    content={trichyGoldCollectionSample}
+    wishlist={[&quot;TG-NK-22-0377&quot;]}
+    onFiltersChange={fn()}
+    onSortChange={fn()}
+    onPageChange={fn()}
+    onWishlistToggle={fn()} /&gt;;</code></pre>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  class="card 
+  no-error 
+  no-info 
+  no-story-error
+  no-doc-error"
+  role="listitem"
   aria-label="TrichyGoldHomePage">
   <div class="head">
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TrichyGoldHomePage</h2>
       <div class="badges">
-        <label for="c-22-templates-trichygoldhomepage-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-23-templates-trichygoldhomepage-props" class="badge ok as-toggle">1 prop type</label>
         
-        <label for="c-22-templates-trichygoldhomepage-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-23-templates-trichygoldhomepage-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -5204,10 +5313,10 @@ nodes: TimelineNode[]</code></pre>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-22-templates-trichygoldhomepage-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-templates-trichygoldhomepage-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-22-templates-trichygoldhomepage-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-23-templates-trichygoldhomepage-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5291,8 +5400,8 @@ nodes: TimelineNode[]</code></pre>
       <h2><span class="status-dot dot-ok"></span> TrichyGoldLandingPage</h2>
       <div class="badges">
         
-        <label for="c-23-templates-trichygoldlandingpage-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-templates-trichygoldlandingpage-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-24-templates-trichygoldlandingpage-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-templates-trichygoldlandingpage-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5305,8 +5414,8 @@ nodes: TimelineNode[]</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-templates-trichygoldlandingpage-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-templates-trichygoldlandingpage-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-templates-trichygoldlandingpage-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-templates-trichygoldlandingpage-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5351,6 +5460,155 @@ nodes: TimelineNode[]</code></pre>
 </article>
 <article
   class="card 
+  no-error 
+  no-info 
+  no-story-error
+  no-doc-error"
+  role="listitem"
+  aria-label="TrichyGoldProductPage">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> TrichyGoldProductPage</h2>
+      <div class="badges">
+        <label for="c-25-templates-trichygoldproductpage-props" class="badge ok as-toggle">6 prop types</label>
+        
+        <label for="c-25-templates-trichygoldproductpage-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/stories/TrichyGoldProductPage.stories.tsx">templates-trichygoldproductpage · ./src/stories/TrichyGoldProductPage.stories.tsx</div>
+    
+    <div class="hint">Trichy Gold product page (Bagisto product detail). Prices are indicative at today&#39;s gold rate; the bag locks the price. All copy comes from `content`.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  
+  <input id="c-25-templates-trichygoldproductpage-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-25-templates-trichygoldproductpage-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-docgen)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/TrichyGoldProductPage.tsx::TrichyGoldProductPage</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>content: TrichyGoldProductContent
+
+onAddToBag?: (sku: string, quantity: number, size?: string) =&gt; void
+
+onBuyNow?: (sku: string, quantity: number, size?: string) =&gt; void
+
+onNotifyMe?: (sku: string) =&gt; void
+
+onWishlistToggle?: (sku: string, saved: boolean) =&gt; void
+
+/**
+ * SKUs already in the shopper&#39;s wishlist.
+ */
+wishlist?: string[]</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { TrichyGoldProductPage } from "@aurora/webkit";</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Desktop</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Desktop = () =&gt; &lt;TrichyGoldProductPage
+    content={trichyGoldProductSample}
+    onAddToBag={fn()}
+    onBuyNow={fn()}
+    onWishlistToggle={fn()}
+    onNotifyMe={fn()} /&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Mobile = () =&gt; &lt;TrichyGoldProductPage
+    content={trichyGoldProductSample}
+    onAddToBag={fn()}
+    onBuyNow={fn()}
+    onWishlistToggle={fn()}
+    onNotifyMe={fn()} /&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ring With Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Ring with a size picker. Sizes need a configurable product in Bagisto first.</div>
+              <pre><code>const RingWithSizes = () =&gt; &lt;TrichyGoldProductPage
+    content={trichyGoldRingSample}
+    onAddToBag={fn()}
+    onBuyNow={fn()}
+    onWishlistToggle={fn()}
+    onNotifyMe={fn()} /&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Ring With Sizes Mobile</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const RingWithSizesMobile = () =&gt; &lt;TrichyGoldProductPage
+    content={trichyGoldRingSample}
+    onAddToBag={fn()}
+    onBuyNow={fn()}
+    onWishlistToggle={fn()}
+    onNotifyMe={fn()} /&gt;;</code></pre>
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Out Of Stock</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OutOfStock = () =&gt; &lt;TrichyGoldProductPage
+    content={trichyGoldOutOfStockSample}
+    onAddToBag={fn()}
+    onBuyNow={fn()}
+    onWishlistToggle={fn()}
+    onNotifyMe={fn()} /&gt;;</code></pre>
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  class="card 
   has-error 
   has-info 
   no-story-error
@@ -5361,9 +5619,9 @@ nodes: TimelineNode[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Typography</h2>
       <div class="badges">
-        <label for="c-24-foundation-typography-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-24-foundation-typography-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-24-foundation-typography-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-26-foundation-typography-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-26-foundation-typography-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-26-foundation-typography-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5375,9 +5633,9 @@ nodes: TimelineNode[]</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-24-foundation-typography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-24-foundation-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-24-foundation-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-foundation-typography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-26-foundation-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-foundation-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -5949,9 +6207,9 @@ export const BannerPreview: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> TypographyPairings</h2>
       <div class="badges">
-        <label for="c-25-foundation-typography-pairings-err" class="badge err as-toggle">prop type error</label>
-        <label for="c-25-foundation-typography-pairings-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-25-foundation-typography-pairings-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-27-foundation-typography-pairings-err" class="badge err as-toggle">prop type error</label>
+        <label for="c-27-foundation-typography-pairings-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-27-foundation-typography-pairings-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -5963,9 +6221,9 @@ export const BannerPreview: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-25-foundation-typography-pairings-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-25-foundation-typography-pairings-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-foundation-typography-pairings-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-foundation-typography-pairings-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-27-foundation-typography-pairings-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-foundation-typography-pairings-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
